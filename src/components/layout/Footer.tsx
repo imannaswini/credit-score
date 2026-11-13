@@ -1,162 +1,126 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Lock, Landmark, CheckCircle } from 'lucide-react';
+import { ShieldCheck, Lock, Landmark, Sparkles } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
+import { BRAND } from '../../config/brand';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full border-t border-[#262626] bg-[#101010] text-[#A3A3A3] text-xs">
-      {/* Top 4 feature highlights */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-[#1f1f1f]">
+    <footer className="w-full border-t border-[#E3E8EF] bg-[#F6F8FB] text-[#5B6B7F] text-xs">
+      {/* 4 Feature Highlights */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-[#E3E8EF]">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#181818] border border-[#2a2a2a] flex items-center justify-center text-[#D62839] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E3E8EF] flex items-center justify-center text-[#1F5EFF] shadow-xs shrink-0">
               <ShieldCheck size={18} />
             </div>
             <div>
-              <h5 className="font-semibold text-[#F5F5F5] text-xs">Two-Stage Verification</h5>
-              <p className="text-[11px] text-[#A3A3A3] mt-1 leading-relaxed">
-                Aadhaar e-KYC mock protocol with automated corporate bank HRMS record matching.
+              <h5 className="font-bold text-[#0F1C2E] text-xs">Two-Step Verification</h5>
+              <p className="text-[11px] text-[#5B6B7F] mt-1 leading-relaxed">
+                Aadhaar e-KYC attestation followed by bank badge extraction and domain validation.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#181818] border border-[#2a2a2a] flex items-center justify-center text-[#648CFF] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E3E8EF] flex items-center justify-center text-[#13806B] shadow-xs shrink-0">
               <Lock size={18} />
             </div>
             <div>
-              <h5 className="font-semibold text-[#F5F5F5] text-xs">Zero-Exposure Security</h5>
-              <p className="text-[11px] text-[#A3A3A3] mt-1 leading-relaxed">
-                Aadhaar numbers masked; client-side tokens adhere to strict data-minimization.
+              <h5 className="font-bold text-[#0F1C2E] text-xs">Zero-Exposure Security</h5>
+              <p className="text-[11px] text-[#5B6B7F] mt-1 leading-relaxed">
+                Aadhaar numbers are verified via one-time tokens and never stored in application state.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#181818] border border-[#2a2a2a] flex items-center justify-center text-emerald-400 shrink-0">
-              <CheckCircle size={18} />
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E3E8EF] flex items-center justify-center text-[#B8892D] shadow-xs shrink-0">
+              <Sparkles size={18} />
             </div>
             <div>
-              <h5 className="font-semibold text-[#F5F5F5] text-xs">Explainable AI Core</h5>
-              <p className="text-[11px] text-[#A3A3A3] mt-1 leading-relaxed">
-                Interpretable credit scoring driven by auditable tree-based models and EBMs.
+              <h5 className="font-bold text-[#0F1C2E] text-xs">Explainable AI Core</h5>
+              <p className="text-[11px] text-[#5B6B7F] mt-1 leading-relaxed">
+                Interpretable credit scoring powered by Generalized Additive Models (EBM).
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#181818] border border-[#2a2a2a] flex items-center justify-center text-[#A3A3A3] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E3E8EF] flex items-center justify-center text-[#0B2A5B] shadow-xs shrink-0">
               <Landmark size={18} />
             </div>
             <div>
-              <h5 className="font-semibold text-[#F5F5F5] text-xs">Inter-Bank Federation</h5>
-              <p className="text-[11px] text-[#A3A3A3] mt-1 leading-relaxed">
-                Dynamic institutional branding and domain verification across partner banks.
+              <h5 className="font-bold text-[#0F1C2E] text-xs">Federated Bank Workspaces</h5>
+              <p className="text-[11px] text-[#5B6B7F] mt-1 leading-relaxed">
+                Bank-branded interface with strict data isolation for each partner institution.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main footer navigation */}
+      {/* Main Footer Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2 flex flex-col gap-3">
             <BrandLogo size="md" />
-            <p className="text-[#A3A3A3] text-[11px] max-w-sm leading-relaxed mt-2">
-              CREDITIQ is an enterprise-grade credit intelligence platform engineering transparency,
-              reproducibility, and explainability into bank underwriting and loan risk decisions.
+            <p className="text-[#5B6B7F] text-xs max-w-sm leading-relaxed mt-1">
+              {BRAND.description}
             </p>
             <div className="flex items-center gap-2 mt-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-medium bg-[#181818] border border-[#2a2a2a] text-[#A3A3A3]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                UIDAI Mock Verification Environment
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white border border-[#E3E8EF] text-[#5B6B7F]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#13806B]" />
+                Institutional Decision-Support Platform
               </span>
             </div>
           </div>
 
           <div>
-            <h6 className="font-semibold text-[#F5F5F5] uppercase tracking-wider text-[11px] mb-3">
+            <h6 className="font-bold text-[#0F1C2E] uppercase tracking-wider text-[11px] mb-3">
               Employee Portal
             </h6>
-            <ul className="flex flex-col gap-2 text-[11px]">
+            <ul className="flex flex-col gap-2 text-xs">
               <li>
-                <Link to="/login" className="hover:text-[#F5F5F5] transition-colors">
-                  Common Sign-In
+                <Link to="/login" className="hover:text-[#1F5EFF] transition-colors">
+                  Employee Sign-In
                 </Link>
               </li>
               <li>
-                <Link to="/register/stage-1" className="hover:text-[#F5F5F5] transition-colors">
-                  Stage 1: Identity Verification
+                <Link to="/register" className="hover:text-[#1F5EFF] transition-colors">
+                  Two-Step Registration
                 </Link>
               </li>
               <li>
-                <Link to="/register/stage-2" className="hover:text-[#F5F5F5] transition-colors">
-                  Stage 2: Bank ID & Domain Match
-                </Link>
-              </li>
-              <li>
-                <Link to="/register/status" className="hover:text-[#F5F5F5] transition-colors">
-                  Registration Status Check
-                </Link>
-              </li>
-              <li>
-                <Link to="/forgot-password" className="hover:text-[#F5F5F5] transition-colors">
-                  Password Recovery
+                <Link to="/forgot-password" className="hover:text-[#1F5EFF] transition-colors">
+                  Credential Passphrase Reset
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h6 className="font-semibold text-[#F5F5F5] uppercase tracking-wider text-[11px] mb-3">
-              Governance & Admin
+            <h6 className="font-bold text-[#0F1C2E] uppercase tracking-wider text-[11px] mb-3">
+              Institutional Notice
             </h6>
-            <ul className="flex flex-col gap-2 text-[11px]">
-              <li>
-                <Link to="/login" className="hover:text-[#F5F5F5] transition-colors">
-                  Administrator Review Gateway
-                </Link>
-              </li>
-              <li>
-                <span className="text-[#525252]">Employee Record Audit Log</span>
-              </li>
-              <li>
-                <span className="text-[#525252]">Official Domain Whitelist</span>
-              </li>
-              <li>
-                <span className="text-[#525252]">Three-Attempt Escalation</span>
-              </li>
-              <li>
-                <span className="text-[#525252]">Fair Lending Compliance</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h6 className="font-semibold text-[#F5F5F5] uppercase tracking-wider text-[11px] mb-3">
-              Institutional Standards
-            </h6>
-            <p className="text-[10px] text-[#A3A3A3] leading-relaxed mb-3">
-              Compliant with Digital Personal Data Protection Act. Machine learning inferences
-              are decision-support only; final underwriting resides with authorized bank officers.
+            <p className="text-[11px] text-[#5B6B7F] leading-relaxed mb-3">
+              Decision-support tool. Final lending decisions rest with authorised bank staff. Model explanations and attribution scores are advisory.
             </p>
-            <div className="text-[10px] text-[#737373] font-mono">
-              CREDITIQ Engine v2.4 · IST Standard Time
+            <div className="text-[10px] text-[#8896A6] font-mono">
+              {BRAND.name} Platform · Release 2.0 (Light Premium)
             </div>
           </div>
         </div>
 
-        {/* Bottom copyright */}
-        <div className="mt-8 pt-6 border-t border-[#1f1f1f] flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-[#737373]">
+        {/* Bottom Bar */}
+        <div className="mt-8 pt-6 border-t border-[#E3E8EF] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8896A6]">
           <div>
-            © 2026 CREDITIQ Financial Technologies. All rights reserved.
+            {BRAND.copyright} All rights reserved. Decision-support tool. Final lending decisions rest with authorised bank staff.
           </div>
           <div className="flex items-center gap-6">
-            <span className="hover:text-[#A3A3A3] cursor-pointer">Security Whitepaper</span>
-            <span className="hover:text-[#A3A3A3] cursor-pointer">Data Protection Policy</span>
-            <span className="hover:text-[#A3A3A3] cursor-pointer">Terms of Service</span>
+            <span className="hover:text-[#0F1C2E] cursor-pointer">Security Overview</span>
+            <span className="hover:text-[#0F1C2E] cursor-pointer">Privacy Policy</span>
+            <span className="hover:text-[#0F1C2E] cursor-pointer">Terms of Service</span>
           </div>
         </div>
       </div>

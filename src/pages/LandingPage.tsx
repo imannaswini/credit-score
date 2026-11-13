@@ -1,447 +1,384 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
-  ShieldCheck,
   ArrowRight,
   UserCheck,
   LogIn,
-  CheckCircle2,
-  Lock,
-  Cpu,
-  Landmark,
-  Search,
-  ChevronRight,
   BarChart3,
-  Scale,
-  Sparkles,
-  Layers,
-  Activity,
   Sliders,
-  TrendingUp,
+  Scale,
   FileCheck2,
+  CheckCircle2,
+  Layers,
+  Shield,
+  Building2,
+  Sparkles,
 } from 'lucide-react';
-import { BrandLogo } from '../components/common/BrandLogo';
 import { BankBrandBadge } from '../components/common/BankBrandBadge';
-import { REGISTERED_BANKS } from '../data/mockData';
+import { BANKS } from '../config/banks';
+import { BRAND } from '../config/brand';
+import { MOTION_EASE } from '../motion/tokens';
+
+const HERO_IMAGES = [
+  { full: '/images/hero-1.jpg', mobile: '/images/hero-1-mobile.jpg', alt: 'Bright modern bank headquarters glass facade' },
+  { full: '/images/hero-2.jpg', mobile: '/images/hero-2-mobile.jpg', alt: 'Financial district daylight architectural perspective' },
+  { full: '/images/hero-3.jpg', mobile: '/images/hero-3-mobile.jpg', alt: 'Clean commercial banking tower geometry' },
+];
 
 export const LandingPage: React.FC = () => {
-  const [activeModelTab, setActiveModelTab] = useState<'ebm' | 'shap' | 'whatif'>('ebm');
+  const [heroIndex, setHeroIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
+
+  // 8-second crossfade interval between light bank hero images
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#101010] text-[#F5F5F5] flex flex-col selection:bg-[#D62839]/30 selection:text-white">
-      {/* Cinematic Hero Section */}
-      <section className="relative min-h-[660px] lg:min-h-[720px] flex items-center justify-center overflow-hidden border-b border-[#262626] px-4 sm:px-6 lg:px-8 py-20">
-        {/* Cinematic Backdrop with dramatic architectural perspective */}
-        <div
-          className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none opacity-20 filter contrast-125 brightness-50"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85')",
-          }}
-        />
+    <div className="min-h-screen bg-white text-[#0F1C2E] flex flex-col">
+      {/* Full-viewport Light Hero Section with Ken Burns and Crossfade */}
+      <section className="relative min-h-[640px] lg:min-h-[760px] flex items-center justify-center overflow-hidden border-b border-[#E3E8EF] px-4 sm:px-6 lg:px-8 py-20">
+        {/* Animated Background Slider with slow Ken Burns */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={heroIndex}
+              initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1 }}
+              animate={{ opacity: 1, scale: shouldReduceMotion ? 1 : 1.05 }}
+              exit={{ opacity: 0 }}
+              transition={{
+                opacity: { duration: 1.2, ease: 'easeInOut' },
+                scale: { duration: 10, ease: 'linear' },
+              }}
+              className="absolute inset-0 w-full h-full"
+            >
+              <picture>
+                <source media="(max-width: 640px)" srcSet={HERO_IMAGES[heroIndex].mobile} />
+                <img
+                  src={HERO_IMAGES[heroIndex].full}
+                  alt={HERO_IMAGES[heroIndex].alt}
+                  className="w-full h-full object-cover"
+                  style={{ filter: 'saturate(0.9) brightness(0.95)' }}
+                />
+              </picture>
+            </motion.div>
+          </AnimatePresence>
 
-        {/* Cinematic dark vignettes and gradient scrims - Netflix style edge falls */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#101010] via-[#101010]/95 to-[#101010]/70 pointer-events-none" />
-        <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#101010] via-transparent to-[#101010]/80 pointer-events-none" />
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_transparent_40%,_#101010_100%)] pointer-events-none" />
-
-        {/* Subtle engineering grid */}
-        <div
-          className="absolute inset-0 z-0 pointer-events-none opacity-[0.03]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
-        />
+          {/* White-to-transparent gradient overlay on the left for crisp typography contrast */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 42%, rgba(255,255,255,0.65) 70%, rgba(255,255,255,0.2) 100%)',
+            }}
+          />
+        </div>
 
         {/* Main Hero Container */}
         <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Core Value Proposition */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Live Telemetry Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#2e2e2e] bg-[#181818]/90 text-[#A3A3A3] text-[11px] font-medium tracking-wide mb-6 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#D62839] animate-pulse" />
-              <span className="text-[#F5F5F5] font-semibold">CREDITIQ INTELLIGENCE</span>
-              <span className="text-[#404040]">|</span>
+          {/* Left Column: Staggered Hero Value Proposition */}
+          <motion.div
+            initial={shouldReduceMotion ? false : 'hidden'}
+            animate="show"
+            variants={{
+              hidden: { opacity: 0 },
+              show: {
+                opacity: 1,
+                transition: { staggerChildren: 0.08 },
+              },
+            }}
+            className="lg:col-span-7 space-y-6"
+          >
+            {/* Platform Tagline Pill */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                show: { opacity: 1, y: 0 },
+              }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EBF1FF] border border-[#1F5EFF]/20 text-[#1F5EFF] text-xs font-semibold"
+            >
+              <Sparkles size={14} className="text-[#1F5EFF]" />
               <span>Explainable AI for Credit Scoring</span>
-              <span className="text-[#404040]">|</span>
-              <span className="text-[#648CFF]">v2.4 Enterprise</span>
-            </div>
+            </motion.div>
 
-            {/* Exact Required Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-['Manrope'] tracking-tight text-[#F5F5F5] leading-[1.08] mb-6">
-              Smarter Credit Decisions.{' '}
-              <span className="text-[#D62839]">Greater Transparency.</span>
-            </h1>
+            {/* Main Headline (Manrope 800, 56-72px responsive) */}
+            <motion.h1
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                show: { opacity: 1, y: 0 },
+              }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-['Manrope'] text-[#0F1C2E] tracking-tight leading-[1.08]"
+            >
+              Transparent credit risk,{' '}
+              <span className="text-[#1F5EFF]">grounded in explanations.</span>
+            </motion.h1>
 
-            {/* Exact Required Supporting Text */}
-            <p className="text-base sm:text-lg text-[#A3A3A3] max-w-xl font-normal leading-relaxed mb-8">
-              CREDITIQ helps banking professionals understand credit-risk assessments through
-              interpretable machine learning architectures, deterministic employee federation, and
-              auditable regulatory risk scores.
-            </p>
+            {/* Sub-headline */}
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                show: { opacity: 1, y: 0 },
+              }}
+              className="text-base sm:text-lg text-[#5B6B7F] max-w-xl leading-relaxed"
+            >
+              {BRAND.description} Supporting authorized loan officers with interpretable machine
+              learning, counterfactual simulations, and demographic fairness analysis.
+            </motion.p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+            {/* Primary Action Buttons */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                show: { opacity: 1, y: 0 },
+              }}
+              className="pt-2 flex flex-wrap items-center gap-3.5"
+            >
+              <Link
+                to="/register"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-bold text-white bg-[#1F5EFF] hover:bg-[#1749CC] shadow-md shadow-[#1F5EFF]/25 transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#1F5EFF]"
+              >
+                <UserCheck size={16} />
+                <span>Employee Registration</span>
+                <ArrowRight size={14} />
+              </Link>
+
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md text-sm font-bold text-white bg-[#D62839] hover:bg-[#E5394B] shadow-xl shadow-[#D62839]/30 transition-all duration-200 group active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-[#0F1C2E] bg-white border border-[#E3E8EF] hover:border-[#CBD5E1] hover:bg-[#F6F8FB] shadow-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#1F5EFF]"
               >
-                <LogIn size={16} />
-                <span>Sign In to Platform</span>
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
+                <LogIn size={15} className="text-[#1F5EFF]" />
+                <span>Sign In to Bank Workspace</span>
               </Link>
+            </motion.div>
 
-              <Link
-                to="/register/stage-1"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md text-sm font-medium text-[#F5F5F5] border border-[#333333] bg-[#181818] hover:bg-[#202020] hover:border-[#444444] transition-all shadow-sm active:scale-[0.98]"
-              >
-                <UserCheck size={16} className="text-[#648CFF]" />
-                <span>Employee Registration</span>
-              </Link>
+            {/* Institutional Notice */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0 },
+                show: { opacity: 1 },
+              }}
+              className="pt-3 text-xs text-[#8896A6]"
+            >
+              <span>Decision-support tool. Final lending decisions rest with authorised bank staff.</span>
+            </motion.div>
+          </motion.div>
 
-              <Link
-                to="/register/status"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 text-xs font-medium text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
-              >
-                <Search size={14} />
-                <span>Track Application</span>
-              </Link>
-            </div>
-
-            {/* Trust highlights */}
-            <div className="mt-10 pt-6 border-t border-[#262626] flex flex-wrap items-center gap-6 text-[11px] text-[#A3A3A3]">
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={15} className="text-emerald-400" />
-                <span>Two-Stage KYC Verification</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Landmark size={15} className="text-[#648CFF]" />
-                <span>6 Certified Partner Banks</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Scale size={15} className="text-[#D62839]" />
-                <span>Equal Credit Opportunity Audited</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Live Cinematic Intelligence Panel */}
-          <div className="lg:col-span-5 w-full">
-            <div className="relative rounded-lg border border-[#2a2a2a] bg-[#181818] shadow-2xl p-6 transition-all hover:border-[#383838]">
-              {/* Card Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#262626]">
+          {/* Right Column: Interactive Card Preview of Explainable AI Score */}
+          <div className="lg:col-span-5 hidden lg:block">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: MOTION_EASE }}
+              className="rounded-xl border border-[#E3E8EF] bg-white p-6 shadow-card space-y-5"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded bg-[#202020] border border-[#333333] flex items-center justify-center text-[#D62839]">
-                    <Activity size={16} />
+                  <div className="w-8 h-8 rounded-lg bg-[#EBF1FF] flex items-center justify-center text-[#1F5EFF]">
+                    <BarChart3 size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#F5F5F5] tracking-wide">
-                      INTELLIGENT RISK TELEMETRY
-                    </h4>
-                    <span className="text-[10px] text-[#737373] font-mono">
-                      STREAM · CLUSTER-MUMBAI-01
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8896A6] block">
+                      Underwriting Preview
                     </span>
+                    <h3 className="text-sm font-bold text-[#0F1C2E]">Explainable Risk Assessment</h3>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded">
-                  FEDERATED
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#E6F6F2] text-[#13806B]">
+                  Low Risk · 842 EBM
                 </span>
               </div>
 
-              {/* Sample Live Credit Risk Assessment Stream */}
-              <div className="py-4 space-y-3">
-                <div className="p-3 rounded bg-[#101010] border border-[#262626] flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <div>
-                      <div className="text-xs font-semibold text-[#F5F5F5]">AP-7F31A · Home Loan</div>
-                      <div className="text-[10px] text-[#737373]">EBM Score: 842 · DTI Ratio 24%</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-400">LOW RISK (8.4%)</span>
-                    <div className="text-[9.5px] text-[#737373]">Approved by Policy</div>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded bg-[#101010] border border-[#262626] flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-amber-400" />
-                    <div>
-                      <div className="text-xs font-semibold text-[#F5F5F5]">AP-9C24D · Personal Loan</div>
-                      <div className="text-[10px] text-[#737373]">EBM Score: 688 · Bureau 712</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[11px] font-bold text-amber-400">MODERATE (31.7%)</span>
-                    <div className="text-[9.5px] text-[#737373]">Underwriter Review</div>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded bg-[#101010] border border-[#262626] flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-[#D62839]" />
-                    <div>
-                      <div className="text-xs font-semibold text-[#F5F5F5]">AP-3B88E · Auto Loan</div>
-                      <div className="text-[10px] text-[#737373]">EBM Score: 541 · Delinquency 2x</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[11px] font-bold text-[#D62839]">HIGH RISK (76.2%)</span>
-                    <div className="text-[9.5px] text-[#737373]">Counterfactual Generated</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Sample Bank Badge in Hero preview */}
-              <div className="pt-4 border-t border-[#262626] flex items-center justify-between">
-                <span className="text-[10px] text-[#737373] uppercase tracking-wider font-semibold">
-                  Accredited Partner:
+              {/* Feature Attribution Contributors */}
+              <div className="space-y-2.5">
+                <span className="text-[10px] uppercase font-bold text-[#8896A6] block">
+                  Top Deterministic Score Drivers
                 </span>
-                <BankBrandBadge bank={REGISTERED_BANKS[0]} size="sm" showCategory={false} />
+
+                <div className="space-y-2 text-xs">
+                  <div className="p-2.5 rounded-lg bg-[#F6F8FB] border border-[#E3E8EF] flex items-center justify-between">
+                    <div>
+                      <strong className="text-[#0F1C2E] block font-semibold">Debt Service Ratio (18.4%)</strong>
+                      <span className="text-[10px] text-[#5B6B7F]">Healthy cashflow buffer</span>
+                    </div>
+                    <span className="font-mono font-bold text-[#13806B]">+48 pts</span>
+                  </div>
+
+                  <div className="p-2.5 rounded-lg bg-[#F6F8FB] border border-[#E3E8EF] flex items-center justify-between">
+                    <div>
+                      <strong className="text-[#0F1C2E] block font-semibold">Bureau Track Record (8 yrs)</strong>
+                      <span className="text-[10px] text-[#5B6B7F]">Zero past delinquency events</span>
+                    </div>
+                    <span className="font-mono font-bold text-[#13806B]">+32 pts</span>
+                  </div>
+
+                  <div className="p-2.5 rounded-lg bg-[#F6F8FB] border border-[#E3E8EF] flex items-center justify-between">
+                    <div>
+                      <strong className="text-[#0F1C2E] block font-semibold">Working Capital Ratio</strong>
+                      <span className="text-[10px] text-[#5B6B7F]">Moderate seasonal fluctuation</span>
+                    </div>
+                    <span className="font-mono font-bold text-[#B45F06]">-12 pts</span>
+                  </div>
+                </div>
               </div>
-            </div>
+
+              <div className="pt-2 border-t border-[#E3E8EF] flex items-center justify-between text-xs text-[#5B6B7F]">
+                <span>Interpretable Boosting Machine (EBM)</span>
+                <span className="font-semibold text-[#1F5EFF]">Auditable Scorecard</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Netflix-Inspired Horizontal Content Rail: Explainable AI Engine Capabilities */}
-      <section id="governance" className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[#262626] bg-[#101010]">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <div className="flex items-center gap-2 text-[#D62839] text-[10px] font-bold tracking-widest uppercase mb-1">
-                <span className="w-2 h-2 rounded-full bg-[#D62839]" />
-                EXPLAINABILITY ARCHITECTURE
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-['Manrope'] text-[#F5F5F5]">
-                Interpretable Intelligence for Regulated Banking
-              </h2>
-            </div>
-            <p className="text-xs text-[#A3A3A3] max-w-sm hidden md:block leading-relaxed">
-              Black-box predictions are unacceptable in commercial banking. CREDITIQ provides exact
-              feature contributions and actionable counterfactual recourse.
-            </p>
+      {/* Federated Partner Banks Horizontal Row */}
+      <section className="w-full border-b border-[#E3E8EF] bg-[#F6F8FB] py-6 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="shrink-0">
+            <span className="text-[11px] uppercase font-bold tracking-wider text-[#8896A6] block">
+              Federated Partner Institutions
+            </span>
+            <span className="text-xs text-[#5B6B7F]">Fictional accredited banking network</span>
           </div>
 
-          {/* Horizontal Feature Cards Rail */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-lg border border-[#262626] bg-[#181818] hover:border-[#D62839]/60 hover:bg-[#202020] transition-all duration-200 group">
-              <div className="w-10 h-10 rounded bg-[#202020] border border-[#333333] flex items-center justify-center text-[#D62839] mb-5 group-hover:bg-[#D62839] group-hover:text-white transition-colors">
-                <Cpu size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#F5F5F5] mb-2 font-['Manrope']">
-                Explainable Boosting Machines (EBM)
-              </h3>
-              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-4">
-                Generalized additive models with pairwise interaction terms that produce exact,
-                mathematical feature weights for every individual applicant score.
-              </p>
-              <div className="text-[11px] font-semibold text-[#D62839] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                <span>Deterministic Interpretability</span>
-                <ChevronRight size={14} />
-              </div>
-            </div>
-
-            <div className="p-6 rounded-lg border border-[#262626] bg-[#181818] hover:border-[#648CFF]/60 hover:bg-[#202020] transition-all duration-200 group">
-              <div className="w-10 h-10 rounded bg-[#202020] border border-[#333333] flex items-center justify-center text-[#648CFF] mb-5 group-hover:bg-[#648CFF] group-hover:text-white transition-colors">
-                <Sliders size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#F5F5F5] mb-2 font-['Manrope']">
-                Counterfactual What-If Simulator
-              </h3>
-              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-4">
-                Empowers credit underwriters to surface minimal actionable adjustments an applicant can
-                make to transition from high-risk rejection to approved underwriting status.
-              </p>
-              <div className="text-[11px] font-semibold text-[#648CFF] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                <span>Actionable Recourse</span>
-                <ChevronRight size={14} />
-              </div>
-            </div>
-
-            <div className="p-6 rounded-lg border border-[#262626] bg-[#181818] hover:border-emerald-500/60 hover:bg-[#202020] transition-all duration-200 group">
-              <div className="w-10 h-10 rounded bg-[#202020] border border-[#333333] flex items-center justify-center text-emerald-400 mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                <Scale size={20} />
-              </div>
-              <h3 className="text-base font-bold text-[#F5F5F5] mb-2 font-['Manrope']">
-                Fairness & Demographic Parity Auditing
-              </h3>
-              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-4">
-                Continuous disparity monitoring across demographic subgroups to ensure full compliance
-                with Equal Credit Opportunity and fair-lending mandates.
-              </p>
-              <div className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                <span>Algorithmic Fairness</span>
-                <ChevronRight size={14} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Netflix-Inspired Horizontal Content Rail: Partner Banks */}
-      <section id="registered-banks" className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[#262626] bg-[#181818]">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
-            <div>
-              <div className="flex items-center gap-2 text-[#648CFF] text-[10px] font-bold tracking-widest uppercase mb-1">
-                <span className="w-2 h-2 rounded-full bg-[#648CFF]" />
-                INSTITUTIONAL ECOSYSTEM
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-['Manrope'] text-[#F5F5F5]">
-                Federated Across India's Premier Banking Institutions
-              </h2>
-            </div>
-            <p className="text-xs text-[#A3A3A3] max-w-sm mt-2 md:mt-0 leading-relaxed">
-              CREDITIQ verifies employee credentials strictly against official banking domains and
-              institutional HRMS records.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {REGISTERED_BANKS.map((bank) => (
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            {BANKS.slice(0, 5).map((bank) => (
               <div
                 key={bank.id}
-                className="p-4 rounded-lg border border-[#2a2a2a] bg-[#202020] hover:bg-[#262626] hover:border-[#383838] transition-all duration-200 group"
+                className="flex items-center gap-2 p-2 rounded-lg bg-white border border-[#E3E8EF] shadow-xs"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <BankBrandBadge bank={bank} size="md" showDomain={false} />
-                  <span className="text-[10px] font-mono text-[#A3A3A3] bg-[#181818] px-2 py-0.5 rounded border border-[#2e2e2e]">
-                    {bank.category}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-[11px] pt-3 border-t border-[#2a2a2a] text-[#A3A3A3]">
-                  <span className="font-mono text-[#648CFF]">@{bank.domain}</span>
-                  <span className="text-[10px] text-[#737373]">{bank.headquarters}</span>
-                </div>
+                <BankBrandBadge bank={bank} size="sm" showDomain={true} />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Two-Stage Banking Employee Verification Showcase */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-[#262626] bg-[#101010]">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-14">
-            <span className="text-[#D62839] text-[10px] font-bold tracking-widest uppercase">
-              ZERO-TRUST ONBOARDING
+      {/* 3-Step Core Workflow: Assess -> Explain -> Review */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#E3E8EF]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1F5EFF]">
+              Workflow Architecture
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-['Manrope'] text-[#F5F5F5] mt-1">
-              Two-Stage Banking Employee Verification
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-['Manrope'] text-[#0F1C2E] tracking-tight">
+              Three steps to transparent commercial lending.
             </h2>
+            <p className="text-sm text-[#5B6B7F]">
+              Designed around institutional banking workflows to deliver full auditability at every stage.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Stage 1 Box */}
-            <div className="p-7 rounded-lg border border-[#262626] bg-[#181818] relative">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold text-[#D62839] tracking-wider uppercase">
-                  STAGE 01
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#202020] border border-[#333333] text-[#A3A3A3]">
-                  Citizen Identity
-                </span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-4 hover:-translate-y-1 transition-all duration-200">
+              <div className="w-10 h-10 rounded-lg bg-[#EBF1FF] flex items-center justify-center text-[#1F5EFF] font-bold text-sm">
+                01
               </div>
-              <h4 className="text-lg font-bold text-[#F5F5F5] mb-2 font-['Manrope']">
-                Aadhaar e-KYC Verification
-              </h4>
-              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-5">
-                Validates the employee's legal identity via masked Aadhaar number and time-limited
-                one-time password (OTP) sent to the UIDAI-linked mobile phone.
+              <h3 className="text-lg font-bold text-[#0F1C2E]">Assess Applicant</h3>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Ingest corporate financials, tax records, and bureau histories with automatic schema
+                validation and data integrity audits.
               </p>
-              <ul className="space-y-2.5 text-xs text-[#A3A3A3]">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-400" />
-                  <span>Masked 12-digit format with client-side zero-storage</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-400" />
-                  <span>Interactive OTP countdown & resend throttle</span>
-                </li>
-              </ul>
-              <div className="mt-6 pt-4 border-t border-[#262626]">
-                <Link
-                  to="/register/stage-1"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D62839] hover:text-[#E5394B] transition-colors"
-                >
-                  <span>Launch Stage 1 Verification</span>
-                  <ChevronRight size={14} />
-                </Link>
-              </div>
             </div>
 
-            {/* Stage 2 Box */}
-            <div className="p-7 rounded-lg border border-[#262626] bg-[#181818] relative">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold text-[#648CFF] tracking-wider uppercase">
-                  STAGE 02
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#202020] border border-[#333333] text-[#A3A3A3]">
-                  Institutional Affiliation
-                </span>
+            {/* Step 2 */}
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-4 hover:-translate-y-1 transition-all duration-200">
+              <div className="w-10 h-10 rounded-lg bg-[#E6F6F2] flex items-center justify-center text-[#13806B] font-bold text-sm">
+                02
               </div>
-              <h4 className="text-lg font-bold text-[#F5F5F5] mb-2 font-['Manrope']">
-                Bank Affiliation & ID OCR
-              </h4>
-              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-5">
-                Enforces official bank domain matching (@hdfcbank.com, @sbi.co.in), work email OTP,
-                and simulated OCR validation on the uploaded physical employee ID badge.
+              <h3 className="text-lg font-bold text-[#0F1C2E]">Explain Scoring Decisions</h3>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Generate exact feature contributions using Generalized Additive Models (GAM / EBM). Every
+                score point is attributed directly to verified input features.
               </p>
-              <ul className="space-y-2.5 text-xs text-[#A3A3A3]">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[#648CFF]" />
-                  <span>Dynamic bank logo & registered domain matching</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[#648CFF]" />
-                  <span>Automated 3-attempt escalation to Compliance Officer</span>
-                </li>
-              </ul>
-              <div className="mt-6 pt-4 border-t border-[#262626]">
-                <Link
-                  to="/register/status"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#648CFF] hover:text-[#7B9EFF] transition-colors"
-                >
-                  <span>Check Current Request Status</span>
-                  <ChevronRight size={14} />
-                </Link>
+            </div>
+
+            {/* Step 3 */}
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-4 hover:-translate-y-1 transition-all duration-200">
+              <div className="w-10 h-10 rounded-lg bg-[#FDF7E9] flex items-center justify-center text-[#B8892D] font-bold text-sm">
+                03
               </div>
+              <h3 className="text-lg font-bold text-[#0F1C2E]">Review & Counterfactual Recourse</h3>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Empower credit underwriters with counterfactual "what-if" simulations and demographic
+                parity surveillance before rendering lending approvals.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Netflix-Style Cinematic Call to Action Banner */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#101010]">
-        <div className="max-w-4xl mx-auto rounded-lg border border-[#2a2a2a] bg-[#181818] p-8 sm:p-12 text-center shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#D62839]" />
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-['Manrope'] text-[#F5F5F5] mb-3">
-            Ready to Experience Transparent Credit Risk Underwriting?
-          </h2>
-          <p className="text-xs sm:text-sm text-[#A3A3A3] max-w-xl mx-auto mb-8 leading-relaxed">
-            Connect with your designated bank credentials or register your verified banking employee
-            identity through our secure, multi-tier onboarding gateway.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/login"
-              className="px-7 py-3 rounded-md text-xs font-bold text-white bg-[#D62839] hover:bg-[#E5394B] shadow-xl shadow-[#D62839]/30 transition-all duration-200"
-            >
-              Sign In with Corporate Account
-            </Link>
-            <Link
-              to="/register/stage-1"
-              className="px-6 py-3 rounded-md text-xs font-semibold text-[#F5F5F5] border border-[#333333] bg-[#202020] hover:bg-[#282828] transition-all"
-            >
-              Initiate Employee Registration
-            </Link>
+      {/* Capabilities Matrix with Honest Status Tags */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1F5EFF]">
+              Intelligence Modules
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-['Manrope'] text-[#0F1C2E] tracking-tight">
+              Platform Capabilities & Governance
+            </h2>
+            <p className="text-sm text-[#5B6B7F]">
+              Accredited feature attributions and counterfactual models built for enterprise credit risk.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-3">
+              <div className="flex items-center justify-between">
+                <BarChart3 size={20} className="text-[#1F5EFF]" />
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#E6F6F2] text-[#13806B]">
+                  ACTIVE
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-[#0F1C2E]">Explainable Boosting (EBM)</h4>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Deterministic mathematical scorecards showing exact marginal impacts for each underwriting parameter.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-3">
+              <div className="flex items-center justify-between">
+                <Sliders size={20} className="text-[#13806B]" />
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#E6F6F2] text-[#13806B]">
+                  ACTIVE
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-[#0F1C2E]">What-If Counterfactuals</h4>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Actionable applicant recourse pathways indicating exact minimum changes required for approval.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-3">
+              <div className="flex items-center justify-between">
+                <Scale size={20} className="text-[#B8892D]" />
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#E6F6F2] text-[#13806B]">
+                  ACTIVE
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-[#0F1C2E]">Demographic Fairness</h4>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Continuous surveillance for disparate impact and demographic parity across geographic sectors.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl border border-[#E3E8EF] bg-white shadow-card space-y-3">
+              <div className="flex items-center justify-between">
+                <Building2 size={20} className="text-[#0B2A5B]" />
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF1FF] text-[#1F5EFF]">
+                  ISOLATED
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-[#0F1C2E]">Bank-Level Isolation</h4>
+              <p className="text-xs text-[#5B6B7F] leading-relaxed">
+                Strict partition guarantees ensuring applicant portfolios and risk policies never cross institutional boundaries.
+              </p>
+            </div>
           </div>
         </div>
       </section>

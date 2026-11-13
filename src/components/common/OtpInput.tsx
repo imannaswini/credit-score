@@ -1,71 +1,53 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Clock, RefreshCw, CheckCircle2, AlertCircle, Shield } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface OtpInputProps {
   length?: number;
   expectedOtp?: string;
-  onVerify: (otp: string) => boolean | Promise<boolean>;
-  onResend?: () => void;
   countdownSeconds?: number;
-  helperText?: string;
+  onVerify: (otp: string) => Promise<boolean>;
+  onResend?: () => void;
   title?: string;
+  helperText?: string;
 }
 
 export const OtpInput: React.FC<OtpInputProps> = ({
   length = 6,
   expectedOtp = '123456',
+  countdownSeconds = 45,
   onVerify,
   onResend,
-  countdownSeconds = 45,
-  helperText = 'Enter the 6-digit verification code sent to your registered channel.',
-  title = 'One-Time Verification Code',
+  title = 'One-Time Verification Passcode',
+  helperText,
 }) => {
   const [digits, setDigits] = useState<string[]>(Array(length).fill(''));
-  const [timeLeft, setTimeLeft] = useState(countdownSeconds);
   const [isVerifying, setIsVerifying] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(countdownSeconds);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
-    if (timeLeft <= 0) return;
+    if (secondsLeft <= 0) return;
     const interval = setInterval(() => {
-      setTimeLeft((prev) => prev - 1);
+      setSecondsLeft((s) => s - 1);
     }, 1000);
     return () => clearInterval(interval);
-  }, [timeLeft]);
+  }, [secondsLeft]);
 
-  const handleChange = (index: number, value: string) => {
-    // Only accept numeric
-    const cleanVal = value.replace(/\D/g, '');
-    if (!cleanVal) {
-      const newDigits = [...digits];
-      newDigits[index] = '';
-      setDigits(newDigits);
-      return;
-    }
-
-    // Support paste of multiple characters
-    if (cleanVal.length > 1) {
-      const pasted = cleanVal.slice(0, length).split('');
-      const newDigits = [...digits];
-      pasted.forEach((ch, i) => {
-        if (i < length) newDigits[i] = ch;
-      });
-      setDigits(newDigits);
-      const nextFocus = Math.min(pasted.length, length - 1);
-      inputRefs.current[nextFocus]?.focus();
-      return;
-    }
-
+  const handleChange = (index: number, val: string) => {
+    const char = val.replace(/\D/g, '').slice(-1);
     const newDigits = [...digits];
-    newDigits[index] = cleanVal.slice(-1);
+    newDigits[index] = char;
     setDigits(newDigits);
     setError(null);
 
-    // Auto advance
-    if (index < length - 1 && cleanVal) {
+    if (char && index < length - 1) {
       inputRefs.current[index + 1]?.focus();
+    }
+
+    if (newDigits.every((d) => d !== '')) {
+      handleAutoSubmit(newDigits.join(''));
     }
   };
 
@@ -75,160 +57,129 @@ export const OtpInput: React.FC<OtpInputProps> = ({
     }
   };
 
-  const fullCode = digits.join('');
-  const isComplete = fullCode.length === length;
+  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, length);
+    if (!pasted) return;
 
-  const handleSubmit = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!isComplete || isVerifying || isSuccess) return;
-
-    setIsVerifying(true);
+    const newDigits = [...digits];
+    for (let i = 0; i < length; i++) {
+      newDigits[i] = pasted[i] || '';
+    }
+    setDigits(newDigits);
     setError(null);
 
+    const nextIndex = Math.min(pasted.length, length - 1);
+    inputRefs.current[nextIndex]?.focus();
+
+    if (pasted.length === length) {
+      handleAutoSubmit(pasted);
+    }
+  };
+
+  const handleAutoSubmit = async (code: string) => {
+    setIsVerifying(true);
+    setError(null);
     try {
-      await new Promise((res) => setTimeout(res, 500));
-      const valid = await onVerify(fullCode);
-      if (valid) {
+      const ok = await onVerify(code);
+      if (ok) {
         setIsSuccess(true);
       } else {
-        setError(`Invalid code. Expected demonstration OTP is ${expectedOtp}`);
+        setError('Incorrect verification code. Please try again.');
       }
-    } catch {
-      setError('Verification service unavailable. Please try again.');
+    } catch (err: any) {
+      setError(err?.message || 'Verification failed. Please retry.');
     } finally {
       setIsVerifying(false);
     }
   };
 
-  const handleResend = () => {
-    if (timeLeft > 0) return;
-    setTimeLeft(countdownSeconds);
+  const handleResendClick = () => {
     setDigits(Array(length).fill(''));
+    setSecondsLeft(countdownSeconds);
     setError(null);
     setIsSuccess(false);
     inputRefs.current[0]?.focus();
     if (onResend) onResend();
   };
 
-  const handleAutoFillDemo = () => {
-    const chars = expectedOtp.slice(0, length).split('');
-    setDigits(chars);
-    setError(null);
-  };
-
   return (
-    <div className="w-full flex flex-col gap-4 p-5 rounded-lg border border-[#262626] bg-[#181818] shadow-2xl">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Shield size={16} className="text-[#D62839]" />
-          <h4 className="text-xs font-semibold text-[#F5F5F5]">{title}</h4>
-        </div>
-        {/* Demo Helper Badge */}
-        <button
-          type="button"
-          onClick={handleAutoFillDemo}
-          className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#202020] border border-[#333333] text-[#A3A3A3] hover:text-[#F5F5F5] hover:border-[#648CFF]/50 transition-colors"
-          title="Click to auto-fill sample OTP"
-        >
-          Mock OTP: <span className="font-bold text-[#648CFF]">{expectedOtp}</span>
-        </button>
+    <div className="space-y-4">
+      <div>
+        <h4 className="text-sm font-bold font-['Manrope'] text-[#0F1C2E]">{title}</h4>
+        {helperText && <p className="text-xs text-[#5B6B7F] mt-1">{helperText}</p>}
       </div>
 
-      <p className="text-[11px] text-[#A3A3A3] leading-relaxed">{helperText}</p>
-
-      {/* Digits Boxes */}
-      <div className="flex items-center justify-between gap-2 my-1">
-        {digits.map((digit, i) => (
-          <input
-            key={i}
-            ref={(el) => {
-              inputRefs.current[i] = el;
-            }}
-            type="text"
-            inputMode="numeric"
-            maxLength={1}
-            value={digit}
-            disabled={isSuccess || isVerifying}
-            onChange={(e) => handleChange(i, e.target.value)}
-            onKeyDown={(e) => handleKeyDown(i, e)}
-            className={`w-11 h-12 text-center text-lg font-bold font-mono rounded-md border bg-[#101010] transition-all outline-none ${
-              isSuccess
-                ? 'border-emerald-500 text-emerald-400 bg-emerald-950/20'
-                : error
-                ? 'border-[#D62839] text-[#D62839]'
-                : digit
-                ? 'border-[#648CFF] text-[#F5F5F5]'
-                : 'border-[#262626] text-[#F5F5F5] focus:border-[#D62839]'
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* Error or Success feedback */}
       {error && (
-        <div className="flex items-center gap-2 text-[11px] text-[#D62839] bg-[#D62839]/10 border border-[#D62839]/30 p-2.5 rounded-md">
-          <AlertCircle size={14} className="shrink-0" />
+        <div className="flex items-center gap-2 p-2.5 rounded-md border border-[#B45F06]/30 bg-[#FFF4E0] text-[#B45F06] text-xs">
+          <AlertCircle size={15} className="shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
-      {isSuccess && (
-        <div className="flex items-center gap-2 text-[11px] text-emerald-400 bg-emerald-950/20 border border-emerald-500/30 p-2.5 rounded-md">
-          <CheckCircle2 size={14} className="shrink-0" />
-          <span className="font-medium">Verification confirmed successfully.</span>
+      {isSuccess ? (
+        <div className="flex items-center gap-2.5 p-3 rounded-md border border-[#13806B]/30 bg-[#E6F6F2] text-[#13806B] text-xs">
+          <CheckCircle2 size={16} className="shrink-0" />
+          <span className="font-semibold">Code Verified Successfully</span>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2">
+          {digits.map((digit, idx) => (
+            <input
+              key={idx}
+              ref={(el) => {
+                inputRefs.current[idx] = el;
+              }}
+              type="text"
+              inputMode="numeric"
+              maxLength={1}
+              value={digit}
+              disabled={isVerifying || isSuccess}
+              onChange={(e) => handleChange(idx, e.target.value)}
+              onKeyDown={(e) => handleKeyDown(idx, e)}
+              onPaste={handlePaste}
+              className={`w-11 h-12 text-center text-lg font-bold font-mono rounded-lg border transition-all ${
+                error
+                  ? 'border-[#B45F06] bg-[#FFF4E0]/40 text-[#B45F06]'
+                  : isSuccess
+                  ? 'border-[#13806B] bg-[#E6F6F2] text-[#13806B]'
+                  : 'border-[#E3E8EF] bg-white text-[#0F1C2E] focus:border-[#1F5EFF] focus:ring-2 focus:ring-[#1F5EFF]/20 focus:outline-none'
+              } disabled:opacity-50`}
+              aria-label={`Digit ${idx + 1}`}
+            />
+          ))}
         </div>
       )}
 
-      {/* Action / Countdown Row */}
-      <div className="flex items-center justify-between pt-1 border-t border-[#262626] text-[11px]">
-        <div className="flex items-center gap-1.5 text-[#A3A3A3]">
-          <Clock size={13} className="text-[#737373]" />
-          {timeLeft > 0 ? (
-            <span>
-              Resend code in <strong className="text-[#F5F5F5] font-mono">{timeLeft}s</strong>
-            </span>
+      {/* Footer countdown and quick fill demo */}
+      <div className="flex items-center justify-between text-xs text-[#5B6B7F]">
+        <div>
+          {secondsLeft > 0 ? (
+            <span>Resend in <strong className="font-mono text-[#0F1C2E]">{secondsLeft}s</strong></span>
           ) : (
-            <span className="text-amber-400">Code expired</span>
+            <button
+              type="button"
+              onClick={handleResendClick}
+              className="text-[#1F5EFF] font-semibold hover:underline inline-flex items-center gap-1"
+            >
+              <RefreshCw size={12} />
+              <span>Resend Code</span>
+            </button>
           )}
         </div>
 
         <button
           type="button"
-          onClick={handleResend}
-          disabled={timeLeft > 0 || isVerifying || isSuccess}
-          className={`flex items-center gap-1 text-xs font-medium transition-colors ${
-            timeLeft > 0 || isVerifying || isSuccess
-              ? 'text-[#525252] cursor-not-allowed'
-              : 'text-[#648CFF] hover:text-[#7B9EFF]'
-          }`}
+          onClick={() => {
+            const demoArr = expectedOtp.split('');
+            setDigits(demoArr);
+            handleAutoSubmit(expectedOtp);
+          }}
+          className="text-[#5B6B7F] hover:text-[#1F5EFF] hover:underline text-[11px]"
         >
-          <RefreshCw size={12} />
-          Resend OTP
+          Use Demo OTP ({expectedOtp})
         </button>
       </div>
-
-      {/* Verify Button */}
-      {!isSuccess && (
-        <button
-          type="button"
-          onClick={() => handleSubmit()}
-          disabled={!isComplete || isVerifying}
-          className={`w-full py-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
-            isComplete && !isVerifying
-              ? 'bg-[#D62839] hover:bg-[#E5394B] text-white shadow-lg shadow-[#D62839]/20'
-              : 'bg-[#202020] text-[#737373] cursor-not-allowed border border-[#262626]'
-          }`}
-        >
-          {isVerifying ? (
-            <>
-              <RefreshCw size={14} className="animate-spin" />
-              <span>Verifying Code...</span>
-            </>
-          ) : (
-            <span>Verify & Proceed</span>
-          )}
-        </button>
-      )}
     </div>
   );
 };

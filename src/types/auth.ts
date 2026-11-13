@@ -1,13 +1,16 @@
-export type UserRole = 'employee' | 'admin' | 'superadmin';
+// Avenor Authentication & Banking Types (v2)
+// Platform scope: Single user role — verified bank employee.
+
+export type UserRole = 'employee';
 
 export interface User {
   id: string;
   email: string;
   fullName: string;
   role: UserRole;
-  bankId?: string;
-  bankName?: string;
-  employeeId?: string;
+  bankId: string;
+  bankName: string;
+  employeeId: string;
   avatar?: string;
   title?: string;
 }
@@ -18,60 +21,50 @@ export interface Bank {
   shortName: string;
   code: string;
   domain: string;
-  primaryColor: string;
-  accentColor: string;
+  accent: string;
+  accentLight?: string;
+  logoSvg?: string;
   hrmsPrefix: string;
   headquarters: string;
-  category: 'Public Sector' | 'Private Sector' | 'Foreign Bank';
+  category?: string;
+  loanProducts?: string[];
 }
 
-export type RegistrationStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'RESUBMISSION_REQUIRED';
-
-export interface RegistrationRecord {
-  id: string; // e.g. "CR-REG-2026-8941"
+export interface Stage1Verification {
   fullName: string;
-  mobileNumber: string;
-  aadhaarLast4: string;
-  isAadhaarVerified: boolean;
-  aadhaarVerifiedAt: string;
+  verificationToken: string;
+  verifiedAt: string;
+}
 
+export interface BankAssessment {
+  id: string;
   bankId: string;
-  bankName: string;
-  workEmail: string;
-  isEmailVerified: boolean;
-  emailVerifiedAt: string;
-  employeeId: string;
-
-  idCardFileName: string;
-  idCardPreviewUrl: string;
-  ocrExtracted: {
-    name: string;
-    bankName: string;
+  applicantRef: string;
+  applicantName: string;
+  loanProduct: string;
+  loanAmount: string;
+  riskRating: 'Low risk' | 'Moderate' | 'High risk' | 'Low' | 'Medium' | 'High';
+  probability: string;
+  ebmScore: number;
+  riskScore100?: number;
+  status: 'Completed' | 'Pending review' | 'Underwriting in progress' | 'Approved' | 'Rejected' | 'Further Review' | 'Further Inspection' | 'Approve' | 'Reject';
+  date: string;
+  decision?: 'Approved' | 'Rejected' | 'Further Review' | 'Further Inspection' | 'Approve' | 'Reject';
+  decisionNotes?: string;
+  decisionReason?: string;
+  aiRecommendation?: 'Approve' | 'Reject' | 'Further Inspection';
+  aiRecommendationReason?: string;
+  assessedBy?: {
     employeeId: string;
-    department?: string;
-    confidenceScore: number;
-    nameMatches: boolean;
-    idMatches: boolean;
-    designation?: string;
+    fullName: string;
+    title: string;
   };
-  recordMatchingStatus: 'EXACT_MATCH' | 'PARTIAL_MATCH' | 'NOT_FOUND';
-  emailDomainStatus: 'VERIFIED' | 'MISMATCH';
-
-  verificationAttempts: number; // up to 3 failed attempts before flagging
-  status: RegistrationStatus;
-  submittedAt: string;
-  reviewedAt?: string;
-  reviewedBy?: string;
-  adminComment?: string;
-  rejectionReason?: string;
-  resubmissionReason?: string;
+  timestamp?: string;
+  accountNumber?: string;
+  panNumber?: string;
+  branchIfsc?: string;
+  interestRate?: number;
+  tenureMonths?: number;
+  monthlyEmi?: string;
+  policyEligible?: boolean;
 }
-
-export interface Stage1Data {
-  fullName: string;
-  mobileNumber: string;
-  aadhaarNumber: string; // 12 digits
-  isVerified: boolean;
-  verifiedAt?: string;
-}
-

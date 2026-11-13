@@ -1,13 +1,14 @@
 import React from 'react';
-import { Landmark, ShieldCheck } from 'lucide-react';
-import { Bank } from '../../types/auth';
+import { Landmark } from 'lucide-react';
+import { BankConfig, getBankById } from '../../config/banks';
 
 interface BankBrandBadgeProps {
-  bank?: Bank | null;
+  bank?: Partial<BankConfig> | null;
   size?: 'sm' | 'md' | 'lg';
   showDomain?: boolean;
   showCategory?: boolean;
   className?: string;
+  inverse?: boolean;
 }
 
 export const BankBrandBadge: React.FC<BankBrandBadgeProps> = ({
@@ -16,125 +17,125 @@ export const BankBrandBadge: React.FC<BankBrandBadgeProps> = ({
   showDomain = true,
   showCategory = false,
   className = '',
+  inverse = false,
 }) => {
-  if (!bank) {
+  if (!bank || !bank.id) {
     return (
-      <div className={`flex items-center gap-2.5 text-[#A3A3A3] ${className}`}>
-        <div className="w-8 h-8 rounded bg-[#181818] border border-[#262626] flex items-center justify-center text-[#A3A3A3]">
+      <div className={`flex items-center gap-2.5 text-[#5B6B7F] ${className}`}>
+        <div className="w-8 h-8 rounded-md bg-[#F6F8FB] border border-[#E3E8EF] flex items-center justify-center text-[#5B6B7F]">
           <Landmark size={16} />
         </div>
         <div className="flex flex-col">
-          <span className="text-xs font-semibold text-[#F5F5F5]">Select Partner Bank</span>
-          <span className="text-[10px] text-[#737373]">Official accredited institution</span>
+          <span className="text-xs font-semibold text-[#0F1C2E]">Select Bank</span>
+          <span className="text-[10px] text-[#8896A6]">Fictional partner institution</span>
         </div>
       </div>
     );
   }
 
-  // Specialized crisp vector marks for registered banks
-  const renderBankMark = () => {
+  const bankData = getBankById(bank.id);
+  const accent = bank.accent || bankData.accent || '#1F5EFF';
+
+  const renderMark = () => {
     switch (bank.id) {
       case 'meridian':
         return (
-          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1 text-[#648CFF]" stroke="currentColor" strokeWidth="2">
-            <path d="M3 21h18M3 10h18M5 10v11M9 10v11M15 10v11M19 10v11M12 2L2 7h20L12 2z" />
+          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 19V7L12 13L20 7V19M12 13V20" />
           </svg>
         );
-      case 'hdfc':
+      case 'pinnacle':
         return (
-          <div className="w-full h-full flex items-center justify-center p-1">
-            <div className="w-4 h-4 bg-[#648CFF] grid grid-cols-2 gap-0.5 p-0.5 rounded-[2px]">
-              <div className="bg-[#181818] rounded-[1px]" />
-              <div className="bg-[#648CFF] rounded-[1px]" />
-              <div className="bg-[#648CFF] rounded-[1px]" />
-              <div className="bg-[#181818] rounded-[1px]" />
-            </div>
-          </div>
+          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 4L20 20H4L12 4Z" />
+            <path d="M12 12V20" />
+          </svg>
         );
-      case 'sbi':
+      case 'harbor':
         return (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="w-5 h-5 rounded-full border-2 border-[#648CFF] relative flex items-center justify-center">
-              <div className="w-1.5 h-1.5 bg-[#648CFF] rounded-full" />
-              <div className="w-0.5 h-2.5 bg-[#648CFF] absolute bottom-0" />
-            </div>
-          </div>
+          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 8V16M8 12H16" />
+          </svg>
         );
-      case 'icici':
+      case 'crestline':
         return (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="w-4 h-4 rounded-full border-2 border-[#D62839] flex items-center justify-center">
-              <div className="w-2 h-2 rounded-full bg-[#D62839]" />
-            </div>
-          </div>
+          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 17L10 10L14 14L19 8" />
+            <circle cx="19" cy="8" r="1.5" fill={accent} />
+          </svg>
         );
-      case 'axis':
+      case 'summit':
         return (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[11px] border-t-[#D62839]" />
-          </div>
+          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 20L12 6L20 20H4Z" />
+          </svg>
         );
-      case 'kotak':
+      case 'vanguard':
         return (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="text-[#D62839] font-extrabold text-xs">∞</div >
-          </div>
+          <svg viewBox="0 0 24 24" fill="none" className="w-full h-full p-1" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 8L12 18L18 8" />
+            <path d="M9 8H15" />
+          </svg>
         );
       default:
-        return <Landmark size={size === 'sm' ? 14 : size === 'lg' ? 20 : 16} className="text-[#648CFF]" />;
+        return <Landmark size={size === 'sm' ? 14 : size === 'lg' ? 20 : 16} style={{ color: accent }} />;
     }
   };
 
-  const getContainerSize = () => {
-    switch (size) {
-      case 'sm':
-        return 'w-6 h-6 rounded';
-      case 'lg':
-        return 'w-10 h-10 rounded-md';
-      case 'md':
-      default:
-        return 'w-8 h-8 rounded-md';
-    }
-  };
+  const containerSize =
+    size === 'sm' ? 'w-6 h-6 rounded' : size === 'lg' ? 'w-10 h-10 rounded-lg' : 'w-8 h-8 rounded-md';
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      {/* Bank Icon Container */}
       <div
-        className={`${getContainerSize()} flex items-center justify-center border border-[#2a2a2a] bg-[#181818] overflow-hidden transition-all duration-200`}
+        className={`${containerSize} flex items-center justify-center shrink-0 border transition-all ${
+          inverse ? 'bg-white/10 border-white/20' : 'bg-[#F6F8FB] border-[#E3E8EF] shadow-xs'
+        }`}
+        style={{ borderColor: inverse ? undefined : `${accent}30` }}
       >
-        {renderBankMark()}
+        {renderMark()}
       </div>
 
-      {/* Bank Details */}
       <div className="flex flex-col min-w-0">
         <div className="flex items-center gap-1.5">
           <span
-            className={`font-semibold text-[#F5F5F5] truncate ${
-              size === 'sm' ? 'text-xs' : size === 'lg' ? 'text-base' : 'text-sm'
-            }`}
+            className={`font-bold font-['Manrope'] truncate ${
+              inverse ? 'text-white' : 'text-[#0F1C2E]'
+            } ${size === 'sm' ? 'text-xs' : size === 'lg' ? 'text-sm' : 'text-xs'}`}
           >
-            {bank.name}
+            {bank.name || bankData.name}
           </span>
-          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded tracking-wide text-[#A3A3A3] border border-[#2e2e2e] bg-[#202020]">
-            {bank.code}
+          <span
+            className="text-[9px] font-mono px-1.5 py-0.2 rounded font-semibold uppercase tracking-wider"
+            style={{
+              backgroundColor: `${accent}15`,
+              color: accent,
+            }}
+          >
+            {bank.code || bankData.code}
           </span>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] text-[#A3A3A3] mt-0.5">
-          {showDomain && (
-            <span className="flex items-center gap-1 font-mono text-[9.5px] text-[#A3A3A3]">
-              <ShieldCheck size={11} className="text-[#648CFF]" />
-              @{bank.domain}
-            </span>
-          )}
-          {showCategory && (
-            <>
-              <span className="text-[#404040]">·</span>
-              <span className="text-[#737373]">{bank.category}</span>
-            </>
-          )}
-        </div>
+        {showDomain && (
+          <span
+            className={`font-mono truncate ${
+              inverse ? 'text-white/70' : 'text-[#5B6B7F]'
+            } ${size === 'sm' ? 'text-[9.5px]' : 'text-[10px]'}`}
+          >
+            @{bank.domain || bankData.domain}
+          </span>
+        )}
+
+        {showCategory && bankData.category && (
+          <span
+            className={`text-[9.5px] truncate ${
+              inverse ? 'text-white/60' : 'text-[#8896A6]'
+            }`}
+          >
+            {bankData.category} · {bankData.headquarters}
+          </span>
+        )}
       </div>
     </div>
   );

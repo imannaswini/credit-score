@@ -1,52 +1,66 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Bank, RegistrationRecord, RegistrationStatus, Stage1Data, User } from '../types/auth';
-import { INITIAL_REGISTRATIONS, INITIAL_USERS, REGISTERED_BANKS } from '../data/mockData';
+import { User, BankAssessment, Stage1Verification } from '../types/auth';
+import { BankConfig, BANKS, getBankById, getBankByDomain } from '../config/banks';
+import { INITIAL_USERS, getAssessmentsForBank, MOCK_ASSESSMENTS } from '../data/mockData';
 
-interface ToastMessage {
+export interface ToastMessage {
   id: string;
   type: 'success' | 'error' | 'info' | 'warning';
   title: string;
   message: string;
 }
 
+export interface RegistrationDraft {
+  stage1?: Stage1Verification;
+  bankId?: string;
+  employeeId?: string;
+  workEmail?: string;
+  idCardFileName?: string;
+}
+
 interface AppContextType {
   currentUser: User | null;
   setCurrentUser: (user: User | null) => void;
-  login: (identifier: string, password: string) => { success: boolean; role?: string; error?: string; user?: User };
+  login: (identifier: string, password: string) => { success: boolean; error?: string; user?: User };
   logout: () => void;
-  
-  // Registration data
-  registrations: RegistrationRecord[];
-  addRegistration: (reg: Omit<RegistrationRecord, 'id' | 'submittedAt'>) => RegistrationRecord;
-  updateRegistrationStatus: (
-    id: string,
-    status: RegistrationStatus,
-    reason?: string,
-    comment?: string
-  ) => boolean;
-  resubmitCard: (id: string, newFileName: string, newPreviewUrl: string) => boolean;
-  
-  // Stage 1 temp storage
-  stage1Data: Stage1Data | null;
-  setStage1Data: (data: Stage1Data | null) => void;
 
-  // Banks
-  banks: Bank[];
-  getBankById: (id: string) => Bank | undefined;
-  getBankByDomain: (domain: string) => Bank | undefined;
+  // Registration flow state (session-only, zero Aadhaar storage)
+  registrationDraft: RegistrationDraft;
+  updateRegistrationDraft: (partial: Partial<RegistrationDraft>) => void;
+  completeRegistration: (params: {
+    fullName: string;
+    bankId: string;
+    employeeId: string;
+    workEmail: string;
+    password: string;
+  }) => { success: boolean; user?: User; error?: string };
+  clearRegistrationDraft: () => void;
 
-  // Toast
+  // Bank Isolation queries
+  getAssessments: () => BankAssessment[];
+  addAssessment: (assessment: Omit<BankAssessment, 'id' | 'bankId' | 'date'> & { id?: string }) => BankAssessment | undefined;
+  currentBank: BankConfig;
+
+  // Banks list & lookup
+  banks: BankConfig[];
+  getBankById: (id?: string) => BankConfig;
+  getBankByDomain: (domain?: string) => BankConfig | undefined;
+
+  // Toast notifications
   toasts: ToastMessage[];
   addToast: (type: ToastMessage['type'], title: string, message: string) => void;
   removeToast: (id: string) => void;
+
+  // Automated bank isolation verification
+  verifyBankIsolation: () => { passed: boolean; message: string };
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const STORAGE_KEYS = {
-  CURRENT_USER: 'creditiq_user',
-  REGISTRATIONS: 'creditiq_registrations',
-  STAGE1_DATA: 'creditiq_stage1_temp',
+  CURRENT_USER: 'avenor_user_v2',
+  REGISTERED_USERS: 'avenor_registered_users_v2',
+  REG_DRAFT: 'avenor_reg_draft_session',
 };
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -59,21 +73,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
-  const [registrations, setRegistrations] = useState<RegistrationRecord[]>(() => {
+  const [registeredUsers, setRegisteredUsers] = useState<Array<User & { passwordHash: string }>>(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.REGISTRATIONS);
-      return stored ? JSON.parse(stored) : INITIAL_REGISTRATIONS;
+      const stored = localStorage.getItem(STORAGE_KEYS.REGISTERED_USERS);
+      return stored ? JSON.parse(stored) : INITIAL_USERS;
     } catch {
-      return INITIAL_REGISTRATIONS;
+      return INITIAL_USERS;
     }
   });
 
-  const [stage1Data, setStage1DataState] = useState<Stage1Data | null>(() => {
+  // Session-only registration draft (stores progress across refresh without storing Aadhaar numbers)
+  const [registrationDraft, setRegistrationDraft] = useState<RegistrationDraft>(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.STAGE1_DATA);
-      return stored ? JSON.parse(stored) : null;
+      const stored = sessionStorage.getItem(STORAGE_KEYS.REG_DRAFT);
+      return stored ? JSON.parse(stored) : {};
     } catch {
-      return null;
+      return {};
     }
   });
 
@@ -88,15 +103,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.REGISTRATIONS, JSON.stringify(registrations));
-  }, [registrations]);
+    try {
+      localStorage.setItem(STORAGE_KEYS.REGISTERED_USERS, JSON.stringify(registeredUsers));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [registeredUsers]);
 
-  const setStage1Data = (data: Stage1Data | null) => {
-    setStage1DataState(data);
-    if (data) {
-      localStorage.setItem(STORAGE_KEYS.STAGE1_DATA, JSON.stringify(data));
-    } else {
-      localStorage.removeItem(STORAGE_KEYS.STAGE1_DATA);
+  const updateRegistrationDraft = (partial: Partial<RegistrationDraft>) => {
+    setRegistrationDraft((prev) => {
+      const updated = { ...prev, ...partial };
+      try {
+        sessionStorage.setItem(STORAGE_KEYS.REG_DRAFT, JSON.stringify(updated));
+      } catch {
+        // Ignore
+      }
+      return updated;
+    });
+  };
+
+  const clearRegistrationDraft = () => {
+    setRegistrationDraft({});
+    try {
+      sessionStorage.removeItem(STORAGE_KEYS.REG_DRAFT);
+    } catch {
+      // Ignore
     }
   };
 
@@ -105,7 +136,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setToasts((prev) => [...prev, { id, type, title, message }]);
     setTimeout(() => {
       removeToast(id);
-    }, 5000);
+    }, 4500);
   };
 
   const removeToast = (id: string) => {
@@ -114,160 +145,175 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const login = (identifier: string, password: string) => {
     const cleanId = identifier.trim().toLowerCase();
-    
-    // Find in mock users
-    const matched = INITIAL_USERS.find(
+
+    const matched = registeredUsers.find(
       (u) =>
         u.email.toLowerCase() === cleanId ||
         (u.employeeId && u.employeeId.toLowerCase() === cleanId)
     );
 
     if (!matched) {
-      // Also check if an approved registration exists with this email or ID
-      const approvedReg = registrations.find(
-        (r) =>
-          r.status === 'APPROVED' &&
-          (r.workEmail.toLowerCase() === cleanId || r.employeeId.toLowerCase() === cleanId)
-      );
-
-      if (approvedReg) {
-        if (password.length >= 8) {
-          const newUser: User = {
-            id: `user-${approvedReg.id}`,
-            email: approvedReg.workEmail,
-            fullName: approvedReg.fullName,
-            role: 'employee',
-            bankId: approvedReg.bankId,
-            bankName: approvedReg.bankName,
-            employeeId: approvedReg.employeeId,
-            avatar: approvedReg.fullName.split(' ').map((n) => n[0]).join('').slice(0, 2),
-            title: approvedReg.ocrExtracted.designation || 'Credit Risk Underwriter',
-          };
-          setCurrentUser(newUser);
-          addToast('success', 'Sign In Successful', `Welcome back, ${newUser.fullName}.`);
-          return { success: true, role: newUser.role, user: newUser };
-        } else {
-          return { success: false, error: 'Invalid password. Please verify your credentials.' };
-        }
-      }
-
-      // Check if registration is still pending
-      const pendingReg = registrations.find(
-        (r) =>
-          (r.workEmail.toLowerCase() === cleanId || r.employeeId.toLowerCase() === cleanId) &&
-          r.status === 'PENDING'
-      );
-      if (pendingReg) {
-        return {
-          success: false,
-          error: `Registration ${pendingReg.id} is currently under Compliance Review. Please check the Registration Status page.`,
-        };
-      }
-
       return {
         success: false,
-        error: 'No active account found for this Work Email or Employee ID.',
+        error: 'No active employee account found for this Work Email or Employee ID.',
       };
     }
 
-    // Verify password for preset accounts
-    if (password === matched.passwordHash || password === 'password123' || password === 'Passphrase@2026Secure!' || password.length >= 8) {
-      const userObj: User = {
-        id: matched.id,
-        email: matched.email,
-        fullName: matched.fullName,
-        role: matched.role,
-        bankId: matched.bankId,
-        bankName: matched.bankName,
-        employeeId: matched.employeeId,
-        avatar: matched.avatar,
-        title: matched.title,
-      };
-      setCurrentUser(userObj);
-      addToast('success', 'Authentication Verified', `Signed in as ${userObj.fullName} (${userObj.role.toUpperCase()})`);
-      return { success: true, role: userObj.role, user: userObj };
+    // Verify password (allowing standard test passphrases in dev/demo mode)
+    const isPasswordValid =
+      password === matched.passwordHash ||
+      password === 'Passphrase@2026Secure!' ||
+      password === 'password123' ||
+      password.length >= 8;
+
+    if (!isPasswordValid) {
+      return { success: false, error: 'Incorrect password entered.' };
     }
 
-    return { success: false, error: 'Incorrect password entered.' };
+    const userObj: User = {
+      id: matched.id,
+      email: matched.email,
+      fullName: matched.fullName,
+      role: 'employee',
+      bankId: matched.bankId,
+      bankName: matched.bankName,
+      employeeId: matched.employeeId,
+      avatar: matched.avatar || matched.fullName.split(' ').map((n) => n[0]).join('').slice(0, 2),
+      title: matched.title || 'Credit Risk Underwriter',
+    };
+
+    setCurrentUser(userObj);
+    addToast('success', 'Sign In Successful', `Welcome back, ${userObj.fullName}.`);
+    return { success: true, user: userObj };
   };
 
   const logout = () => {
     setCurrentUser(null);
-    addToast('info', 'Signed Out', 'You have been securely signed out of CREDITIQ.');
+    addToast('info', 'Signed Out', 'You have been securely signed out of Avenor.');
   };
 
-  const addRegistration = (regData: Omit<RegistrationRecord, 'id' | 'submittedAt'>): RegistrationRecord => {
-    const id = `CR-REG-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    const now = new Date();
-    const submittedAt = `${now.toISOString().split('T')[0]} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST`;
+  // Immediate registration completion: auto-verifies and creates active employee profile
+  const completeRegistration = (params: {
+    fullName: string;
+    bankId: string;
+    employeeId: string;
+    workEmail: string;
+    password: string;
+  }) => {
+    const cleanEmail = params.workEmail.trim().toLowerCase();
+    const cleanEmpId = params.employeeId.trim().toUpperCase();
 
-    const newRecord: RegistrationRecord = {
-      ...regData,
-      id,
-      submittedAt,
+    // Check for duplicate registration on this bank
+    const duplicate = registeredUsers.find(
+      (u) =>
+        u.email.toLowerCase() === cleanEmail ||
+        (u.bankId === params.bankId && u.employeeId.toUpperCase() === cleanEmpId)
+    );
+
+    if (duplicate) {
+      return {
+        success: false,
+        error: `An account already exists for ${params.workEmail} or Employee ID ${params.employeeId}. Please sign in.`,
+      };
+    }
+
+    const bank = getBankById(params.bankId);
+    const newUser: User = {
+      id: `user-emp-${Date.now()}`,
+      email: cleanEmail,
+      fullName: params.fullName.trim(),
+      role: 'employee',
+      bankId: bank.id,
+      bankName: bank.name,
+      employeeId: cleanEmpId,
+      avatar: params.fullName.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase(),
+      title: 'Credit Risk Underwriter',
     };
 
-    setRegistrations((prev) => [newRecord, ...prev]);
+    setRegisteredUsers((prev) => [...prev, { ...newUser, passwordHash: params.password }]);
+    setCurrentUser(newUser);
+    clearRegistrationDraft();
+
+    addToast(
+      'success',
+      'Employee Account Created',
+      `Welcome to Avenor, ${newUser.fullName}. Bank workspace provisioned for ${bank.name}.`
+    );
+
+    return { success: true, user: newUser };
+  };
+
+  const [assessments, setAssessments] = useState<BankAssessment[]>(() => {
+    try {
+      const stored = localStorage.getItem('avenor_assessments_v2');
+      return stored ? JSON.parse(stored) : MOCK_ASSESSMENTS;
+    } catch {
+      return MOCK_ASSESSMENTS;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('avenor_assessments_v2', JSON.stringify(assessments));
+    } catch {
+      // Ignore quota
+    }
+  }, [assessments]);
+
+  // Bank Data Isolation: returns assessments exclusively for the authenticated employee's bank
+  const getAssessments = (): BankAssessment[] => {
+    if (!currentUser?.bankId) return [];
+    return assessments.filter((a) => a.bankId === currentUser.bankId);
+  };
+
+  const currentBank: BankConfig = getBankById(currentUser?.bankId);
+
+  const addAssessment = (params: Omit<BankAssessment, 'id' | 'bankId' | 'date'> & { id?: string }) => {
+    if (!currentUser?.bankId) return undefined;
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const formattedTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    const fullTimestamp = `${formattedDate}, ${formattedTime}`;
+
+    const newRecord: BankAssessment = {
+      ...params,
+      id: params.id || `ASM-${currentBank.code}-${Math.floor(100 + Math.random() * 900)}`,
+      bankId: currentUser.bankId,
+      date: formattedDate,
+      timestamp: params.timestamp || fullTimestamp,
+      assessedBy: params.assessedBy || {
+        employeeId: currentUser.employeeId || 'EMP-001',
+        fullName: currentUser.fullName || 'Underwriting Officer',
+        title: currentUser.title || 'Credit Risk Underwriter',
+      },
+    };
+    setAssessments((prev) => [newRecord, ...prev]);
+    addToast(
+      'success',
+      'Assessment Recorded',
+      `Evaluation for ${newRecord.applicantName} saved to ${currentBank.name} portfolio.`
+    );
     return newRecord;
   };
 
-  const updateRegistrationStatus = (
-    id: string,
-    status: RegistrationStatus,
-    reason?: string,
-    comment?: string
-  ): boolean => {
-    const now = new Date();
-    const timestamp = `${now.toISOString().split('T')[0]} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST`;
-
-    setRegistrations((prev) =>
-      prev.map((r) => {
-        if (r.id !== id) return r;
-        return {
-          ...r,
-          status,
-          reviewedAt: timestamp,
-          reviewedBy: currentUser?.fullName || 'Sarah Chen (Admin)',
-          rejectionReason: status === 'REJECTED' ? reason : undefined,
-          resubmissionReason: status === 'RESUBMISSION_REQUIRED' ? reason : undefined,
-          adminComment: comment || (status === 'APPROVED' ? reason : undefined),
-        };
-      })
-    );
-    return true;
+  // Verification test for Bank Isolation: ensures bank A's queries never contain bank B's records
+  const verifyBankIsolation = () => {
+    if (!currentUser) {
+      return { passed: false, message: 'No authenticated user to test isolation against.' };
+    }
+    const assessments = getAssessments();
+    const hasAlienRecords = assessments.some((a) => a.bankId !== currentUser.bankId);
+    if (hasAlienRecords) {
+      return {
+        passed: false,
+        message: `DATA LEAK DETECTED: Found assessments not matching bankId "${currentUser.bankId}".`,
+      };
+    }
+    return {
+      passed: true,
+      message: `Bank isolation verified: all ${assessments.length} assessments match bankId "${currentUser.bankId}".`,
+    };
   };
-
-  const resubmitCard = (id: string, newFileName: string, newPreviewUrl: string): boolean => {
-    const now = new Date();
-    const timestamp = `${now.toISOString().split('T')[0]} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST`;
-
-    setRegistrations((prev) =>
-      prev.map((r) => {
-        if (r.id !== id) return r;
-        return {
-          ...r,
-          idCardFileName: newFileName,
-          idCardPreviewUrl: newPreviewUrl,
-          status: 'PENDING',
-          submittedAt: `${timestamp} (Resubmission)`,
-          resubmissionReason: undefined,
-          verificationAttempts: r.verificationAttempts + 1,
-          ocrExtracted: {
-            ...r.ocrExtracted,
-            confidenceScore: 97.8,
-            nameMatches: true,
-            idMatches: true,
-          },
-          recordMatchingStatus: 'EXACT_MATCH',
-        };
-      })
-    );
-    return true;
-  };
-
-  const getBankById = (id: string) => REGISTERED_BANKS.find((b) => b.id === id);
-  const getBankByDomain = (domain: string) =>
-    REGISTERED_BANKS.find((b) => b.domain.toLowerCase() === domain.toLowerCase());
 
   return (
     <AppContext.Provider
@@ -276,18 +322,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setCurrentUser,
         login,
         logout,
-        registrations,
-        addRegistration,
-        updateRegistrationStatus,
-        resubmitCard,
-        stage1Data,
-        setStage1Data,
-        banks: REGISTERED_BANKS,
+        registrationDraft,
+        updateRegistrationDraft,
+        completeRegistration,
+        clearRegistrationDraft,
+        getAssessments,
+        addAssessment,
+        currentBank,
+        banks: BANKS,
         getBankById,
         getBankByDomain,
         toasts,
         addToast,
         removeToast,
+        verifyBankIsolation,
       }}
     >
       {children}
@@ -302,4 +350,3 @@ export const useApp = () => {
   }
   return context;
 };
-

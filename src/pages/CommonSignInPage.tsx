@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Lock,
   Mail,
   ArrowRight,
   Eye,
   EyeOff,
-  ShieldCheck,
   AlertCircle,
+  Building2,
+  Check,
 } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { useApp } from '../context/AppContext';
+import { BRAND } from '../config/brand';
+import { MOTION_EASE } from '../motion/tokens';
 
 export const CommonSignInPage: React.FC = () => {
   const navigate = useNavigate();
@@ -23,6 +27,11 @@ export const CommonSignInPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  // Demo accounts strictly gated behind DEV or VITE_DEMO_MODE
+  const showDemoAccounts = Boolean(
+    import.meta.env.DEV || import.meta.env.VITE_DEMO_MODE === 'true'
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -32,13 +41,12 @@ export const CommonSignInPage: React.FC = () => {
       return;
     }
     if (!password) {
-      setError('Please enter your password.');
+      setError('Please enter your master passphrase.');
       return;
     }
 
     setIsLoading(true);
 
-    // Simulate authenticating against banking identity directory
     setTimeout(() => {
       const result = login(identifier, password);
       setIsLoading(false);
@@ -48,18 +56,11 @@ export const CommonSignInPage: React.FC = () => {
         return;
       }
 
-      // Role-based redirection without exposing role dropdown!
-      if (result.role === 'admin') {
-        navigate('/admin/review');
-      } else if (result.role === 'superadmin') {
-        navigate('/superadmin');
-      } else {
-        navigate('/employee/dashboard');
-      }
-    }, 600);
+      // Successful login goes straight to the employee's bank-branded dashboard
+      navigate('/dashboard');
+    }, 500);
   };
 
-  // Helper buttons to quick-fill authentic test profiles for evaluation
   const setDemoAccount = (id: string, pass: string) => {
     setIdentifier(id);
     setPassword(pass);
@@ -67,218 +68,242 @@ export const CommonSignInPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#101010] text-[#F5F5F5] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative selection:bg-[#D62839]/30 selection:text-white">
-      {/* Background architectural ambient glow */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none opacity-15 filter brightness-50 contrast-125"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85')",
-        }}
-      />
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#101010] via-[#101010]/95 to-[#101010]/80 pointer-events-none" />
+    <div className="min-h-screen bg-[#F6F8FB] text-[#0F1C2E] flex">
+      {/* Left Column: Light Architectural Visual (Desktop) */}
+      <div className="hidden lg:flex lg:w-5/12 relative overflow-hidden flex-col justify-between p-12 bg-[#0B2A5B] text-white">
+        {/* Background photo */}
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center pointer-events-none opacity-40 mix-blend-luminosity"
+          style={{
+            backgroundImage: "url('/images/bank-lobby.jpg')",
+          }}
+        />
+        {/* Deep navy overlay with smooth gradient fall */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(135deg, rgba(11,42,91,0.92) 0%, rgba(15,28,46,0.85) 60%, rgba(11,42,91,0.95) 100%)',
+          }}
+        />
 
-      <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center">
-        <div className="inline-block mb-3">
-          <BrandLogo size="lg" />
+        {/* Brand Header */}
+        <div className="relative z-10">
+          <BrandLogo size="lg" inverse={true} />
         </div>
-        <h2 className="text-2xl font-extrabold font-['Manrope'] tracking-tight text-[#F5F5F5] mt-1">
-          Sign In to CREDITIQ
-        </h2>
-        <p className="mt-1 text-xs text-[#A3A3A3]">
-          Single unified gateway for Bank Analysts, Compliance Reviewers & Administrators.
-        </p>
+
+        {/* Middle Value Proposition */}
+        <div className="relative z-10 max-w-sm my-auto py-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-blue-200 mb-5">
+            <span>Employee Risk Workspace</span>
+          </div>
+
+          <h2 className="text-3xl font-extrabold font-['Manrope'] text-white leading-tight mb-4 tracking-tight">
+            Transparent, auditable credit assessments for commercial banking.
+          </h2>
+          <p className="text-xs text-white/80 leading-relaxed mb-6">
+            Institutional decision-support portal for loan underwriting and risk analytics.
+            Deterministic feature attribution and counterfactual explanations for authorized credit officers.
+          </p>
+
+          <div className="space-y-3 pt-6 border-t border-white/15 text-xs text-white/90">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-5 rounded-full bg-[#13806B]/20 border border-[#13806B] flex items-center justify-center text-[#2BB89A]">
+                <Check size={12} />
+              </div>
+              <span>Single Sign-On for Accredited Partner Banks</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-5 rounded-full bg-[#1F5EFF]/20 border border-blue-400 flex items-center justify-center text-blue-300">
+                <Check size={12} />
+              </div>
+              <span>Strict Bank-Level Data Isolation</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Note */}
+        <div className="relative z-10 text-[11px] text-white/60 flex items-center justify-between border-t border-white/10 pt-4">
+          <span>{BRAND.name} Security Architecture</span>
+          <span>Decision-Support System</span>
+        </div>
       </div>
 
-      <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="rounded-lg border border-[#262626] bg-[#181818] py-8 px-6 sm:px-10 shadow-2xl">
-          {error && (
-            <div className="mb-6 flex items-start gap-3 p-3.5 rounded-md border border-[#D62839]/40 bg-[#D62839]/10 text-[#F5F5F5] text-xs leading-relaxed">
-              <AlertCircle size={16} className="shrink-0 mt-0.5 text-[#D62839]" />
-              <div>
-                <strong className="font-semibold block text-[#D62839]">Authentication Error</strong>
+      {/* Right Column: Sign In Form Container */}
+      <div className="w-full lg:w-7/12 flex items-center justify-center p-6 sm:p-12 lg:p-16 relative overflow-y-auto min-h-screen">
+        <div className="w-full max-w-md py-6">
+          {/* Mobile Logo */}
+          <div className="lg:hidden mb-6 flex justify-center">
+            <BrandLogo size="md" />
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: MOTION_EASE }}
+            className="bg-white rounded-xl border border-[#E3E8EF] p-6 sm:p-8 shadow-card"
+          >
+            <div className="mb-6">
+              <h1 className="text-xl sm:text-2xl font-extrabold font-['Manrope'] text-[#0F1C2E] tracking-tight">
+                Employee Sign In
+              </h1>
+              <p className="text-xs text-[#5B6B7F] mt-1">
+                Enter your verified corporate email or employee ID to access your bank's workspace.
+              </p>
+            </div>
+
+            {error && (
+              <div className="mb-5 flex items-start gap-2.5 p-3 rounded-lg border border-[#B45F06]/30 bg-[#FFF4E0] text-[#B45F06] text-xs animate-in slide-in-from-top-1">
+                <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
-            </div>
-          )}
+            )}
 
-          <form className="space-y-5" onSubmit={handleSubmit}>
-            {/* Work Email / Employee ID */}
-            <div>
-              <label
-                htmlFor="identifier"
-                className="block text-xs font-semibold text-[#F5F5F5] mb-1.5"
-              >
-                Registered Work Email or Employee ID
-              </label>
-              <div className="relative rounded-md shadow-sm">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#737373]">
-                  <Mail size={16} />
-                </div>
-                <input
-                  id="identifier"
-                  name="identifier"
-                  type="text"
-                  autoComplete="username"
-                  required
-                  value={identifier}
-                  onChange={(e) => {
-                    setIdentifier(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="name@bank.com or MB-04821"
-                  className="block w-full pl-10 pr-3 py-2.5 bg-[#101010] border border-[#262626] rounded-md text-xs text-[#F5F5F5] placeholder-[#737373] focus:outline-none focus:border-[#D62839] transition-all"
-                />
-              </div>
-              <span className="text-[10px] text-[#737373] mt-1 block">
-                Accepts corporate bank work email (@meridianbank.com, @hdfcbank.com, etc.) or Employee ID.
-              </span>
-            </div>
-
-            {/* Password */}
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label
-                  htmlFor="password"
-                  className="block text-xs font-semibold text-[#F5F5F5]"
-                >
-                  Password
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Work Email or Employee ID */}
+              <div>
+                <label className="block text-xs font-semibold text-[#0F1C2E] mb-1.5">
+                  Corporate Work Email or Employee ID <span className="text-[#1F5EFF]">*</span>
                 </label>
-                <Link
-                  to="/forgot-password"
-                  className="text-[11px] font-medium text-[#648CFF] hover:text-[#7B9EFF] transition-colors"
-                >
-                  Forgot Password?
-                </Link>
-              </div>
-              <div className="relative rounded-md shadow-sm">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#737373]">
-                  <Lock size={16} />
+                <div className="relative rounded-lg shadow-xs">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#8896A6]">
+                    <Mail size={16} />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={identifier}
+                    onChange={(e) => {
+                      setIdentifier(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    placeholder="e.g. name@meridianbank.example or MB-04821"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[#E3E8EF] rounded-lg text-xs text-[#0F1C2E] placeholder-[#8896A6] focus:outline-none focus:border-[#1F5EFF] focus:ring-2 focus:ring-[#1F5EFF]/20 transition-all"
+                  />
                 </div>
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="Enter your security passphrase"
-                  className="block w-full pl-10 pr-10 py-2.5 bg-[#101010] border border-[#262626] rounded-md text-xs text-[#F5F5F5] placeholder-[#737373] focus:outline-none focus:border-[#D62839] transition-all"
-                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1C2E]">
+                    Master Passphrase <span className="text-[#1F5EFF]">*</span>
+                  </label>
+                  <Link
+                    to="/forgot-password"
+                    className="text-xs text-[#1F5EFF] hover:underline font-medium"
+                  >
+                    Forgot passphrase?
+                  </Link>
+                </div>
+                <div className="relative rounded-lg shadow-xs">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#8896A6]">
+                    <Lock size={16} />
+                  </div>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    placeholder="Enter your security passphrase"
+                    className="block w-full pl-10 pr-10 py-2.5 bg-white border border-[#E3E8EF] rounded-lg text-xs text-[#0F1C2E] placeholder-[#8896A6] focus:outline-none focus:border-[#1F5EFF] focus:ring-2 focus:ring-[#1F5EFF]/20 transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#8896A6] hover:text-[#0F1C2E]"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Remember me */}
+              <div className="flex items-center justify-between pt-1">
+                <label className="flex items-center gap-2 text-xs text-[#5B6B7F] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="rounded border-[#E3E8EF] text-[#1F5EFF] focus:ring-[#1F5EFF]"
+                  />
+                  <span>Keep me signed in for 12 hours</span>
+                </label>
+              </div>
+
+              {/* Submit CTA */}
+              <div className="pt-2">
                 <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#737373] hover:text-[#F5F5F5]"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-xs font-bold text-white bg-[#1F5EFF] hover:bg-[#1749CC] shadow-md shadow-[#1F5EFF]/25 transition-all duration-200 disabled:opacity-50 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#1F5EFF]"
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {isLoading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>Authenticating Credentials...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Sign In to Bank Workspace</span>
+                      <ArrowRight size={14} />
+                    </>
+                  )}
                 </button>
               </div>
-            </div>
+            </form>
 
-            {/* Remember Me */}
-            <div className="flex items-center justify-between">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  id="remember-me"
-                  name="remember-me"
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#262626] bg-[#101010] text-[#D62839] accent-[#D62839]"
-                />
-                <span className="text-xs text-[#A3A3A3]">Remember this workstation</span>
-              </label>
+            {/* Gated Demo Account Selector (DEV only) */}
+            {showDemoAccounts && (
+              <div className="mt-6 pt-5 border-t border-[#E3E8EF]">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-bold text-[#8896A6] uppercase tracking-wider">
+                    Demo Employee Accounts (Development Only)
+                  </span>
+                  <span className="text-[10px] text-[#B8892D] font-mono font-semibold">SANDBOX</span>
+                </div>
 
-              <div className="flex items-center gap-1 text-[10px] text-[#737373] font-mono">
-                <ShieldCheck size={12} className="text-emerald-400" />
-                <span>TLS 1.3 / EAL4+</span>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDemoAccount('alex.morgan@meridianbank.example', 'Passphrase@2026Secure!')
+                    }
+                    className="p-2.5 rounded-lg border border-[#E3E8EF] bg-[#F6F8FB] hover:border-[#1F5EFF] hover:bg-white transition-all text-left group"
+                  >
+                    <div className="text-[11px] font-bold text-[#1F5EFF]">Meridian Bank</div>
+                    <div className="text-[10px] text-[#0F1C2E] truncate font-medium">Alex Morgan</div>
+                    <div className="text-[9px] text-[#8896A6] font-mono">MB-04821</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDemoAccount('priya.narayanan@pinnacle.example', 'Passphrase@2026Secure!')
+                    }
+                    className="p-2.5 rounded-lg border border-[#E3E8EF] bg-[#F6F8FB] hover:border-[#13806B] hover:bg-white transition-all text-left group"
+                  >
+                    <div className="text-[11px] font-bold text-[#13806B]">Pinnacle National</div>
+                    <div className="text-[10px] text-[#0F1C2E] truncate font-medium">Priya Narayanan</div>
+                    <div className="text-[9px] text-[#8896A6] font-mono">PNB-88421</div>
+                  </button>
+                </div>
               </div>
+            )}
+
+            {/* Bottom Register Prompt */}
+            <div className="mt-6 pt-4 border-t border-[#E3E8EF] text-center text-xs text-[#5B6B7F]">
+              Not registered yet?{' '}
+              <Link to="/register" className="text-[#1F5EFF] font-semibold hover:underline">
+                Complete two-step onboarding
+              </Link>
             </div>
-
-            {/* Sign In Button */}
-            <div>
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md text-xs font-bold text-white bg-[#D62839] hover:bg-[#E5394B] shadow-xl shadow-[#D62839]/25 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]"
-              >
-                {isLoading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>Authenticating Identity...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight size={14} />
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-
-          {/* Quick-Fill Demonstration Profiles for Fast Review */}
-          <div className="mt-8 pt-6 border-t border-[#262626]">
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[10px] font-semibold tracking-wider uppercase text-[#A3A3A3]">
-                Evaluation Demo Accounts
-              </span>
-              <span className="text-[9px] text-[#737373]">Click to auto-fill</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setDemoAccount('alex.morgan@meridianbank.com', 'Passphrase@2026Secure!')
-                }
-                className="p-2 rounded-md border border-[#2a2a2a] bg-[#202020] hover:border-[#648CFF]/50 hover:bg-[#282828] transition-all text-left"
-              >
-                <div className="text-[11px] font-semibold text-[#648CFF]">Employee</div>
-                <div className="text-[9.5px] text-[#F5F5F5] truncate">Alex Morgan</div>
-                <div className="text-[8.5px] text-[#737373] font-mono">Meridian Bank</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setDemoAccount('sarah.chen@creditiq.internal', 'Passphrase@2026Secure!')
-                }
-                className="p-2 rounded-md border border-[#2a2a2a] bg-[#202020] hover:border-[#D62839]/50 hover:bg-[#282828] transition-all text-left"
-              >
-                <div className="text-[11px] font-semibold text-[#D62839]">Compliance</div>
-                <div className="text-[9.5px] text-[#F5F5F5] truncate">Sarah Chen</div>
-                <div className="text-[8.5px] text-[#737373] font-mono">Review Queue</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setDemoAccount('vikram.mehta@creditiq.internal', 'Passphrase@2026Secure!')
-                }
-                className="p-2 rounded-md border border-[#2a2a2a] bg-[#202020] hover:border-emerald-500/50 hover:bg-[#282828] transition-all text-left"
-              >
-                <div className="text-[11px] font-semibold text-emerald-400">Super Admin</div>
-                <div className="text-[9.5px] text-[#F5F5F5] truncate">Vikram Mehta</div>
-                <div className="text-[8.5px] text-[#737373] font-mono">Governance</div>
-              </button>
-            </div>
-          </div>
-
-          {/* Registration link */}
-          <div className="mt-6 text-center text-xs text-[#A3A3A3]">
-            <span>New banking employee? </span>
-            <Link
-              to="/register/stage-1"
-              className="font-semibold text-[#D62839] hover:text-[#E5394B] transition-colors"
-            >
-              Start Two-Stage Verification
-            </Link>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

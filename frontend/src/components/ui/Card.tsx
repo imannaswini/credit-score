@@ -3,6 +3,7 @@ import React from 'react';
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'subtle' | 'elevated';
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  hoverLift?: boolean;
 }
 
 const VARIANT_STYLES = {
@@ -21,13 +22,14 @@ const PADDING_STYLES = {
 export const Card: React.FC<CardProps> = ({
   variant = 'default',
   padding = 'md',
+  hoverLift = false,
   className = '',
   children,
   ...props
 }) => {
   return (
     <div
-      className={`rounded-2xl ${VARIANT_STYLES[variant]} ${PADDING_STYLES[padding]} ${className}`}
+      className={`rounded-card ${VARIANT_STYLES[variant]} ${PADDING_STYLES[padding]} ${hoverLift ? 'transition-all duration-150 hover:-translate-y-0.5 hover:shadow-elevated' : ''} ${className}`}
       {...props}
     >
       {children}

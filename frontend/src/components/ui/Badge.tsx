@@ -2,13 +2,18 @@ import React from 'react';
 import { StatusTone } from '../../types/common';
 
 interface BadgeProps {
-  tone?: StatusTone;
+  tone?: StatusTone | 'low' | 'medium' | 'high';
   dot?: boolean;
   children: React.ReactNode;
   className?: string;
 }
 
-const TONE_STYLES: Record<StatusTone, string> = {
+type BadgeTone = StatusTone | 'low' | 'medium' | 'high';
+
+const TONE_STYLES: Record<BadgeTone, string> = {
+  low: 'bg-risk-low-bg text-risk-low border-risk-low-bg',
+  medium: 'bg-risk-medium-bg text-risk-medium border-risk-medium-bg',
+  high: 'bg-risk-high-bg text-risk-high border-risk-high-bg',
   neutral: 'bg-surface-subtle text-ink-700 border-border-default',
   forest: 'bg-forest-100 text-forest-800 border-forest-100',
   success: 'bg-risk-low-bg text-risk-low border-risk-low-bg',
@@ -16,7 +21,10 @@ const TONE_STYLES: Record<StatusTone, string> = {
   danger: 'bg-risk-high-bg text-risk-high border-risk-high-bg',
 };
 
-const DOT_STYLES: Record<StatusTone, string> = {
+const DOT_STYLES: Record<BadgeTone, string> = {
+  low: 'bg-risk-low',
+  medium: 'bg-risk-medium',
+  high: 'bg-risk-high',
   neutral: 'bg-[#5A6962]',
   forest: 'bg-[#14452F]',
   success: 'bg-[#176944]',

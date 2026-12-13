@@ -11,3 +11,4 @@ export { SectionHeader } from './SectionHeader';
 export { Reveal } from './Reveal';
 export { Skeleton } from './Skeleton';
 export { EmptyState } from './EmptyState';
+export { RadialGauge } from './RadialGauge';

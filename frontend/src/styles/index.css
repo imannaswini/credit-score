@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Surfaces */
+  --color-canvas: #FAF9F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F4F2EB;
+  --color-surface-elevated: #FFFFFF;
+
+  /* Forest Green Institutional Accents */
+  --color-forest-950: #0A2519;
+  --color-forest-900: #0F3424;
+  --color-forest-800: #14452F;
+  --color-forest-700: #1C5C3F;
+  --color-forest-600: #257350;
+  --color-forest-100: #E7F0EB;
+  --color-forest-50: #F2F7F4;
+
+  /* Ink & Neutrals */
+  --color-ink-950: #111C17;
+  --color-ink-700: #36453E;
+  --color-ink-500: #5A6962;
+  --color-ink-400: #7E8C85;
+
+  /* Borders */
+  --color-border-subtle: #ECEAE2;
+  --color-border-default: #E2DFD5;
+  --color-border-strong: #CCC8BB;
+
+  /* Semantic Risk & Status */
+  --color-risk-low: #176944;
+  --color-risk-low-bg: #EAF5EF;
+  --color-risk-medium: #9A5B13;
+  --color-risk-medium-bg: #FDF4E7;
+  --color-risk-high: #A93226;
+  --color-risk-high-bg: #FBECEB;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(17, 28, 23, 0.03), 0 4px 16px rgba(17, 28, 23, 0.03);
+  --shadow-elevated: 0 2px 6px rgba(17, 28, 23, 0.04), 0 14px 32px rgba(17, 28, 23, 0.05);
+
+  /* Shared component geometry */
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink-950);
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest-600);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

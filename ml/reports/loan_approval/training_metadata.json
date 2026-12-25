@@ -1,0 +1,62 @@
+{
+    "task": "loan_approval_prediction",
+    "dataset": "archit_loan.csv",
+    "target": "loan_approved (1=Approved, 0=Rejected)",
+    "random_state": 42,
+    "features": [
+        "no_of_dependents",
+        "education",
+        "self_employed",
+        "income_annum",
+        "loan_amount",
+        "loan_term",
+        "cibil_score",
+        "residential_assets_value",
+        "commercial_assets_value",
+        "luxury_assets_value",
+        "bank_asset_value"
+    ],
+    "numerical_features": [
+        "no_of_dependents",
+        "income_annum",
+        "loan_amount",
+        "loan_term",
+        "cibil_score",
+        "residential_assets_value",
+        "commercial_assets_value",
+        "luxury_assets_value",
+        "bank_asset_value"
+    ],
+    "categorical_features": [
+        "education",
+        "self_employed"
+    ],
+    "catboost_params": {
+        "iterations": 600,
+        "depth": 4,
+        "learning_rate": 0.05
+    },
+    "ebm_params": {
+        "interactions": 10,
+        "max_rounds": 500,
+        "learning_rate": 0.01
+    },
+    "test_metrics": {
+        "CatBoost": {
+            "Model": "CatBoost",
+            "Accuracy": 0.9871194379391101,
+            "Precision": 0.9868913857677902,
+            "Recall": 0.992467043314501,
+            "F1 Score": 0.9896713615023475,
+            "ROC-AUC": 0.998816416248331
+        },
+        "EBM": {
+            "Model": "EBM",
+            "Accuracy": 0.9812646370023419,
+            "Precision": 0.9867674858223062,
+            "Recall": 0.9830508474576272,
+            "F1 Score": 0.9849056603773585,
+            "ROC-AUC": 0.9983091660690443
+        }
+    }
+}

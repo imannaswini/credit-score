@@ -1,3 +1,6 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
 @theme {
@@ -35,17 +38,19 @@
   --color-risk-high: #A93226;
   --color-risk-high-bg: #FBECEB;
 
-  /* Typography */
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography (variable font names added first) */
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Shadows */
   --shadow-card: 0 1px 2px rgba(17, 28, 23, 0.03), 0 4px 16px rgba(17, 28, 23, 0.03);
   --shadow-elevated: 0 2px 6px rgba(17, 28, 23, 0.04), 0 14px 32px rgba(17, 28, 23, 0.05);
+  --shadow-lift: 0 2px 6px rgba(17, 28, 23, 0.05), 0 20px 44px rgba(17, 28, 23, 0.09);
 
-  /* Shared component geometry */
+  /* Shape + motion */
   --radius-card: 1rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -61,28 +66,87 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2 {
+  /* Serif display headings = the "premium" signal */
+  h1,
+  h2 {
     font-family: var(--font-serif);
+    letter-spacing: -0.02em;
     font-weight: 500;
+    color: var(--color-forest-950);
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: var(--color-forest-100);
+    color: var(--color-forest-900);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-forest-600);
-    outline-offset: 3px;
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      scroll-behavior: auto !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  /* Slim, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+@layer components {
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-forest-700);
+  }
+
+  .hairline {
+    border-color: var(--color-border-subtle);
+  }
+
+  /* Soft forest glow behind hero sections */
+  .bg-hero {
+    background:
+      radial-gradient(55% 45% at 15% 0%, rgba(37, 115, 80, 0.10), transparent 70%),
+      radial-gradient(45% 40% at 95% 5%, rgba(20, 69, 47, 0.07), transparent 70%),
+      var(--color-canvas);
+  }
+
+  /* Subtle dotted grid for hero / empty states */
+  .bg-dots {
+    background-image: radial-gradient(var(--color-border-default) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .card-hover {
+    transition: transform 200ms var(--ease-out-soft), box-shadow 200ms var(--ease-out-soft), border-color 200ms;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--color-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,149 +1,101 @@
 import React from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
-import { Badge, Card } from '../ui';
-import { ShapFeatureImpact } from '../../types/assessment';
-import { AVENOR_TOKENS } from '../../design-system/tokens';
+import { Info } from 'lucide-react';
+import { Alert, Badge, Card } from '../ui';
+import type { LoanApprovalMlInputs } from '../../api';
 
 interface ShapContributionChartProps {
-  contributions: ShapFeatureImpact[];
-  baseLogOdds: number;
+  mlInputs: LoanApprovalMlInputs | null;
+  hasAssessmentResult: boolean;
 }
 
 export const ShapContributionChart: React.FC<ShapContributionChartProps> = ({
-  contributions,
-  baseLogOdds,
+  mlInputs,
+  hasAssessmentResult,
 }) => {
+  const inputRows: Array<{ label: string; value: string }> = mlInputs
+    ? [
+        { label: 'Annual Income', value: `₹${mlInputs.income_annum.toLocaleString('en-IN')}` },
+        { label: 'Requested Loan Amount', value: `₹${mlInputs.loan_amount.toLocaleString('en-IN')}` },
+        { label: 'Loan Term', value: `${mlInputs.loan_term} yrs` },
+        { label: 'Credit Score', value: String(mlInputs.cibil_score) },
+        { label: 'Number of Dependents', value: String(mlInputs.no_of_dependents) },
+        { label: 'Education', value: mlInputs.education },
+        { label: 'Employment Status', value: mlInputs.self_employed === 'Yes' ? 'Self-Employed' : 'Salaried' },
+        { label: 'Residential Property Value', value: `₹${mlInputs.residential_assets_value.toLocaleString('en-IN')}` },
+        { label: 'Commercial Property Value', value: `₹${mlInputs.commercial_assets_value.toLocaleString('en-IN')}` },
+        { label: 'Other Asset Value', value: `₹${mlInputs.luxury_assets_value.toLocaleString('en-IN')}` },
+        { label: 'Available Bank Savings', value: `₹${mlInputs.bank_asset_value.toLocaleString('en-IN')}` },
+      ]
+    : [];
+
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-      {/* Left: SHAP Directional Attribution Chart */}
-      <Card variant="default" padding="md" className="xl:col-span-7 space-y-4">
+      <Card className="xl:col-span-7 p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#ECEAE2]">
           <div>
             <h3 className="text-base font-semibold text-[#111C17]">
-              SHAP Local Feature Attributions
+              Factors Affecting the Assessment
             </h3>
             <p className="text-xs text-[#5A6962]">
-              Directional log-odds push relative to baseline ({baseLogOdds.toFixed(2)})
+              Applicant-level breakdown of key risk and affordability drivers
             </p>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-[#5A6962]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-risk-low" />
-              Reduces Risk
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-risk-high" />
-              Increases Risk
-            </span>
-          </div>
+          <Badge tone="neutral">Manual Review Required</Badge>
         </div>
 
-        <div className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={contributions}
-              layout="vertical"
-              margin={{ top: 6, right: 24, left: 16, bottom: 6 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#ECEAE2" />
-              <XAxis
-                type="number"
-                domain={[-0.6, 0.6]}
-                tick={{ fontSize: 11, fill: '#5A6962' }}
-                axisLine={{ stroke: '#E2DFD5' }}
-                tickLine={false}
-              />
-              <YAxis
-                type="category"
-                dataKey="feature"
-                width={158}
-                tick={{ fontSize: 11, fill: '#111C17' }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <ReferenceLine x={0} stroke="#CCC8BB" strokeWidth={1.5} />
-              <Tooltip
-                cursor={{ fill: '#FAF9F5' }}
-                contentStyle={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2DFD5',
-                  borderRadius: '0.75rem',
-                  fontSize: '12px',
-                }}
-                formatter={(value: number) => [
-                  `${value > 0 ? '+' : ''}${value.toFixed(3)} log-odds`,
-                  'SHAP Impact',
-                ]}
-              />
-              <Bar dataKey="shapImpact" radius={[4, 4, 4, 4]} barSize={18}>
-                {contributions.map((entry) => (
-                  <Cell
-                    key={entry.feature}
-                    fill={
-                      entry.direction === 'favorable'
-                        ? AVENOR_TOKENS.colors.forestPrimary
-                        : AVENOR_TOKENS.colors.status.declined
-                    }
-                  />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        <Alert tone="info" title="Detailed Factor Analysis Unavailable">
+          <span className="inline-flex items-start gap-1.5">
+            <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+            <span>
+              Individual factor-by-factor weighting is not available automatically for this
+              assessment. Review the applicant&apos;s verified income, existing financial
+              commitments, savings, credit score, and supporting documents directly.
+            </span>
+          </span>
+        </Alert>
+
+        {hasAssessmentResult && (
+          <div className="rounded-xl bg-[#FAF9F5] border border-[#E2DFD5] p-4 space-y-2 text-xs">
+            <p className="font-semibold text-[#111C17]">
+              How to Interpret Assessment Results
+            </p>
+            <p className="text-[#36453E] leading-relaxed">
+              The Repayment Assessment and Additional Risk Review reflect patterns observed in
+              historical loan applications. They provide a supplementary suitability check only
+              and do not represent a confirmed prediction of loan default or a guarantee of
+              repayment.
+            </p>
+          </div>
+        )}
       </Card>
 
-      {/* Right: Feature Contribution Share Chart / Breakdown */}
-      <Card variant="default" padding="md" className="xl:col-span-5 space-y-4">
+      <Card className="xl:col-span-5 p-5 space-y-4">
         <div className="pb-3 border-b border-[#ECEAE2]">
           <h3 className="text-base font-semibold text-[#111C17]">
-            Feature Contribution Breakdown
+            Applicant Information Review
           </h3>
           <p className="text-xs text-[#5A6962]">
-            Relative magnitude (%) and observed applicant feature values
+            Financial figures used for the repayment assessment
           </p>
         </div>
 
-        <div className="space-y-3">
-          {contributions.map((item) => (
-            <div key={item.feature} className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <div className="min-w-0">
-                  <span className="font-semibold text-[#111C17]">{item.feature}</span>
-                  <span className="text-[11px] text-[#5A6962] block">
-                    {item.observedValue}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <Badge tone={item.direction === 'favorable' ? 'success' : 'danger'}>
-                    {item.shapImpact > 0 ? '+' : ''}
-                    {item.shapImpact.toFixed(2)}
-                  </Badge>
-                  <span className="font-['JetBrains_Mono',monospace] text-[11px] font-semibold text-[#111C17] w-9 text-right tabular-nums">
-                    {item.contributionPercent}%
-                  </span>
-                </div>
+        {inputRows.length === 0 ? (
+          <p className="text-xs text-[#5A6962]">
+            Complete all required financial details and select &quot;Assess Repayment Risk&quot;
+            to review the complete applicant summary.
+          </p>
+        ) : (
+          <div className="divide-y divide-[#ECEAE2] text-xs">
+            {inputRows.map((row) => (
+              <div key={row.label} className="py-2 flex items-center justify-between gap-2">
+                <span className="text-[#5A6962]">{row.label}</span>
+                <span className="font-['JetBrains_Mono',monospace] font-semibold text-[#111C17] tabular-nums">
+                  {row.value}
+                </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-border-subtle overflow-hidden">
-                <div
-                  className={`h-full rounded-full ${
-                    item.direction === 'favorable' ? 'bg-risk-low' : 'bg-risk-high'
-                  }`}
-                  style={{ width: `${Math.min(100, item.contributionPercent)}%` }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </Card>
     </div>
   );

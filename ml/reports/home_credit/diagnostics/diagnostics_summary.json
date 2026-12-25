@@ -1,0 +1,198 @@
+{
+  "elapsed_seconds": 11.79,
+  "reproduction_check": {
+    "predictions_previously_persisted": false,
+    "reproduced_from_frozen_models": true,
+    "val_rows": 61503,
+    "val_positive_count": 4965,
+    "catboost_reproduced_roc_auc": 0.7834812700898223,
+    "catboost_persisted_roc_auc": 0.7834812700898223,
+    "catboost_abs_auc_diff": 0.0,
+    "ebm_reproduced_roc_auc": 0.7796035405359892,
+    "ebm_persisted_roc_auc": 0.7796035405359892,
+    "ebm_abs_auc_diff": 0.0
+  },
+  "calibration_summary": {
+    "catboost": {
+      "brier_score": 0.06600107624622076,
+      "log_loss": 0.23794910285089135,
+      "mean_predicted_pd": 0.07912538112330521,
+      "empirical_default_rate": 0.08072776937710356,
+      "ece_quantile_10bin": 0.003143,
+      "mce_quantile_10bin": 0.00932
+    },
+    "ebm": {
+      "brier_score": 0.06624831259402679,
+      "log_loss": 0.23921469193273845,
+      "mean_predicted_pd": 0.08039848091414184,
+      "empirical_default_rate": 0.08072776937710356,
+      "ece_quantile_10bin": 0.003069,
+      "mce_quantile_10bin": 0.008133
+    }
+  },
+  "model_agreement": {
+    "pearson_correlation": 0.942043,
+    "spearman_rank_correlation": 0.954409,
+    "mean_abs_pd_difference": 0.016666,
+    "p95_abs_pd_difference": 0.061246,
+    "max_abs_pd_difference": 0.521235,
+    "top_decile_jaccard_overlap": 0.68752,
+    "top_decile_intersection_count": 5012
+  },
+  "shap_meta": {
+    "n_explained_rows": 10000,
+    "expected_base_log_odds": -2.905208127463318,
+    "shap_unit": "log-odds contribution to P(TARGET=1)",
+    "total_mean_abs_shap": 3.010148656092615,
+    "shap_version": "0.54.1",
+    "shap_tree_explainer_verified_rows": 100,
+    "shap_tree_explainer_max_abs_diff": 0.0
+  },
+  "fairness_summary": {
+    "audit_scope": "61,503 validation customers aligned strictly via split_indices.csv.gz",
+    "code_gender_excluded_from_model_inputs": true,
+    "regulatory_certification_claimed": false,
+    "disparities": {
+      "CODE_GENDER": {
+        "catboost": {
+          "0.0807": {
+            "groups_compared": [
+              "F",
+              "M"
+            ],
+            "excluded_low_sample_groups": [
+              "__MISSING__"
+            ],
+            "demographic_parity_diff": 0.10021,
+            "demographic_parity_ratio": 0.73272,
+            "equal_opportunity_tpr_diff": 0.07499,
+            "fpr_diff": 0.08815,
+            "roc_auc_gap": 0.00597
+          },
+          "0.5": {
+            "groups_compared": [
+              "F",
+              "M"
+            ],
+            "excluded_low_sample_groups": [
+              "__MISSING__"
+            ],
+            "demographic_parity_diff": 0.00247,
+            "demographic_parity_ratio": 0.69581,
+            "equal_opportunity_tpr_diff": 0.00642,
+            "fpr_diff": 0.00059,
+            "roc_auc_gap": 0.00597
+          }
+        },
+        "ebm": {
+          "0.0807": {
+            "groups_compared": [
+              "F",
+              "M"
+            ],
+            "excluded_low_sample_groups": [
+              "__MISSING__"
+            ],
+            "demographic_parity_diff": 0.10669,
+            "demographic_parity_ratio": 0.72605,
+            "equal_opportunity_tpr_diff": 0.09237,
+            "fpr_diff": 0.09375,
+            "roc_auc_gap": 0.00749
+          },
+          "0.5": {
+            "groups_compared": [
+              "F",
+              "M"
+            ],
+            "excluded_low_sample_groups": [
+              "__MISSING__"
+            ],
+            "demographic_parity_diff": 0.00275,
+            "demographic_parity_ratio": 0.64879,
+            "equal_opportunity_tpr_diff": 0.00572,
+            "fpr_diff": 0.00115,
+            "roc_auc_gap": 0.00749
+          }
+        }
+      },
+      "AGE_BRACKET": {
+        "catboost": {
+          "0.0807": {
+            "groups_compared": [
+              "25-34",
+              "35-44",
+              "45-54",
+              "55+",
+              "<25"
+            ],
+            "excluded_low_sample_groups": [],
+            "demographic_parity_diff": 0.38601,
+            "demographic_parity_ratio": 0.29571,
+            "equal_opportunity_tpr_diff": 0.34721,
+            "fpr_diff": 0.36724,
+            "roc_auc_gap": 0.04774
+          },
+          "0.5": {
+            "groups_compared": [
+              "25-34",
+              "35-44",
+              "45-54",
+              "55+",
+              "<25"
+            ],
+            "excluded_low_sample_groups": [],
+            "demographic_parity_diff": 0.01003,
+            "demographic_parity_ratio": 0.142,
+            "equal_opportunity_tpr_diff": 0.04664,
+            "fpr_diff": 0.00484,
+            "roc_auc_gap": 0.04774
+          }
+        },
+        "ebm": {
+          "0.0807": {
+            "groups_compared": [
+              "25-34",
+              "35-44",
+              "45-54",
+              "55+",
+              "<25"
+            ],
+            "excluded_low_sample_groups": [],
+            "demographic_parity_diff": 0.3722,
+            "demographic_parity_ratio": 0.32245,
+            "equal_opportunity_tpr_diff": 0.37537,
+            "fpr_diff": 0.34952,
+            "roc_auc_gap": 0.0552
+          },
+          "0.5": {
+            "groups_compared": [
+              "25-34",
+              "35-44",
+              "45-54",
+              "55+",
+              "<25"
+            ],
+            "excluded_low_sample_groups": [],
+            "demographic_parity_diff": 0.00991,
+            "demographic_parity_ratio": 0.10479,
+            "equal_opportunity_tpr_diff": 0.05073,
+            "fpr_diff": 0.0046,
+            "roc_auc_gap": 0.0552
+          }
+        }
+      }
+    },
+    "group_sample_sizes_gender": {
+      "F": 40561,
+      "M": 20940,
+      "__MISSING__": 2
+    },
+    "group_sample_sizes_age": {
+      "35-44": 16889,
+      "25-34": 14368,
+      "45-54": 14039,
+      "55+": 13815,
+      "<25": 2392
+    }
+  }
+}

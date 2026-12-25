@@ -1,0 +1,22 @@
+term,mean_abs_score
+cibil_score,4.904576084458199
+loan_term & cibil_score,1.8000355342829273
+loan_term,1.4180664923505912
+loan_amount,1.0116418509932803
+cibil_score & commercial_assets_value,0.9150958526215928
+cibil_score & residential_assets_value,0.8189600804766218
+income_annum,0.8033036638685722
+income_annum & loan_amount,0.7065638644655388
+residential_assets_value,0.29135842601346457
+income_annum & bank_asset_value,0.218229337322505
+loan_amount & residential_assets_value,0.20237578610720447
+education,0.13775654085930966
+no_of_dependents & cibil_score,0.12859265925952212
+loan_amount & cibil_score,0.09988754014336014
+loan_amount & luxury_assets_value,0.07782739620504092
+luxury_assets_value,0.0699471643006177
+commercial_assets_value,0.06798038297032444
+loan_amount & bank_asset_value,0.05403463716621184
+bank_asset_value,0.05273699475252847
+no_of_dependents,0.01300425532937936
+self_employed,0.006353198531857164

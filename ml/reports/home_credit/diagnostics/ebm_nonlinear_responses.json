@@ -1,0 +1,927 @@
+{
+  "n_terms": 81,
+  "top_20_feature_responses": [
+    {
+      "rank": 1,
+      "feature": "APP_CREDIT_TO_ANNUITY",
+      "unit": "payment periods (ratio)",
+      "type": "continuous",
+      "importance": 0.16261,
+      "log_odds_min": -0.59607,
+      "log_odds_min_bin": "[37.91, 45.31]",
+      "log_odds_max": 0.50599,
+      "log_odds_max_bin": "[12.62, 12.63]",
+      "log_odds_swing": 1.10205,
+      "monotonic_spearman": -0.0308,
+      "slope_sign_reversals": 39,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[8.037, 8.385]",
+          "log_odds": -0.08111
+        },
+        {
+          "bin_range": "[12.57, 12.58]",
+          "log_odds": 0.34552
+        },
+        {
+          "bin_range": "[16.19, 16.28]",
+          "log_odds": -0.01475
+        },
+        {
+          "bin_range": "[19.47, 19.49]",
+          "log_odds": 0.10835
+        },
+        {
+          "bin_range": "[22.13, 22.46]",
+          "log_odds": -0.07531
+        },
+        {
+          "bin_range": "[26.26, 26.3]",
+          "log_odds": -0.05143
+        },
+        {
+          "bin_range": "[31.57, 31.85]",
+          "log_odds": -0.01173
+        },
+        {
+          "bin_range": "[37.91, 45.31]",
+          "log_odds": -0.59607
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "feature": "POS_MONTHS_CNT",
+      "unit": "months count",
+      "type": "continuous",
+      "importance": 0.1607,
+      "log_odds_min": -0.35693,
+      "log_odds_min_bin": "[135.5, 137.5]",
+      "log_odds_max": 0.24741,
+      "log_odds_max_bin": "[2.5, 3.5]",
+      "log_odds_swing": 0.60434,
+      "monotonic_spearman": -0.8222,
+      "slope_sign_reversals": 10,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0, 0.5]",
+          "log_odds": 0.23189
+        },
+        {
+          "bin_range": "[18.5, 19.5]",
+          "log_odds": 0.02193
+        },
+        {
+          "bin_range": "[37.5, 38.5]",
+          "log_odds": -0.14245
+        },
+        {
+          "bin_range": "[56.5, 57.5]",
+          "log_odds": -0.29829
+        },
+        {
+          "bin_range": "[75.5, 76.5]",
+          "log_odds": -0.2987
+        },
+        {
+          "bin_range": "[94.5, 95.5]",
+          "log_odds": -0.30204
+        },
+        {
+          "bin_range": "[115.5, 117.5]",
+          "log_odds": -0.33413
+        },
+        {
+          "bin_range": "[180.5, 295]",
+          "log_odds": -0.06443
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "feature": "APP_EXT_SOURCE_MEAN",
+      "unit": "normalized score (0..1)",
+      "type": "continuous",
+      "importance": 0.14974,
+      "log_odds_min": -0.40624,
+      "log_odds_min_bin": "[0.7384, 0.7421]",
+      "log_odds_max": 0.42952,
+      "log_odds_max_bin": "[1.147e-05, 0.05729]",
+      "log_odds_swing": 0.83576,
+      "monotonic_spearman": -0.9988,
+      "slope_sign_reversals": 13,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[1.147e-05, 0.05729]",
+          "log_odds": 0.42952
+        },
+        {
+          "bin_range": "[0.343, 0.346]",
+          "log_odds": 0.20141
+        },
+        {
+          "bin_range": "[0.4311, 0.433]",
+          "log_odds": 0.11126
+        },
+        {
+          "bin_range": "[0.4945, 0.496]",
+          "log_odds": 0.05446
+        },
+        {
+          "bin_range": "[0.5506, 0.5521]",
+          "log_odds": -0.01451
+        },
+        {
+          "bin_range": "[0.6058, 0.6074]",
+          "log_odds": -0.11494
+        },
+        {
+          "bin_range": "[0.6668, 0.6687]",
+          "log_odds": -0.15516
+        },
+        {
+          "bin_range": "[0.7904, 0.8789]",
+          "log_odds": -0.26014
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "feature": "AMT_GOODS_PRICE",
+      "unit": "currency units",
+      "type": "continuous",
+      "importance": 0.13536,
+      "log_odds_min": -0.2653,
+      "log_odds_min_bin": "[2.248e+06, 2.252e+06]",
+      "log_odds_max": 0.19997,
+      "log_odds_max_bin": "[1.102e+05, 1.131e+05]",
+      "log_odds_swing": 0.46527,
+      "monotonic_spearman": -0.902,
+      "slope_sign_reversals": 38,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[4.05e+04, 4.275e+04]",
+          "log_odds": 0.13819
+        },
+        {
+          "bin_range": "[1.868e+05, 1.933e+05]",
+          "log_odds": 0.11719
+        },
+        {
+          "bin_range": "[3.157e+05, 3.24e+05]",
+          "log_odds": 0.12924
+        },
+        {
+          "bin_range": "[4.634e+05, 4.64e+05]",
+          "log_odds": -0.0657
+        },
+        {
+          "bin_range": "[6.207e+05, 6.289e+05]",
+          "log_odds": -0.07643
+        },
+        {
+          "bin_range": "[8.281e+05, 8.366e+05]",
+          "log_odds": -0.20479
+        },
+        {
+          "bin_range": "[1.124e+06, 1.125e+06]",
+          "log_odds": -0.21652
+        },
+        {
+          "bin_range": "[2.252e+06, 4.05e+06]",
+          "log_odds": -0.12038
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "feature": "AMT_ANNUITY",
+      "unit": "currency units/period",
+      "type": "continuous",
+      "importance": 0.13442,
+      "log_odds_min": -0.31488,
+      "log_odds_min_bin": "[1616, 5164]",
+      "log_odds_max": 0.22475,
+      "log_odds_max_bin": "[4.5e+04, 4.534e+04]",
+      "log_odds_swing": 0.53963,
+      "monotonic_spearman": 0.954,
+      "slope_sign_reversals": 36,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[1616, 5164]",
+          "log_odds": -0.31488
+        },
+        {
+          "bin_range": "[1.404e+04, 1.424e+04]",
+          "log_odds": -0.21204
+        },
+        {
+          "bin_range": "[1.904e+04, 1.913e+04]",
+          "log_odds": -0.0608
+        },
+        {
+          "bin_range": "[2.36e+04, 2.374e+04]",
+          "log_odds": -0.01676
+        },
+        {
+          "bin_range": "[2.757e+04, 2.772e+04]",
+          "log_odds": 0.06121
+        },
+        {
+          "bin_range": "[3.313e+04, 3.337e+04]",
+          "log_odds": 0.12794
+        },
+        {
+          "bin_range": "[4.215e+04, 4.255e+04]",
+          "log_odds": 0.19038
+        },
+        {
+          "bin_range": "[8.668e+04, 2.58e+05]",
+          "log_odds": 0.03742
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "feature": "EXT_SOURCE_3",
+      "unit": "normalized score (0..1)",
+      "type": "continuous",
+      "importance": 0.12494,
+      "log_odds_min": -0.25452,
+      "log_odds_min_bin": "[0.0005273, 0.005936]",
+      "log_odds_max": 0.57592,
+      "log_odds_max_bin": "[0.005936, 0.05011]",
+      "log_odds_swing": 0.83044,
+      "monotonic_spearman": -0.8834,
+      "slope_sign_reversals": 8,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0.0005273, 0.005936]",
+          "log_odds": -0.25452
+        },
+        {
+          "bin_range": "[0.2546, 0.2588]",
+          "log_odds": 0.24806
+        },
+        {
+          "bin_range": "[0.3766, 0.3783]",
+          "log_odds": 0.13375
+        },
+        {
+          "bin_range": "[0.4767, 0.4785]",
+          "log_odds": -0.01453
+        },
+        {
+          "bin_range": "[0.5771, 0.5788]",
+          "log_odds": -0.09773
+        },
+        {
+          "bin_range": "[0.6472, 0.6488]",
+          "log_odds": -0.13004
+        },
+        {
+          "bin_range": "[0.7217, 0.7246]",
+          "log_odds": -0.16406
+        },
+        {
+          "bin_range": "[0.8487, 0.896]",
+          "log_odds": -0.07275
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "feature": "EXT_SOURCE_2",
+      "unit": "normalized score (0..1)",
+      "type": "continuous",
+      "importance": 0.11462,
+      "log_odds_min": -0.43164,
+      "log_odds_min_bin": "[0.7934, 0.855]",
+      "log_odds_max": 0.45968,
+      "log_odds_max_bin": "[8.174e-08, 0.00971]",
+      "log_odds_swing": 0.89133,
+      "monotonic_spearman": -0.9993,
+      "slope_sign_reversals": 19,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[8.174e-08, 0.00971]",
+          "log_odds": 0.45968
+        },
+        {
+          "bin_range": "[0.2682, 0.2736]",
+          "log_odds": 0.17356
+        },
+        {
+          "bin_range": "[0.4254, 0.4291]",
+          "log_odds": 0.06691
+        },
+        {
+          "bin_range": "[0.5274, 0.5297]",
+          "log_odds": 0.02842
+        },
+        {
+          "bin_range": "[0.5944, 0.596]",
+          "log_odds": -0.01229
+        },
+        {
+          "bin_range": "[0.6487, 0.6502]",
+          "log_odds": -0.07393
+        },
+        {
+          "bin_range": "[0.7008, 0.7023]",
+          "log_odds": -0.12957
+        },
+        {
+          "bin_range": "[0.7934, 0.855]",
+          "log_odds": -0.43164
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "feature": "PREV_CREDIT_TO_APP_MEAN",
+      "unit": "ratio",
+      "type": "continuous",
+      "importance": 0.11093,
+      "log_odds_min": -0.31886,
+      "log_odds_min_bin": "[0.5999, 0.6813]",
+      "log_odds_max": 0.34466,
+      "log_odds_max_bin": "[1.308, 3.519]",
+      "log_odds_swing": 0.66352,
+      "monotonic_spearman": 0.9903,
+      "slope_sign_reversals": 19,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0.2, 0.5999]",
+          "log_odds": -0.14947
+        },
+        {
+          "bin_range": "[0.928, 0.9303]",
+          "log_odds": -0.12994
+        },
+        {
+          "bin_range": "[0.979, 0.9797]",
+          "log_odds": -0.08027
+        },
+        {
+          "bin_range": "[1.013, 1.014]",
+          "log_odds": -0.07103
+        },
+        {
+          "bin_range": "[1.043, 1.044]",
+          "log_odds": 0.00612
+        },
+        {
+          "bin_range": "[1.071, 1.072]",
+          "log_odds": 0.10042
+        },
+        {
+          "bin_range": "[1.107, 1.109]",
+          "log_odds": 0.17477
+        },
+        {
+          "bin_range": "[1.308, 3.519]",
+          "log_odds": 0.34466
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "feature": "BUREAU_ACTIVE_DEBT_TO_INCOME",
+      "unit": "ratio",
+      "type": "continuous",
+      "importance": 0.10021,
+      "log_odds_min": -0.1817,
+      "log_odds_min_bin": "[57.05, 1652]",
+      "log_odds_max": 0.34466,
+      "log_odds_max_bin": "[15.4, 16.01]",
+      "log_odds_swing": 0.52636,
+      "monotonic_spearman": 0.9154,
+      "slope_sign_reversals": 11,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0, 6.25e-07]",
+          "log_odds": -0.13722
+        },
+        {
+          "bin_range": "[0.4744, 0.4901]",
+          "log_odds": -0.12569
+        },
+        {
+          "bin_range": "[1.117, 1.139]",
+          "log_odds": -0.01871
+        },
+        {
+          "bin_range": "[1.967, 1.997]",
+          "log_odds": 0.00703
+        },
+        {
+          "bin_range": "[3.238, 3.281]",
+          "log_odds": 0.04249
+        },
+        {
+          "bin_range": "[5.184, 5.252]",
+          "log_odds": 0.08614
+        },
+        {
+          "bin_range": "[8.766, 8.921]",
+          "log_odds": 0.12974
+        },
+        {
+          "bin_range": "[57.05, 1652]",
+          "log_odds": -0.1817
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "feature": "NAME_EDUCATION_TYPE",
+      "unit": "category",
+      "type": "nominal",
+      "n_categories": 5,
+      "importance": 0.09547,
+      "log_odds_swing": 1.76684,
+      "lowest_risk_categories": [
+        {
+          "category": "Academic degree",
+          "log_odds": -1.64328,
+          "count": 124
+        },
+        {
+          "category": "Higher education",
+          "log_odds": -0.18027,
+          "count": 59802
+        },
+        {
+          "category": "Incomplete higher",
+          "log_odds": -0.09149,
+          "count": 8289
+        }
+      ],
+      "highest_risk_categories": [
+        {
+          "category": "Lower secondary",
+          "log_odds": 0.12356,
+          "count": 3025
+        },
+        {
+          "category": "Secondary / secondary special",
+          "log_odds": 0.06505,
+          "count": 174768
+        },
+        {
+          "category": "Incomplete higher",
+          "log_odds": -0.09149,
+          "count": 8289
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "feature": "ORGANIZATION_TYPE",
+      "unit": "category",
+      "type": "nominal",
+      "n_categories": 58,
+      "importance": 0.09448,
+      "log_odds_swing": 1.67056,
+      "lowest_risk_categories": [
+        {
+          "category": "Trade: type 5",
+          "log_odds": -1.02266,
+          "count": 40
+        },
+        {
+          "category": "Trade: type 4",
+          "log_odds": -0.92115,
+          "count": 52
+        },
+        {
+          "category": "Transport: type 1",
+          "log_odds": -0.60968,
+          "count": 160
+        }
+      ],
+      "highest_risk_categories": [
+        {
+          "category": "Legal Services",
+          "log_odds": 0.6479,
+          "count": 250
+        },
+        {
+          "category": "Realtor",
+          "log_odds": 0.6354,
+          "count": 324
+        },
+        {
+          "category": "Industry: type 8",
+          "log_odds": 0.5123,
+          "count": 19
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "feature": "APP_EXT_SOURCE_1_IS_MISSING",
+      "unit": "binary flag (0/1)",
+      "type": "continuous",
+      "importance": 0.08059,
+      "log_odds_min": -0.09229,
+      "log_odds_min_bin": "[0, 0.5]",
+      "log_odds_max": 0.07153,
+      "log_odds_max_bin": "[0.5, 1]",
+      "log_odds_swing": 0.16382,
+      "monotonic_spearman": 0.0,
+      "slope_sign_reversals": 0,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0, 0.5]",
+          "log_odds": -0.09229
+        },
+        {
+          "bin_range": "[0.5, 1]",
+          "log_odds": 0.07153
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "feature": "APP_AGE_YEARS",
+      "unit": "years",
+      "type": "continuous",
+      "importance": 0.07902,
+      "log_odds_min": -0.23706,
+      "log_odds_min_bin": "[24.37, 24.67]",
+      "log_odds_max": 0.11877,
+      "log_odds_max_bin": "[67.22, 67.8]",
+      "log_odds_swing": 0.35583,
+      "monotonic_spearman": -0.4615,
+      "slope_sign_reversals": 22,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[20.5, 21.93]",
+          "log_odds": -0.0986
+        },
+        {
+          "bin_range": "[29.79, 29.95]",
+          "log_odds": 0.1032
+        },
+        {
+          "bin_range": "[35.34, 35.48]",
+          "log_odds": 0.09677
+        },
+        {
+          "bin_range": "[40.38, 40.51]",
+          "log_odds": 0.07756
+        },
+        {
+          "bin_range": "[45.75, 45.92]",
+          "log_odds": 0.04407
+        },
+        {
+          "bin_range": "[52.11, 52.29]",
+          "log_odds": -0.01349
+        },
+        {
+          "bin_range": "[58.37, 58.56]",
+          "log_odds": -0.13553
+        },
+        {
+          "bin_range": "[67.8, 69.07]",
+          "log_odds": 0.00365
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "feature": "FLAG_OWN_CAR",
+      "unit": "binary category (Y/N)",
+      "type": "nominal",
+      "n_categories": 2,
+      "importance": 0.07494,
+      "log_odds_swing": 0.16703,
+      "lowest_risk_categories": [
+        {
+          "category": "Y",
+          "log_odds": -0.11027,
+          "count": 83595
+        },
+        {
+          "category": "N",
+          "log_odds": 0.05676,
+          "count": 162413
+        }
+      ],
+      "highest_risk_categories": [
+        {
+          "category": "N",
+          "log_odds": 0.05676,
+          "count": 162413
+        },
+        {
+          "category": "Y",
+          "log_odds": -0.11027,
+          "count": 83595
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "feature": "OCCUPATION_TYPE",
+      "unit": "category",
+      "type": "nominal",
+      "n_categories": 19,
+      "importance": 0.06999,
+      "log_odds_swing": 0.56765,
+      "lowest_risk_categories": [
+        {
+          "category": "Accountants",
+          "log_odds": -0.2626,
+          "count": 7882
+        },
+        {
+          "category": "Private service staff",
+          "log_odds": -0.15989,
+          "count": 2094
+        },
+        {
+          "category": "High skill tech staff",
+          "log_odds": -0.10492,
+          "count": 9093
+        }
+      ],
+      "highest_risk_categories": [
+        {
+          "category": "Low-skill Laborers",
+          "log_odds": 0.30505,
+          "count": 1696
+        },
+        {
+          "category": "Drivers",
+          "log_odds": 0.19436,
+          "count": 14944
+        },
+        {
+          "category": "Security staff",
+          "log_odds": 0.1413,
+          "count": 5372
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "feature": "BUREAU_ACTIVE_CNT",
+      "unit": "count",
+      "type": "continuous",
+      "importance": 0.06909,
+      "log_odds_min": -0.0698,
+      "log_odds_min_bin": "[0.5, 1.5]",
+      "log_odds_max": 0.87914,
+      "log_odds_max_bin": "[12.5, 32]",
+      "log_odds_swing": 0.94893,
+      "monotonic_spearman": 0.9341,
+      "slope_sign_reversals": 1,
+      "nonlinear_behavior_detected": false,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0, 0.5]",
+          "log_odds": 0.07261
+        },
+        {
+          "bin_range": "[0.5, 1.5]",
+          "log_odds": -0.0698
+        },
+        {
+          "bin_range": "[2.5, 3.5]",
+          "log_odds": -0.03838
+        },
+        {
+          "bin_range": "[4.5, 5.5]",
+          "log_odds": 0.06828
+        },
+        {
+          "bin_range": "[6.5, 7.5]",
+          "log_odds": 0.20682
+        },
+        {
+          "bin_range": "[8.5, 9.5]",
+          "log_odds": 0.27827
+        },
+        {
+          "bin_range": "[10.5, 11.5]",
+          "log_odds": 0.52449
+        },
+        {
+          "bin_range": "[12.5, 32]",
+          "log_odds": 0.87914
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "feature": "APP_EXT_SOURCE_MAX",
+      "unit": "normalized score (0..1)",
+      "type": "continuous",
+      "importance": 0.06819,
+      "log_odds_min": -0.34661,
+      "log_odds_min_bin": "[0.8906, 0.9516]",
+      "log_odds_max": 0.30115,
+      "log_odds_max_bin": "[0.06176, 0.1054]",
+      "log_odds_swing": 0.64777,
+      "monotonic_spearman": -0.9877,
+      "slope_sign_reversals": 27,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[1.147e-05, 0.06176]",
+          "log_odds": 0.27805
+        },
+        {
+          "bin_range": "[0.449, 0.4525]",
+          "log_odds": 0.08343
+        },
+        {
+          "bin_range": "[0.5549, 0.5574]",
+          "log_odds": 0.05422
+        },
+        {
+          "bin_range": "[0.6178, 0.6195]",
+          "log_odds": 0.02948
+        },
+        {
+          "bin_range": "[0.67, 0.6707]",
+          "log_odds": 0.00679
+        },
+        {
+          "bin_range": "[0.7122, 0.7132]",
+          "log_odds": -0.05647
+        },
+        {
+          "bin_range": "[0.758, 0.7595]",
+          "log_odds": -0.07985
+        },
+        {
+          "bin_range": "[0.8906, 0.9516]",
+          "log_odds": -0.34661
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "feature": "APP_EXT_SOURCE_MIN",
+      "unit": "normalized score (0..1)",
+      "type": "continuous",
+      "importance": 0.0679,
+      "log_odds_min": -0.27674,
+      "log_odds_min_bin": "[0.7706, 0.8789]",
+      "log_odds_max": 0.46583,
+      "log_odds_max_bin": "[8.174e-08, 0.00151]",
+      "log_odds_swing": 0.74257,
+      "monotonic_spearman": -0.9514,
+      "slope_sign_reversals": 46,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[8.174e-08, 0.00151]",
+          "log_odds": 0.46583
+        },
+        {
+          "bin_range": "[0.1735, 0.1767]",
+          "log_odds": 0.06677
+        },
+        {
+          "bin_range": "[0.2693, 0.2721]",
+          "log_odds": 0.01602
+        },
+        {
+          "bin_range": "[0.3556, 0.358]",
+          "log_odds": -0.04315
+        },
+        {
+          "bin_range": "[0.4436, 0.4454]",
+          "log_odds": -0.0394
+        },
+        {
+          "bin_range": "[0.5293, 0.5317]",
+          "log_odds": -0.03785
+        },
+        {
+          "bin_range": "[0.6163, 0.6192]",
+          "log_odds": -0.07748
+        },
+        {
+          "bin_range": "[0.7706, 0.8789]",
+          "log_odds": -0.27674
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "feature": "APP_DOWN_PAYMENT_IMPLIED",
+      "unit": "currency units",
+      "type": "continuous",
+      "importance": 0.06754,
+      "log_odds_min": -0.06514,
+      "log_odds_min_bin": "[-3.144e+04, -3.086e+04]",
+      "log_odds_max": 0.20438,
+      "log_odds_max_bin": "[-1.901e+05, -1.901e+05]",
+      "log_odds_swing": 0.26953,
+      "monotonic_spearman": -0.9819,
+      "slope_sign_reversals": 12,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[-5.4e+05, -3.566e+05]",
+          "log_odds": 0.16224
+        },
+        {
+          "bin_range": "[-1.641e+05, -1.634e+05]",
+          "log_odds": 0.19536
+        },
+        {
+          "bin_range": "[-1.287e+05, -1.283e+05]",
+          "log_odds": 0.06194
+        },
+        {
+          "bin_range": "[-9.798e+04, -9.661e+04]",
+          "log_odds": 0.03775
+        },
+        {
+          "bin_range": "[-7.268e+04, -7.207e+04]",
+          "log_odds": -0.00394
+        },
+        {
+          "bin_range": "[-4.994e+04, -4.981e+04]",
+          "log_odds": -0.04697
+        },
+        {
+          "bin_range": "[-2.667e+04, -2.608e+04]",
+          "log_odds": -0.05069
+        },
+        {
+          "bin_range": "[-1485, 7.65e+05]",
+          "log_odds": -0.05733
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "feature": "INST_LATE_PAYMENT_RATIO",
+      "unit": "ratio (0..1)",
+      "type": "continuous",
+      "importance": 0.06573,
+      "log_odds_min": -0.07233,
+      "log_odds_min_bin": "[0, 0.001779]",
+      "log_odds_max": 0.3751,
+      "log_odds_max_bin": "[0.6985, 1]",
+      "log_odds_swing": 0.44743,
+      "monotonic_spearman": 0.9778,
+      "slope_sign_reversals": 18,
+      "nonlinear_behavior_detected": true,
+      "sampled_shape_profile": [
+        {
+          "bin_range": "[0, 0.001779]",
+          "log_odds": -0.07233
+        },
+        {
+          "bin_range": "[0.02374, 0.02434]",
+          "log_odds": 0.00661
+        },
+        {
+          "bin_range": "[0.04555, 0.04647]",
+          "log_odds": 0.02568
+        },
+        {
+          "bin_range": "[0.08316, 0.0835]",
+          "log_odds": 0.04904
+        },
+        {
+          "bin_range": "[0.1306, 0.1332]",
+          "log_odds": 0.06845
+        },
+        {
+          "bin_range": "[0.1906, 0.1929]",
+          "log_odds": 0.08572
+        },
+        {
+          "bin_range": "[0.2918, 0.2945]",
+          "log_odds": 0.0777
+        },
+        {
+          "bin_range": "[0.6985, 1]",
+          "log_odds": 0.3751
+        }
+      ]
+    }
+  ]
+}

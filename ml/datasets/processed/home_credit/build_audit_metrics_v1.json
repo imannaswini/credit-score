@@ -1,0 +1,52 @@
+{
+  "application_train": {
+    "rows": 307511,
+    "sentinel_365243_replaced": {
+      "DAYS_EMPLOYED": 55374
+    },
+    "code_gender_xna_mapped": 4
+  },
+  "application_test": {
+    "rows": 48744,
+    "sentinel_365243_replaced": {
+      "DAYS_EMPLOYED": 9274
+    },
+    "code_gender_xna_mapped": 0
+  },
+  "bureau": {
+    "bureau_balance_rows_read": 27299925,
+    "bureau_balance_unique_sk_id_bureau": 817395,
+    "bureau_rows_read": 1716428,
+    "bureau_positive_credit_update_rows_preserved": 17,
+    "bureau_balance_matched_unique_sk_id_bureau": 774354,
+    "bureau_balance_orphan_unique_sk_id_bureau_excluded": 43041,
+    "bureau_balance_orphan_rows_excluded": 3120184,
+    "bureau_unique_customers": 305811
+  },
+  "previous_application": {
+    "previous_application_rows_read": 1670214,
+    "previous_application_unique_customers": 338857,
+    "sentinel_365243_replaced": {
+      "DAYS_FIRST_DRAWING": 934444,
+      "DAYS_FIRST_DUE": 40645,
+      "DAYS_LAST_DUE_1ST_VERSION": 93864,
+      "DAYS_LAST_DUE": 211221,
+      "DAYS_TERMINATION": 225913
+    }
+  },
+  "pos_cash": {
+    "pos_cash_rows_read": 10001358,
+    "pos_cash_unique_contracts": 936325,
+    "pos_cash_unique_customers": 337252
+  },
+  "credit_card": {
+    "credit_card_rows_read": 3840312,
+    "credit_card_unique_customers": 103558
+  },
+  "installments": {
+    "installments_rows_read": 13605401,
+    "installments_unique_customers": 339587
+  },
+  "feature_set": "core_v1",
+  "feature_count": 81
+}

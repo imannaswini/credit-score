@@ -1,0 +1,9 @@
+{
+    "task": "loan_approval_explainability",
+    "shap_sample_size": 500,
+    "individual_test_index": 0,
+    "individual_approval_probability": 0.995628874800079,
+    "individual_predicted_class": 1,
+    "shap_base_value": -0.5967274860839447,
+    "note": "Explanations reflect approval-model attributions on archit_loan.csv, not causal relationships or default risk."
+}

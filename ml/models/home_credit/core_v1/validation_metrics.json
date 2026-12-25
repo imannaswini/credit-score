@@ -1,0 +1,1073 @@
+{
+  "split_statistics": {
+    "strategy": "Stratified 80/20 Train/Validation Split",
+    "random_state": 42,
+    "test_size": 0.2,
+    "train_rows": 246008,
+    "train_positive_count": 19860,
+    "train_negative_count": 226148,
+    "train_positive_rate": 0.08072908198107379,
+    "val_rows": 61503,
+    "val_positive_count": 4965,
+    "val_negative_count": 56538,
+    "val_positive_rate": 0.08072776937710356,
+    "train_prior_reference_threshold": 0.0807
+  },
+  "catboost": {
+    "metrics": {
+      "n_samples": 61503,
+      "positive_count": 4965,
+      "positive_rate": 0.08072776937710356,
+      "roc_auc": 0.7834812700898223,
+      "pr_auc": 0.27906545807241867,
+      "brier_score": 0.06600107624622076,
+      "log_loss": 0.23794910285089135,
+      "mean_predicted_probability": 0.07912538112330521,
+      "threshold_default_0_50": {
+        "threshold": 0.5,
+        "precision": 0.5739348370927319,
+        "recall": 0.04612286002014099,
+        "f1_score": 0.08538404175988068,
+        "predicted_positive_count": 399,
+        "predicted_positive_rate": 0.006487488415199258,
+        "confusion_matrix": {
+          "tn": 56368,
+          "fp": 170,
+          "fn": 4736,
+          "tp": 229
+        }
+      },
+      "threshold_train_prior": {
+        "threshold": 0.0807,
+        "precision": 0.18278494340615953,
+        "recall": 0.6992950654582074,
+        "f1_score": 0.2898163606010017,
+        "predicted_positive_count": 18995,
+        "predicted_positive_rate": 0.308846722924085,
+        "confusion_matrix": {
+          "tn": 41015,
+          "fp": 15523,
+          "fn": 1493,
+          "tp": 3472
+        }
+      },
+      "calibration_quantile_10bin": {
+        "strategy": "quantile",
+        "requested_bins": 10,
+        "actual_bins": 10,
+        "mean_predicted_probability": [
+          0.010161,
+          0.017595,
+          0.024521,
+          0.0324,
+          0.042134,
+          0.054869,
+          0.071981,
+          0.098365,
+          0.144826,
+          0.294384
+        ],
+        "empirical_default_rate": [
+          0.009917,
+          0.014959,
+          0.022114,
+          0.03252,
+          0.041294,
+          0.058862,
+          0.070407,
+          0.101626,
+          0.154146,
+          0.301414
+        ],
+        "bin_counts": [
+          6151,
+          6150,
+          6150,
+          6150,
+          6150,
+          6151,
+          6150,
+          6150,
+          6150,
+          6151
+        ]
+      },
+      "calibration_uniform_10bin": {
+        "strategy": "uniform",
+        "requested_bins": 10,
+        "actual_bins": 10,
+        "mean_predicted_probability": [
+          0.040352,
+          0.13925,
+          0.241624,
+          0.3425,
+          0.44425,
+          0.543835,
+          0.644323,
+          0.737562,
+          0.842475,
+          0.912211
+        ],
+        "empirical_default_rate": [
+          0.039708,
+          0.148448,
+          0.248542,
+          0.381788,
+          0.413462,
+          0.525581,
+          0.642276,
+          0.625,
+          0.583333,
+          0.0
+        ],
+        "bin_counts": [
+          46540,
+          9761,
+          3086,
+          1197,
+          520,
+          215,
+          123,
+          48,
+          12,
+          1
+        ]
+      }
+    },
+    "top_20_features": [
+      {
+        "feature": "APP_EXT_SOURCE_MEAN",
+        "importance": 10.467925260315576
+      },
+      {
+        "feature": "APP_CREDIT_TO_ANNUITY",
+        "importance": 5.208753833356595
+      },
+      {
+        "feature": "APP_EXT_SOURCE_MAX",
+        "importance": 4.942974329688084
+      },
+      {
+        "feature": "APP_EXT_SOURCE_MIN",
+        "importance": 4.020481389051114
+      },
+      {
+        "feature": "APP_AGE_YEARS",
+        "importance": 3.924621763170648
+      },
+      {
+        "feature": "PREV_CREDIT_TO_APP_MEAN",
+        "importance": 2.766545857116018
+      },
+      {
+        "feature": "APP_EXT_SOURCE_2X3",
+        "importance": 2.742767180923731
+      },
+      {
+        "feature": "EXT_SOURCE_3",
+        "importance": 2.5861933457092467
+      },
+      {
+        "feature": "POS_MONTHS_CNT",
+        "importance": 2.309950253806202
+      },
+      {
+        "feature": "INST_RECENT_12M_LATE_RATIO",
+        "importance": 2.1029001005157917
+      },
+      {
+        "feature": "BUREAU_DAYS_CREDIT_MAX",
+        "importance": 2.0813512528113876
+      },
+      {
+        "feature": "APP_CREDIT_TO_GOODS",
+        "importance": 2.0251601640589696
+      },
+      {
+        "feature": "BUREAU_DEBT_TO_CREDIT_RATIO",
+        "importance": 2.0056521214231187
+      },
+      {
+        "feature": "EXT_SOURCE_2",
+        "importance": 1.9148281248657266
+      },
+      {
+        "feature": "EXT_SOURCE_1",
+        "importance": 1.8858933969326652
+      },
+      {
+        "feature": "AMT_ANNUITY",
+        "importance": 1.7046017537798317
+      },
+      {
+        "feature": "BUREAU_CREDIT_SUM_TOTAL",
+        "importance": 1.6301724453761504
+      },
+      {
+        "feature": "CC_UTILIZATION_MEAN",
+        "importance": 1.6014397040178854
+      },
+      {
+        "feature": "BUREAU_ACTIVE_DEBT_TO_INCOME",
+        "importance": 1.5893919744401774
+      },
+      {
+        "feature": "PREV_DAYS_DECISION_MAX",
+        "importance": 1.5742975690365235
+      }
+    ],
+    "all_feature_importances": [
+      {
+        "feature": "APP_EXT_SOURCE_MEAN",
+        "importance": 10.467925260315576
+      },
+      {
+        "feature": "APP_CREDIT_TO_ANNUITY",
+        "importance": 5.208753833356595
+      },
+      {
+        "feature": "APP_EXT_SOURCE_MAX",
+        "importance": 4.942974329688084
+      },
+      {
+        "feature": "APP_EXT_SOURCE_MIN",
+        "importance": 4.020481389051114
+      },
+      {
+        "feature": "APP_AGE_YEARS",
+        "importance": 3.924621763170648
+      },
+      {
+        "feature": "PREV_CREDIT_TO_APP_MEAN",
+        "importance": 2.766545857116018
+      },
+      {
+        "feature": "APP_EXT_SOURCE_2X3",
+        "importance": 2.742767180923731
+      },
+      {
+        "feature": "EXT_SOURCE_3",
+        "importance": 2.5861933457092467
+      },
+      {
+        "feature": "POS_MONTHS_CNT",
+        "importance": 2.309950253806202
+      },
+      {
+        "feature": "INST_RECENT_12M_LATE_RATIO",
+        "importance": 2.1029001005157917
+      },
+      {
+        "feature": "BUREAU_DAYS_CREDIT_MAX",
+        "importance": 2.0813512528113876
+      },
+      {
+        "feature": "APP_CREDIT_TO_GOODS",
+        "importance": 2.0251601640589696
+      },
+      {
+        "feature": "BUREAU_DEBT_TO_CREDIT_RATIO",
+        "importance": 2.0056521214231187
+      },
+      {
+        "feature": "EXT_SOURCE_2",
+        "importance": 1.9148281248657266
+      },
+      {
+        "feature": "EXT_SOURCE_1",
+        "importance": 1.8858933969326652
+      },
+      {
+        "feature": "AMT_ANNUITY",
+        "importance": 1.7046017537798317
+      },
+      {
+        "feature": "BUREAU_CREDIT_SUM_TOTAL",
+        "importance": 1.6301724453761504
+      },
+      {
+        "feature": "CC_UTILIZATION_MEAN",
+        "importance": 1.6014397040178854
+      },
+      {
+        "feature": "BUREAU_ACTIVE_DEBT_TO_INCOME",
+        "importance": 1.5893919744401774
+      },
+      {
+        "feature": "PREV_DAYS_DECISION_MAX",
+        "importance": 1.5742975690365235
+      },
+      {
+        "feature": "AMT_GOODS_PRICE",
+        "importance": 1.5733531829999046
+      },
+      {
+        "feature": "APP_DOWN_PAYMENT_IMPLIED",
+        "importance": 1.5597096592447681
+      },
+      {
+        "feature": "PREV_REFUSAL_RATE",
+        "importance": 1.4742287565233811
+      },
+      {
+        "feature": "INST_LATE_PAYMENT_RATIO",
+        "importance": 1.4684657914024197
+      },
+      {
+        "feature": "REGION_POPULATION_RELATIVE",
+        "importance": 1.452869237179227
+      },
+      {
+        "feature": "NAME_EDUCATION_TYPE",
+        "importance": 1.4335201319682451
+      },
+      {
+        "feature": "APP_PHONE_CHANGE_YEARS",
+        "importance": 1.3463625727376614
+      },
+      {
+        "feature": "OCCUPATION_TYPE",
+        "importance": 1.2952382873175166
+      },
+      {
+        "feature": "APP_EMPLOYED_TO_AGE_RATIO",
+        "importance": 1.2387005848895223
+      },
+      {
+        "feature": "INST_DBD_MEAN",
+        "importance": 1.2341562494250389
+      },
+      {
+        "feature": "APP_ANNUITY_TO_INCOME",
+        "importance": 1.216283086738289
+      },
+      {
+        "feature": "CC_UTILIZATION_MAX",
+        "importance": 1.2110411078969068
+      },
+      {
+        "feature": "INST_UNDERPAYMENT_RATIO",
+        "importance": 1.1434835651858264
+      },
+      {
+        "feature": "BUREAU_DAYS_CREDIT_MIN",
+        "importance": 1.127454482716026
+      },
+      {
+        "feature": "APP_EMPLOYED_YEARS",
+        "importance": 1.1147445279459913
+      },
+      {
+        "feature": "BUREAU_ACTIVE_CNT",
+        "importance": 0.9781608501767631
+      },
+      {
+        "feature": "APP_INCOME_PER_PERSON",
+        "importance": 0.9228179580324738
+      },
+      {
+        "feature": "OWN_CAR_AGE",
+        "importance": 0.9137701325700847
+      },
+      {
+        "feature": "INST_DPD_MAX",
+        "importance": 0.9036683258192818
+      },
+      {
+        "feature": "ORGANIZATION_TYPE",
+        "importance": 0.8415293080399651
+      },
+      {
+        "feature": "REGION_RATING_CLIENT_W_CITY",
+        "importance": 0.8348582693907002
+      },
+      {
+        "feature": "APP_CREDIT_TO_INCOME",
+        "importance": 0.8260943559773919
+      },
+      {
+        "feature": "AMT_CREDIT",
+        "importance": 0.800753383364
+      },
+      {
+        "feature": "PREV_APPROVAL_RATE",
+        "importance": 0.7682018481735171
+      },
+      {
+        "feature": "AMT_INCOME_TOTAL",
+        "importance": 0.7419444964227506
+      },
+      {
+        "feature": "NAME_INCOME_TYPE",
+        "importance": 0.7235881161748839
+      },
+      {
+        "feature": "POS_DPD_MONTHS_RATIO",
+        "importance": 0.6984284490827732
+      },
+      {
+        "feature": "INST_PAYMENT_RATIO_MEAN",
+        "importance": 0.6982250958014842
+      },
+      {
+        "feature": "BB_DPD_ANY_RATIO",
+        "importance": 0.6924152385468884
+      },
+      {
+        "feature": "BUREAU_DEBT_SUM",
+        "importance": 0.6860342890666977
+      },
+      {
+        "feature": "BUREAU_LOAN_CNT",
+        "importance": 0.6665018469947523
+      },
+      {
+        "feature": "CC_ATM_DRAWINGS_RATIO",
+        "importance": 0.5946411255889852
+      },
+      {
+        "feature": "PREV_APP_CNT",
+        "importance": 0.5614787335150289
+      },
+      {
+        "feature": "POS_RECENT_12M_DPD_DEF_MAX",
+        "importance": 0.5605669621547053
+      },
+      {
+        "feature": "BUREAU_ACTIVE_RATIO",
+        "importance": 0.5483111066855177
+      },
+      {
+        "feature": "NAME_FAMILY_STATUS",
+        "importance": 0.4995828197704489
+      },
+      {
+        "feature": "FLAG_OWN_CAR",
+        "importance": 0.4896778006944997
+      },
+      {
+        "feature": "CC_SK_DPD_DEF_MAX",
+        "importance": 0.4592875895647915
+      },
+      {
+        "feature": "NAME_CONTRACT_TYPE",
+        "importance": 0.44169114549076377
+      },
+      {
+        "feature": "BB_DPD_RECENT_12M_MAX",
+        "importance": 0.4026004645253429
+      },
+      {
+        "feature": "PREV_APPROVED_CNT",
+        "importance": 0.4002131501231125
+      },
+      {
+        "feature": "PREV_REFUSED_CNT",
+        "importance": 0.3938347851936406
+      },
+      {
+        "feature": "APP_ADDR_MISMATCH_SCORE",
+        "importance": 0.3925615472685472
+      },
+      {
+        "feature": "AMT_REQ_CREDIT_BUREAU_YEAR",
+        "importance": 0.35094057982351595
+      },
+      {
+        "feature": "POS_SK_DPD_DEF_MAX",
+        "importance": 0.3312308708717821
+      },
+      {
+        "feature": "APP_CONTACT_FLAG_SUM",
+        "importance": 0.3179624566330061
+      },
+      {
+        "feature": "BUREAU_OVERDUE_SUM",
+        "importance": 0.2723295506257429
+      },
+      {
+        "feature": "BUREAU_BAD_DEBT_OR_SOLD_CNT",
+        "importance": 0.24135068534862125
+      },
+      {
+        "feature": "APP_EXT_SOURCE_COUNT",
+        "importance": 0.21615110561741127
+      },
+      {
+        "feature": "NAME_HOUSING_TYPE",
+        "importance": 0.202234865915631
+      },
+      {
+        "feature": "BUREAU_DPD_MAX",
+        "importance": 0.17577013788746132
+      },
+      {
+        "feature": "BB_DPD_MAX",
+        "importance": 0.16181219148773812
+      },
+      {
+        "feature": "APP_EXT_SOURCE_1_IS_MISSING",
+        "importance": 0.10276232816597988
+      },
+      {
+        "feature": "BB_HAS_HISTORY",
+        "importance": 0.05686047033618816
+      },
+      {
+        "feature": "BUREAU_HAS_HISTORY",
+        "importance": 0.03955941907268651
+      },
+      {
+        "feature": "CC_HAS_HISTORY",
+        "importance": 0.03474495557291023
+      },
+      {
+        "feature": "PREV_HAS_HISTORY",
+        "importance": 0.025467768110235062
+      },
+      {
+        "feature": "FLAG_OWN_REALTY",
+        "importance": 0.020025104630047405
+      },
+      {
+        "feature": "INST_HAS_HISTORY",
+        "importance": 0.01905633791584885
+      },
+      {
+        "feature": "POS_HAS_HISTORY",
+        "importance": 0.014788933209138645
+      },
+      {
+        "feature": "APP_DAYS_EMPLOYED_ANOM",
+        "importance": 0.0
+      }
+    ]
+  },
+  "ebm": {
+    "metrics": {
+      "n_samples": 61503,
+      "positive_count": 4965,
+      "positive_rate": 0.08072776937710356,
+      "roc_auc": 0.7796035405359892,
+      "pr_auc": 0.27489297275279323,
+      "brier_score": 0.06624831259402679,
+      "log_loss": 0.23921469193273845,
+      "mean_predicted_probability": 0.08039848091414184,
+      "threshold_default_0_50": {
+        "threshold": 0.5,
+        "precision": 0.5486486486486486,
+        "recall": 0.040886203423967774,
+        "f1_score": 0.07610121836925961,
+        "predicted_positive_count": 370,
+        "predicted_positive_rate": 0.006015966700811342,
+        "confusion_matrix": {
+          "tn": 56371,
+          "fp": 167,
+          "fn": 4762,
+          "tp": 203
+        }
+      },
+      "threshold_train_prior": {
+        "threshold": 0.0807,
+        "precision": 0.17844585987261147,
+        "recall": 0.705337361530715,
+        "f1_score": 0.2848312322082147,
+        "predicted_positive_count": 19625,
+        "predicted_positive_rate": 0.31909012568492595,
+        "confusion_matrix": {
+          "tn": 40415,
+          "fp": 16123,
+          "fn": 1463,
+          "tp": 3502
+        }
+      },
+      "calibration_quantile_10bin": {
+        "strategy": "quantile",
+        "requested_bins": 10,
+        "actual_bins": 10,
+        "mean_predicted_probability": [
+          0.010143,
+          0.018276,
+          0.025655,
+          0.033987,
+          0.044017,
+          0.056973,
+          0.074261,
+          0.100395,
+          0.146595,
+          0.293667
+        ],
+        "empirical_default_rate": [
+          0.009755,
+          0.018211,
+          0.028618,
+          0.025854,
+          0.040644,
+          0.057886,
+          0.07252,
+          0.102602,
+          0.153496,
+          0.297675
+        ],
+        "bin_counts": [
+          6151,
+          6150,
+          6150,
+          6150,
+          6150,
+          6151,
+          6150,
+          6150,
+          6150,
+          6151
+        ]
+      },
+      "calibration_uniform_10bin": {
+        "strategy": "uniform",
+        "requested_bins": 10,
+        "actual_bins": 9,
+        "mean_predicted_probability": [
+          0.041301,
+          0.13912,
+          0.242082,
+          0.342387,
+          0.442559,
+          0.544044,
+          0.642552,
+          0.738807,
+          0.836032
+        ],
+        "empirical_default_rate": [
+          0.039672,
+          0.145078,
+          0.256813,
+          0.344799,
+          0.451017,
+          0.509009,
+          0.543689,
+          0.742857,
+          0.8
+        ],
+        "bin_counts": [
+          48143,
+          9068,
+          2704,
+          980,
+          382,
+          159,
+          54,
+          12,
+          1
+        ]
+      }
+    },
+    "top_20_features": [
+      {
+        "term": "APP_CREDIT_TO_ANNUITY",
+        "importance": 0.16261224295435536
+      },
+      {
+        "term": "POS_MONTHS_CNT",
+        "importance": 0.16069762707634372
+      },
+      {
+        "term": "APP_EXT_SOURCE_MEAN",
+        "importance": 0.14973554260953273
+      },
+      {
+        "term": "AMT_GOODS_PRICE",
+        "importance": 0.135359888405756
+      },
+      {
+        "term": "AMT_ANNUITY",
+        "importance": 0.13441875476406395
+      },
+      {
+        "term": "EXT_SOURCE_3",
+        "importance": 0.12493553862722123
+      },
+      {
+        "term": "EXT_SOURCE_2",
+        "importance": 0.11462445372993232
+      },
+      {
+        "term": "PREV_CREDIT_TO_APP_MEAN",
+        "importance": 0.11092627604955763
+      },
+      {
+        "term": "BUREAU_ACTIVE_DEBT_TO_INCOME",
+        "importance": 0.10021310042293637
+      },
+      {
+        "term": "NAME_EDUCATION_TYPE",
+        "importance": 0.09546575878004071
+      },
+      {
+        "term": "ORGANIZATION_TYPE",
+        "importance": 0.09448484544680236
+      },
+      {
+        "term": "APP_EXT_SOURCE_1_IS_MISSING",
+        "importance": 0.08059460837983932
+      },
+      {
+        "term": "APP_AGE_YEARS",
+        "importance": 0.0790230738844789
+      },
+      {
+        "term": "FLAG_OWN_CAR",
+        "importance": 0.07494346248814687
+      },
+      {
+        "term": "OCCUPATION_TYPE",
+        "importance": 0.06999100369646252
+      },
+      {
+        "term": "BUREAU_ACTIVE_CNT",
+        "importance": 0.06908516408729318
+      },
+      {
+        "term": "APP_EXT_SOURCE_MAX",
+        "importance": 0.06819225612153136
+      },
+      {
+        "term": "APP_EXT_SOURCE_MIN",
+        "importance": 0.06790220500148135
+      },
+      {
+        "term": "APP_DOWN_PAYMENT_IMPLIED",
+        "importance": 0.06753996113525722
+      },
+      {
+        "term": "INST_LATE_PAYMENT_RATIO",
+        "importance": 0.0657343748102925
+      }
+    ],
+    "all_feature_importances": [
+      {
+        "term": "APP_CREDIT_TO_ANNUITY",
+        "importance": 0.16261224295435536
+      },
+      {
+        "term": "POS_MONTHS_CNT",
+        "importance": 0.16069762707634372
+      },
+      {
+        "term": "APP_EXT_SOURCE_MEAN",
+        "importance": 0.14973554260953273
+      },
+      {
+        "term": "AMT_GOODS_PRICE",
+        "importance": 0.135359888405756
+      },
+      {
+        "term": "AMT_ANNUITY",
+        "importance": 0.13441875476406395
+      },
+      {
+        "term": "EXT_SOURCE_3",
+        "importance": 0.12493553862722123
+      },
+      {
+        "term": "EXT_SOURCE_2",
+        "importance": 0.11462445372993232
+      },
+      {
+        "term": "PREV_CREDIT_TO_APP_MEAN",
+        "importance": 0.11092627604955763
+      },
+      {
+        "term": "BUREAU_ACTIVE_DEBT_TO_INCOME",
+        "importance": 0.10021310042293637
+      },
+      {
+        "term": "NAME_EDUCATION_TYPE",
+        "importance": 0.09546575878004071
+      },
+      {
+        "term": "ORGANIZATION_TYPE",
+        "importance": 0.09448484544680236
+      },
+      {
+        "term": "APP_EXT_SOURCE_1_IS_MISSING",
+        "importance": 0.08059460837983932
+      },
+      {
+        "term": "APP_AGE_YEARS",
+        "importance": 0.0790230738844789
+      },
+      {
+        "term": "FLAG_OWN_CAR",
+        "importance": 0.07494346248814687
+      },
+      {
+        "term": "OCCUPATION_TYPE",
+        "importance": 0.06999100369646252
+      },
+      {
+        "term": "BUREAU_ACTIVE_CNT",
+        "importance": 0.06908516408729318
+      },
+      {
+        "term": "APP_EXT_SOURCE_MAX",
+        "importance": 0.06819225612153136
+      },
+      {
+        "term": "APP_EXT_SOURCE_MIN",
+        "importance": 0.06790220500148135
+      },
+      {
+        "term": "APP_DOWN_PAYMENT_IMPLIED",
+        "importance": 0.06753996113525722
+      },
+      {
+        "term": "INST_LATE_PAYMENT_RATIO",
+        "importance": 0.0657343748102925
+      },
+      {
+        "term": "BUREAU_DEBT_TO_CREDIT_RATIO",
+        "importance": 0.06229855050656673
+      },
+      {
+        "term": "INST_RECENT_12M_LATE_RATIO",
+        "importance": 0.05997537872433832
+      },
+      {
+        "term": "NAME_CONTRACT_TYPE",
+        "importance": 0.05893915603633948
+      },
+      {
+        "term": "APP_EXT_SOURCE_2X3",
+        "importance": 0.057989191737674604
+      },
+      {
+        "term": "NAME_FAMILY_STATUS",
+        "importance": 0.05713835228360366
+      },
+      {
+        "term": "APP_EMPLOYED_YEARS",
+        "importance": 0.05695137162037545
+      },
+      {
+        "term": "BUREAU_CREDIT_SUM_TOTAL",
+        "importance": 0.049084493947433326
+      },
+      {
+        "term": "EXT_SOURCE_1",
+        "importance": 0.048745909943213574
+      },
+      {
+        "term": "APP_CREDIT_TO_GOODS",
+        "importance": 0.04868522466593191
+      },
+      {
+        "term": "BUREAU_DAYS_CREDIT_MAX",
+        "importance": 0.04542355613173276
+      },
+      {
+        "term": "REGION_POPULATION_RELATIVE",
+        "importance": 0.0447452859604461
+      },
+      {
+        "term": "AMT_CREDIT",
+        "importance": 0.04280980593584873
+      },
+      {
+        "term": "APP_ANNUITY_TO_INCOME",
+        "importance": 0.04092621317315543
+      },
+      {
+        "term": "BUREAU_HAS_HISTORY",
+        "importance": 0.040153773996453694
+      },
+      {
+        "term": "NAME_INCOME_TYPE",
+        "importance": 0.03979133479867601
+      },
+      {
+        "term": "REGION_RATING_CLIENT_W_CITY",
+        "importance": 0.039433000062280614
+      },
+      {
+        "term": "APP_DAYS_EMPLOYED_ANOM",
+        "importance": 0.039354236850136344
+      },
+      {
+        "term": "OWN_CAR_AGE",
+        "importance": 0.03926989080214042
+      },
+      {
+        "term": "PREV_REFUSAL_RATE",
+        "importance": 0.03844880678061722
+      },
+      {
+        "term": "BB_HAS_HISTORY",
+        "importance": 0.038075721927354485
+      },
+      {
+        "term": "CC_UTILIZATION_MAX",
+        "importance": 0.03804097662544771
+      },
+      {
+        "term": "PREV_DAYS_DECISION_MAX",
+        "importance": 0.03792360656424474
+      },
+      {
+        "term": "APP_EMPLOYED_TO_AGE_RATIO",
+        "importance": 0.03743820886151678
+      },
+      {
+        "term": "CC_UTILIZATION_MEAN",
+        "importance": 0.03414408752974795
+      },
+      {
+        "term": "APP_CREDIT_TO_INCOME",
+        "importance": 0.02950738257845694
+      },
+      {
+        "term": "INST_UNDERPAYMENT_RATIO",
+        "importance": 0.02366248774765799
+      },
+      {
+        "term": "BUREAU_ACTIVE_RATIO",
+        "importance": 0.023458251996603702
+      },
+      {
+        "term": "APP_PHONE_CHANGE_YEARS",
+        "importance": 0.022652848060037957
+      },
+      {
+        "term": "BUREAU_DEBT_SUM",
+        "importance": 0.022544892640492406
+      },
+      {
+        "term": "INST_DPD_MAX",
+        "importance": 0.02221166657036499
+      },
+      {
+        "term": "PREV_APP_CNT",
+        "importance": 0.021271452494828657
+      },
+      {
+        "term": "CC_SK_DPD_DEF_MAX",
+        "importance": 0.019934718241529596
+      },
+      {
+        "term": "BUREAU_LOAN_CNT",
+        "importance": 0.019702147207322232
+      },
+      {
+        "term": "INST_PAYMENT_RATIO_MEAN",
+        "importance": 0.019536689716196695
+      },
+      {
+        "term": "INST_DBD_MEAN",
+        "importance": 0.019346500338917685
+      },
+      {
+        "term": "BUREAU_DAYS_CREDIT_MIN",
+        "importance": 0.0190168893112015
+      },
+      {
+        "term": "APP_EXT_SOURCE_COUNT",
+        "importance": 0.018111011887178445
+      },
+      {
+        "term": "APP_ADDR_MISMATCH_SCORE",
+        "importance": 0.017130824851944594
+      },
+      {
+        "term": "AMT_INCOME_TOTAL",
+        "importance": 0.016937355905041633
+      },
+      {
+        "term": "PREV_APPROVAL_RATE",
+        "importance": 0.014521940610735971
+      },
+      {
+        "term": "NAME_HOUSING_TYPE",
+        "importance": 0.013839687217011802
+      },
+      {
+        "term": "BB_DPD_ANY_RATIO",
+        "importance": 0.013195217755454295
+      },
+      {
+        "term": "CC_HAS_HISTORY",
+        "importance": 0.013056737932970065
+      },
+      {
+        "term": "APP_CONTACT_FLAG_SUM",
+        "importance": 0.012857142823449484
+      },
+      {
+        "term": "AMT_REQ_CREDIT_BUREAU_YEAR",
+        "importance": 0.012571379492201055
+      },
+      {
+        "term": "FLAG_OWN_REALTY",
+        "importance": 0.01106715724430314
+      },
+      {
+        "term": "POS_SK_DPD_DEF_MAX",
+        "importance": 0.010446539095684451
+      },
+      {
+        "term": "CC_ATM_DRAWINGS_RATIO",
+        "importance": 0.009889498070241613
+      },
+      {
+        "term": "PREV_APPROVED_CNT",
+        "importance": 0.009567657468911618
+      },
+      {
+        "term": "PREV_REFUSED_CNT",
+        "importance": 0.009528543459212054
+      },
+      {
+        "term": "POS_DPD_MONTHS_RATIO",
+        "importance": 0.007900746072033896
+      },
+      {
+        "term": "POS_RECENT_12M_DPD_DEF_MAX",
+        "importance": 0.006663078834830625
+      },
+      {
+        "term": "BB_DPD_RECENT_12M_MAX",
+        "importance": 0.005961400486359778
+      },
+      {
+        "term": "APP_INCOME_PER_PERSON",
+        "importance": 0.005348015359412615
+      },
+      {
+        "term": "BUREAU_BAD_DEBT_OR_SOLD_CNT",
+        "importance": 0.005007447581951251
+      },
+      {
+        "term": "BUREAU_OVERDUE_SUM",
+        "importance": 0.003873003439607868
+      },
+      {
+        "term": "BB_DPD_MAX",
+        "importance": 0.0030779484335115882
+      },
+      {
+        "term": "INST_HAS_HISTORY",
+        "importance": 0.002902477328214813
+      },
+      {
+        "term": "PREV_HAS_HISTORY",
+        "importance": 0.002479357779515948
+      },
+      {
+        "term": "BUREAU_DPD_MAX",
+        "importance": 0.002219452501629401
+      },
+      {
+        "term": "POS_HAS_HISTORY",
+        "importance": 0.0016281910366808692
+      }
+    ]
+  }
+}

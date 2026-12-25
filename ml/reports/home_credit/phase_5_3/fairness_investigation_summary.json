@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 6.89,
+  "val_rows": 61503,
+  "shap_sample_rows": 8000,
+  "outputs": [
+    "fairness_investigation_metrics.csv",
+    "fairness_feature_distributions.csv",
+    "fairness_error_profiles.csv",
+    "fairness_subgroup_shap.csv",
+    "FAIRNESS_INVESTIGATION_REPORT.md"
+  ]
+}

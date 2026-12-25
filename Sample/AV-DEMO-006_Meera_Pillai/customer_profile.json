@@ -1,0 +1,22 @@
+{
+  "customer_id": "AV-DEMO-006",
+  "full_name": "Meera Pillai",
+  "segment": "MSME",
+  "age": 39,
+  "pan_demo_reference": "DEMO00006X",
+  "aadhaar_last4_demo": "1006",
+  "account_number_demo": "00000000000006",
+  "employer_or_business": "Northstar Analytics Demo Pvt Ltd",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "email": "customer06@example.com",
+  "phone": "+91 90000 1006",
+  "monthly_net_income_inr": 81750,
+  "existing_monthly_debt_inr": 13080,
+  "declared_assets_inr": 654000,
+  "liquid_savings_inr": 327000,
+  "employment_tenure_years": 6,
+  "bank_relationship_years": 6,
+  "cibil_demo_score": 645,
+  "bank_id": "demo_bank_meridian"
+}

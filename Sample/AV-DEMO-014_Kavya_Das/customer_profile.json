@@ -1,0 +1,22 @@
+{
+  "customer_id": "AV-DEMO-014",
+  "full_name": "Kavya Das",
+  "segment": "Self Employed",
+  "age": 33,
+  "pan_demo_reference": "DEMO00014X",
+  "aadhaar_last4_demo": "1014",
+  "account_number_demo": "00000000000014",
+  "employer_or_business": "Summit Design Studio Demo",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "email": "customer14@example.com",
+  "phone": "+91 90000 1014",
+  "monthly_net_income_inr": 140550,
+  "existing_monthly_debt_inr": 22488,
+  "declared_assets_inr": 1546050,
+  "liquid_savings_inr": 421650,
+  "employment_tenure_years": 2,
+  "bank_relationship_years": 6,
+  "cibil_demo_score": 781,
+  "bank_id": "demo_bank_meridian"
+}

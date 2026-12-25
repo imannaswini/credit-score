@@ -1,0 +1,77 @@
+{
+  "elapsed_seconds": 282.53,
+  "train_rows": 307511,
+  "test_rows": 48744,
+  "shared_audit": {
+    "application_train": {
+      "rows": 307511,
+      "sentinel_365243_replaced": {
+        "DAYS_EMPLOYED": 55374
+      },
+      "code_gender_xna_mapped": 4
+    },
+    "application_test": {
+      "rows": 48744,
+      "sentinel_365243_replaced": {
+        "DAYS_EMPLOYED": 9274
+      },
+      "code_gender_xna_mapped": 0
+    },
+    "bureau": {
+      "bureau_balance_rows_read": 27299925,
+      "bureau_balance_unique_sk_id_bureau": 817395,
+      "bureau_rows_read": 1716428,
+      "bureau_positive_credit_update_rows_preserved": 17,
+      "bureau_balance_matched_unique_sk_id_bureau": 774354,
+      "bureau_balance_orphan_unique_sk_id_bureau_excluded": 43041,
+      "bureau_balance_orphan_rows_excluded": 3120184,
+      "bureau_unique_customers": 305811
+    },
+    "previous_application": {
+      "previous_application_rows_read": 1670214,
+      "previous_application_unique_customers": 338857,
+      "sentinel_365243_replaced": {
+        "DAYS_FIRST_DRAWING": 934444,
+        "DAYS_FIRST_DUE": 40645,
+        "DAYS_LAST_DUE_1ST_VERSION": 93864,
+        "DAYS_LAST_DUE": 211221,
+        "DAYS_TERMINATION": 225913
+      }
+    },
+    "pos_cash": {
+      "pos_cash_rows_read": 10001358,
+      "pos_cash_unique_contracts": 936325,
+      "pos_cash_unique_customers": 337252
+    },
+    "credit_card": {
+      "credit_card_rows_read": 3840312,
+      "credit_card_unique_customers": 103558
+    },
+    "installments": {
+      "installments_rows_read": 13605401,
+      "installments_unique_customers": 339587
+    }
+  },
+  "outputs": {
+    "core_v1": {
+      "train_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\features_train_v1.csv.gz",
+      "test_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\features_test_v1.csv.gz",
+      "y_train_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\y_train.csv.gz",
+      "schema_json": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\feature_schema_v1.json",
+      "audit_json": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\build_audit_metrics_v1.json",
+      "ebm_preprocessor_joblib": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\ebm_preprocessor_template_v1.joblib",
+      "fairness_metadata_train_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\fairness_metadata_train.csv.gz",
+      "fairness_metadata_test_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\fairness_metadata_test.csv.gz"
+    },
+    "extended_v2": {
+      "train_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\features_train_v2.csv.gz",
+      "test_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\features_test_v2.csv.gz",
+      "y_train_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\y_train.csv.gz",
+      "schema_json": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\feature_schema_v2.json",
+      "audit_json": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\build_audit_metrics_v2.json",
+      "ebm_preprocessor_joblib": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\ebm_preprocessor_template_v2.joblib",
+      "fairness_metadata_train_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\fairness_metadata_train.csv.gz",
+      "fairness_metadata_test_csv_gz": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\fairness_metadata_test.csv.gz"
+    }
+  }
+}

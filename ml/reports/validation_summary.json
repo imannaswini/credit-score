@@ -1,0 +1,9 @@
+{
+    "model": "CatBoost",
+    "default_threshold": 0.5,
+    "test_records": 29734,
+    "brier_score": 0.10212485691779392,
+    "roc_auc": 0.9002736066777965,
+    "pr_auc": 0.8494699452966337,
+    "threshold_selection_status": "Pending independent validation"
+}

@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   FilePlus2,
-  Mail,
   ShieldCheck,
   X,
   XCircle,
@@ -21,8 +20,7 @@ interface DecisionActionPanelProps {
     caseId: string;
     decisionStatus: LoanApplicationStatus;
     remarks: string;
-    sendEmailNotification: boolean;
-  }) => void;
+  }) => Promise<void>;
 }
 
 type ActionOption = 'Approved' | 'Docs Requested' | 'Rejected';
@@ -62,9 +60,9 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
 }) => {
   const [selectedAction, setSelectedAction] = useState<ActionOption>('Approved');
   const [remarks, setRemarks] = useState('');
-  const [sendEmail, setSendEmail] = useState(true);
   const [error, setError] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setRemarks(assessment.decisionRemarks ?? '');
@@ -90,14 +88,23 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
     setConfirmOpen(true);
   };
 
-  const handleCommit = () => {
-    setConfirmOpen(false);
-    onConfirmDecision({
-      caseId: assessment.caseId,
-      decisionStatus: selectedAction,
-      remarks: remarks.trim(),
-      sendEmailNotification: sendEmail,
-    });
+  const handleCommit = async () => {
+    if (isSubmitting) return;
+    setError('');
+    setIsSubmitting(true);
+    try {
+      await onConfirmDecision({
+        caseId: assessment.caseId,
+        decisionStatus: selectedAction,
+        remarks: remarks.trim(),
+      });
+      setConfirmOpen(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to save final decision.');
+      setConfirmOpen(false);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const applyQuickRemark = (text: string) => {
@@ -107,23 +114,20 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
 
   return (
     <>
-      <Card variant="default" padding="md" className="space-y-5">
+      <Card className="p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#ECEAE2]">
           <div>
             <h3 className="text-base font-semibold text-[#111C17]">
               Sanctioning Decision &amp; Remarks
             </h3>
             <p className="text-xs text-[#5A6962]">
-              Authorize final credit outcome for {assessment.caseId}
+              Authorize and persist final credit outcome for {assessment.caseId}
             </p>
           </div>
-          <Badge
-            tone={
-              assessment.emailNotificationStatus === 'Sent' ? 'success' : 'neutral'
-            }
-          >
-            <Mail className="h-3 w-3" />
-            Email Status: {assessment.emailNotificationStatus ?? 'Not Dispatched'}
+          <Badge tone="neutral">
+            {assessment.decidedByEmployeeId
+              ? `Decided by ${assessment.decidedByEmployeeId}`
+              : 'Pending Sanctioning Review'}
           </Badge>
         </div>
 
@@ -175,15 +179,15 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
                 {[
                   {
                     label: 'Standard Approval',
-                    text: 'Approved in line with policy eligibility and low SHAP risk profile.',
+                    text: 'Approved in line with bank lending policy and verified financial records.',
                   },
                   {
                     label: 'Request ITR / Docs',
-                    text: 'Hold pending submission of audited FY25 ITR and clear 6-month bank statement.',
+                    text: 'Hold pending submission of audited ITR and clear 6-month bank statement.',
                   },
                   {
-                    label: 'Decline (FOIR / Risk)',
-                    text: 'Rejected due to elevated default risk indicators and FOIR ceiling breach.',
+                    label: 'Decline Application',
+                    text: 'Rejected due to elevated risk indicators and Monthly Debt-to-Income Ratio exceeding policy limit.',
                   },
                 ].map((preset) => (
                   <button
@@ -212,29 +216,14 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
             {error && <Alert tone="error">{error}</Alert>}
           </div>
 
-          {/* Email Notification Toggle */}
-          <div className="rounded-xl bg-[#FAF9F5] border border-[#E2DFD5] p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-start gap-2.5 text-xs cursor-pointer">
-              <input
-                type="checkbox"
-                checked={sendEmail}
-                onChange={(e) => setSendEmail(e.target.checked)}
-                className="mt-0.5 accent-[#14452F] rounded cursor-pointer"
-              />
-              <span>
-                <strong className="text-[#111C17] block">
-                  Dispatch Status Email Notification (UI Preview)
-                </strong>
-                <span className="text-[11px] text-[#5A6962]">
-                  Outbound notice to {customerEmail || 'applicant email on file'} (no
-                  customer portal login granted).
-                </span>
-              </span>
-            </label>
+          <div className="rounded-xl bg-[#FAF9F5] border border-[#E2DFD5] p-3.5 text-xs text-[#5A6962]">
+            Decision updates are saved to the bank&apos;s audit record for{' '}
+            {customerEmail || assessment.customerId}. Outbound applicant email dispatch is not
+            enabled in this workspace.
           </div>
 
           <div className="flex justify-end pt-2 border-t border-[#ECEAE2]">
-            <Button type="submit" variant="primary" size="lg">
+            <Button type="submit" variant="primary" loading={isSubmitting}>
               Review &amp; Confirm Decision
             </Button>
           </div>
@@ -284,10 +273,10 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
                   <Badge
                     tone={
                       selectedAction === 'Approved'
-                        ? 'success'
+                        ? 'low'
                         : selectedAction === 'Docs Requested'
-                        ? 'warning'
-                        : 'danger'
+                        ? 'medium'
+                        : 'high'
                     }
                   >
                     {selectedAction}
@@ -297,12 +286,6 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
                   <span className="text-[#5A6962]">Authorizing Officer</span>
                   <span className="font-medium text-[#111C17]">
                     {officerName} ({officerId})
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#5A6962]">Email Notification</span>
-                  <span className="font-medium text-[#111C17]">
-                    {sendEmail ? 'Mark as Sent' : 'Not Dispatched'}
                   </span>
                 </div>
               </div>
@@ -326,12 +309,12 @@ export const DecisionActionPanel: React.FC<DecisionActionPanelProps> = ({
               <div className="flex items-center justify-end gap-2.5 pt-2">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => setConfirmOpen(false)}
                 >
                   Cancel
                 </Button>
-                <Button type="button" variant="primary" onClick={handleCommit}>
+                <Button type="button" variant="primary" loading={isSubmitting} onClick={() => void handleCommit()}>
                   Confirm &amp; Record Decision
                 </Button>
               </div>

@@ -1,34 +1,76 @@
-# Dependencies
+# ==============================================================================
+# AVENOR Monorepo Common .gitignore (Frontend, Backend, ML & Tooling)
+# ==============================================================================
+
+# --- Environment Variables & Secrets (keep .env.example templates tracked) ---
+.env
+.env.*
+*.env
+!**/.env.example
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+kaggle.json
+*.pem
+*.key
+
+# --- Frontend (React / Vite / Node.js) ---
 node_modules/
 .pnp
 .pnp.js
-
-# Production & Build outputs
+.yarn/
 dist/
+.dist/
 dist-ssr/
 build/
+.vite/
 *.tsbuildinfo
-
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.env
-
-# Logs
+.eslintcache
+coverage/
+.nyc_output/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Testing & Coverage
-coverage/
-.nyc_output/
+# --- Backend (Python / FastAPI / Pytest) ---
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+.eggs/
+wheels/
+*.whl
 
-# Editor & IDE directories
+# --- ML Training Scratch, Tooling & Oversized Datasets (>100 MB GitHub limit) ---
+catboost_info/
+.ipynb_checkpoints/
+tools/
+ml/datasets/raw/home_credit/*.csv
+ml/datasets/processed/home_credit/*.csv.gz
+
+# --- Logs & Temporary Files ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.sw?
+
+# --- Editor & IDE Directories ---
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
@@ -37,9 +79,8 @@ coverage/
 *.ntvs*
 *.njsproj
 *.sln
-*.sw?
 
-# OS Generated Files
+# --- OS Generated Files ---
 .DS_Store
 .DS_Store?
 ._*
@@ -48,7 +89,3 @@ coverage/
 ehthumbs.db
 Thumbs.db
 desktop.ini
-
-# Temporary files
-*.tmp
-*.temp

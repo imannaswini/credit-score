@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "currency": "INR",
+  "policy_disclaimer": "Illustrative fictional demonstration policies for AVENOR operational prototyping only. These parameters do not represent actual credit policies of real Indian banks and do not generate automatic approval or rejection decisions.",
+  "banks": {
+    "meridian": {
+      "bank_id": "meridian",
+      "short_code": "MCB",
+      "bank_name": "Meridian Commercial Bank",
+      "headquarters": "Mumbai",
+      "profile_summary": "Conservative retail and prime salaried underwriting orientation.",
+      "minimum_cibil_score": 700,
+      "minimum_monthly_income_inr": 35000,
+      "maximum_foir": 0.50,
+      "maximum_loan_amount_inr": 35000000,
+      "eligible_employment_categories": [
+        "salaried",
+        "self-employed",
+        "business owner"
+      ],
+      "permitted_loan_tenures_months": [12, 24, 36, 48, 60, 84, 120, 180, 240, 300]
+    },
+    "pinnacle": {
+      "bank_id": "pinnacle",
+      "short_code": "PNB",
+      "bank_name": "Pinnacle National Bank",
+      "headquarters": "New Delhi",
+      "profile_summary": "Diversified pan-India retail banking across salaried, self-employed, and family enterprise segments.",
+      "minimum_cibil_score": 660,
+      "minimum_monthly_income_inr": 25000,
+      "maximum_foir": 0.55,
+      "maximum_loan_amount_inr": 25000000,
+      "eligible_employment_categories": [
+        "salaried",
+        "self-employed",
+        "business owner"
+      ],
+      "permitted_loan_tenures_months": [12, 24, 36, 48, 60, 84, 120, 180, 240]
+    },
+    "crestline": {
+      "bank_id": "crestline",
+      "short_code": "CCB",
+      "bank_name": "Crestline Corporate Bank",
+      "headquarters": "Bengaluru",
+      "profile_summary": "Affluent salaried professional and corporate-executive credit portfolio with higher ticket thresholds.",
+      "minimum_cibil_score": 720,
+      "minimum_monthly_income_inr": 75000,
+      "maximum_foir": 0.52,
+      "maximum_loan_amount_inr": 50000000,
+      "eligible_employment_categories": [
+        "salaried",
+        "self-employed"
+      ],
+      "permitted_loan_tenures_months": [12, 24, 36, 48, 60, 84, 120, 180, 240, 360]
+    },
+    "harbor": {
+      "bank_id": "harbor",
+      "short_code": "HTC",
+      "bank_name": "Harbor Trust & Credit",
+      "headquarters": "Chennai",
+      "profile_summary": "MSME, self-employed practitioner, and commercial borrower specialist with flexible cash-flow thresholds.",
+      "minimum_cibil_score": 650,
+      "minimum_monthly_income_inr": 30000,
+      "maximum_foir": 0.60,
+      "maximum_loan_amount_inr": 30000000,
+      "eligible_employment_categories": [
+        "salaried",
+        "self-employed",
+        "business owner"
+      ],
+      "permitted_loan_tenures_months": [12, 24, 36, 48, 60, 84, 120, 180]
+    }
+  }
+}

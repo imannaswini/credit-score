@@ -1,0 +1,117 @@
+{
+  "phase": "5.1_core_v1_baselines",
+  "environment": {
+    "python": "3.12.10",
+    "catboost": "1.2.10",
+    "interpret": "0.7.8",
+    "scikit_learn": "1.7.2",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "cpu_count": 12
+  },
+  "data_sources": {
+    "features_path": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\features_train_v1.csv.gz",
+    "labels_path": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\y_train.csv.gz",
+    "fairness_metadata_preserved": true,
+    "fairness_metadata_path": "D:\\credit-score\\ml\\datasets\\processed\\home_credit\\fairness_metadata_train.csv.gz",
+    "competition_test_used": false
+  },
+  "pre_training_checks": {
+    "rows": 307511,
+    "feature_count": 81,
+    "numeric_feature_count": 72,
+    "categorical_feature_count": 9,
+    "categorical_cardinalities": {
+      "NAME_CONTRACT_TYPE": 2,
+      "NAME_INCOME_TYPE": 8,
+      "NAME_EDUCATION_TYPE": 5,
+      "NAME_FAMILY_STATUS": 6,
+      "NAME_HOUSING_TYPE": 6,
+      "OCCUPATION_TYPE": 19,
+      "ORGANIZATION_TYPE": 58,
+      "FLAG_OWN_CAR": 2,
+      "FLAG_OWN_REALTY": 2
+    },
+    "columns_with_missing_count": 48,
+    "top_missing_columns": {
+      "CC_ATM_DRAWINGS_RATIO": 247875,
+      "BB_DPD_RECENT_12M_MAX": 234877,
+      "CC_UTILIZATION_MEAN": 221475,
+      "CC_UTILIZATION_MAX": 221475,
+      "CC_SK_DPD_DEF_MAX": 220606,
+      "BB_DPD_MAX": 217655,
+      "BB_DPD_ANY_RATIO": 215280,
+      "OWN_CAR_AGE": 202929,
+      "EXT_SOURCE_1": 173378,
+      "POS_RECENT_12M_DPD_DEF_MAX": 100614,
+      "INST_RECENT_12M_LATE_RATIO": 90033,
+      "APP_EXT_SOURCE_2X3": 61395,
+      "EXT_SOURCE_3": 60965,
+      "APP_EMPLOYED_YEARS": 55374,
+      "APP_EMPLOYED_TO_AGE_RATIO": 55374
+    },
+    "class_distribution": {
+      "0": 282686,
+      "1": 24825
+    },
+    "positive_rate": 0.08072881945686496
+  },
+  "split_statistics": {
+    "strategy": "Stratified 80/20 Train/Validation Split",
+    "random_state": 42,
+    "test_size": 0.2,
+    "train_rows": 246008,
+    "train_positive_count": 19860,
+    "train_negative_count": 226148,
+    "train_positive_rate": 0.08072908198107379,
+    "val_rows": 61503,
+    "val_positive_count": 4965,
+    "val_negative_count": 56538,
+    "val_positive_rate": 0.08072776937710356,
+    "train_prior_reference_threshold": 0.0807
+  },
+  "catboost": {
+    "hyperparameters": {
+      "iterations": 2000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "loss_function": "Logloss",
+      "eval_metric": "AUC",
+      "early_stopping_rounds": 100,
+      "random_seed": 42,
+      "thread_count": -1,
+      "verbose": 200
+    },
+    "best_iteration": 1582,
+    "best_val_auc": 0.7834812700898222,
+    "training_duration_seconds": 358.12,
+    "native_categorical_features": [
+      "NAME_CONTRACT_TYPE",
+      "NAME_INCOME_TYPE",
+      "NAME_EDUCATION_TYPE",
+      "NAME_FAMILY_STATUS",
+      "NAME_HOUSING_TYPE",
+      "OCCUPATION_TYPE",
+      "ORGANIZATION_TYPE",
+      "FLAG_OWN_CAR",
+      "FLAG_OWN_REALTY"
+    ]
+  },
+  "ebm": {
+    "hyperparameters": {
+      "max_bins": 256,
+      "interactions": 0,
+      "outer_bags": 8,
+      "inner_bags": 0,
+      "learning_rate": 0.01,
+      "max_rounds": 2000,
+      "early_stopping_rounds": 50,
+      "min_samples_leaf": 20,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "preprocessor_fit_transform_seconds": 3.25,
+    "training_duration_seconds": 474.92,
+    "n_terms": 81
+  }
+}

@@ -1,0 +1,84 @@
+{
+    "model_suite": "avenor_indian_loan_approval",
+    "version": "1.0.0",
+    "task_type": "historical_loan_approval_classification",
+    "is_default_prediction": false,
+    "prediction_output_label": "approval_probability",
+    "target_name": "loan_approved",
+    "target_mapping": {
+        "Approved": 1,
+        "Rejected": 0
+    },
+    "experimental_status": "experimental_synthetic_benchmark_only",
+    "dataset_source": "ml/datasets/raw/archit_loan.csv",
+    "artifacts": {
+        "catboost_model": "ml/models/loan_approval/catboost_approval_model.cbm",
+        "ebm_model": "ml/models/loan_approval/ebm_approval_model.pkl",
+        "numerical_imputer": "ml/models/loan_approval/preprocessing/numerical_imputer.pkl",
+        "categorical_imputer": "ml/models/loan_approval/preprocessing/categorical_imputer.pkl",
+        "model_card": "ml/models/loan_approval/MODEL_CARD.md",
+        "validation_audit": "ml/reports/loan_approval/INDEPENDENT_VALIDATION_AUDIT.md"
+    },
+    "features": {
+        "count": 11,
+        "numerical": [
+            "no_of_dependents",
+            "income_annum",
+            "loan_amount",
+            "loan_term",
+            "cibil_score",
+            "residential_assets_value",
+            "commercial_assets_value",
+            "luxury_assets_value",
+            "bank_asset_value"
+        ],
+        "categorical": [
+            "education",
+            "self_employed"
+        ],
+        "preprocessing_notes": "Strip whitespace on columns/strings; clip negative residential_assets_value to 0."
+    },
+    "original_test_metrics": {
+        "test_records": 854,
+        "catboost": {
+            "accuracy": 0.9871194379391101,
+            "precision": 0.9868913857677902,
+            "recall": 0.992467043314501,
+            "f1_score": 0.9896713615023475,
+            "roc_auc": 0.998816416248331
+        },
+        "ebm": {
+            "accuracy": 0.9812646370023419,
+            "precision": 0.9867674858223062,
+            "recall": 0.9830508474576272,
+            "f1_score": 0.9849056603773585,
+            "roc_auc": 0.9983091660690443
+        }
+    },
+    "validation_audit_summary": {
+        "dominant_rule_warning": "Near-deterministic CIBIL rule detected: cibil_score >= 550 has 99.48% historical approval rate vs 10.36% below 550. High ROC-AUC reflects synthetic rule recovery, not real-world credit-risk performance.",
+        "ablation_roc_auc_baseline": 0.9988,
+        "ablation_roc_auc_without_cibil": 0.5939,
+        "ablation_roc_auc_without_cibil_and_term": 0.534,
+        "train_test_overlap": 0,
+        "leakage_found": false
+    },
+    "fairness_limitations": {
+        "unavailable_protected_attributes": [
+            "Gender",
+            "Age"
+        ],
+        "evaluated_available_attributes": [
+            "education",
+            "self_employed",
+            "dependents_group"
+        ],
+        "comprehensive_demographic_fairness_claimed": false,
+        "note": "Gender and Age are unavailable in archit_loan.csv; group metrics do not establish fairness."
+    },
+    "recommended_api_endpoints": {
+        "predict": "/api/loan-approval/predict",
+        "explain": "/api/loan-approval/explain",
+        "isolation_policy": "Must remain strictly separate from /api/predict and /api/explain (Loan_Default pipeline)."
+    }
+}

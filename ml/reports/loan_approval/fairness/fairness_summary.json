@@ -1,0 +1,30 @@
+{
+    "task": "loan_approval_fairness_evaluation",
+    "model": "CatBoost (archit_loan.csv)",
+    "positive_class": "Approved (1)",
+    "test_records": 854,
+    "unavailable_protected_attributes": [
+        "Gender",
+        "Age"
+    ],
+    "evaluated_available_attributes": [
+        "education",
+        "self_employed",
+        "dependents_group"
+    ],
+    "disparities": {
+        "education": {
+            "demographic_parity_difference": 0.0065,
+            "equalized_odds_difference": 0.0073
+        },
+        "self_employed": {
+            "demographic_parity_difference": 0.0217,
+            "equalized_odds_difference": 0.0072
+        },
+        "dependents_group": {
+            "demographic_parity_difference": 0.0396,
+            "equalized_odds_difference": 0.0248
+        }
+    },
+    "limitation": "Gender and Age are not present in archit_loan.csv; comprehensive demographic fairness cannot be claimed."
+}

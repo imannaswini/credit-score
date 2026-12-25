@@ -1,0 +1,22 @@
+{
+  "customer_id": "AV-DEMO-020",
+  "full_name": "Sara Mishra",
+  "segment": "Self Employed",
+  "age": 51,
+  "pan_demo_reference": "DEMO00020X",
+  "aadhaar_last4_demo": "1020",
+  "account_number_demo": "00000000000020",
+  "employer_or_business": "Orchid Health Services Demo",
+  "city": "Nagpur",
+  "state": "Maharashtra",
+  "email": "customer20@example.com",
+  "phone": "+91 90000 1020",
+  "monthly_net_income_inr": 54650,
+  "existing_monthly_debt_inr": 13116,
+  "declared_assets_inr": 655800,
+  "liquid_savings_inr": 163950,
+  "employment_tenure_years": 8,
+  "bank_relationship_years": 4,
+  "cibil_demo_score": 592,
+  "bank_id": "demo_bank_meridian"
+}

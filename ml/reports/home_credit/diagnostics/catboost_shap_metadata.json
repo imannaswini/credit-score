@@ -1,0 +1,9 @@
+{
+  "n_explained_rows": 10000,
+  "expected_base_log_odds": -2.905208127463318,
+  "shap_unit": "log-odds contribution to P(TARGET=1)",
+  "total_mean_abs_shap": 3.010148656092615,
+  "shap_version": "0.54.1",
+  "shap_tree_explainer_verified_rows": 100,
+  "shap_tree_explainer_max_abs_diff": 0.0
+}

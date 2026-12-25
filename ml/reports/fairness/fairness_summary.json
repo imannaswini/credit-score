@@ -1,0 +1,22 @@
+{
+    "project": "AVENOR",
+    "model": "CatBoost",
+    "target": "Status",
+    "positive_class": "Default",
+    "classification_threshold": 0.5,
+    "test_records": 29734,
+    "protected_attributes": [
+        "Gender",
+        "Age_Group"
+    ],
+    "demographic_parity_difference": {
+        "gender": 0.12184071688679984,
+        "age": 0.10122691742803475
+    },
+    "equalized_odds_difference": {
+        "gender": 0.07348040693658536,
+        "age": 0.09342582292702217
+    },
+    "interpretation": "Fairness metrics describe group-level differences. They do not independently establish discrimination or prove that a model is fair.",
+    "dataset_limitation": "The model uses a US mortgage lending dataset. Results should not be generalized to Indian borrowers."
+}

@@ -1,0 +1,1882 @@
+[
+  {
+    "customer_id": "AV-DEMO-001",
+    "category": "identity_proof",
+    "file": "AV-DEMO-001_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aarav Sharma",
+      "Customer reference": "AV-DEMO-001",
+      "Segment": "Retail Salaried",
+      "City / State": "Pune, Maharashtra",
+      "Specimen ID reference": "SPECIMEN-0001",
+      "Demo PAN reference": "DEMO00001X",
+      "Aadhaar last four (demo)": "1001",
+      "Age": "24"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-001",
+    "category": "address_proof",
+    "file": "AV-DEMO-001_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aarav Sharma",
+      "Customer reference": "AV-DEMO-001",
+      "Segment": "Retail Salaried",
+      "City / State": "Pune, Maharashtra",
+      "Address": "Flat 2, Example Residency, Sample Road",
+      "City": "Pune",
+      "State": "Maharashtra",
+      "PIN demo": "000001"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-001",
+    "category": "income_proof",
+    "file": "AV-DEMO-001_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aarav Sharma",
+      "Customer reference": "AV-DEMO-001",
+      "Segment": "Retail Salaried",
+      "City / State": "Pune, Maharashtra",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 53,100",
+      "Deductions": "INR 8,100",
+      "Net monthly income": "INR 45,000"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-001",
+    "category": "bank_statement",
+    "file": "AV-DEMO-001_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Aarav Sharma",
+      "Customer reference": "AV-DEMO-001",
+      "Segment": "Retail Salaried",
+      "City / State": "Pune, Maharashtra",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000001",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 90,000",
+      "Total credits": "INR 45,000",
+      "Total debits": "INR 32,400",
+      "Closing balance": "INR 102,599"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-001",
+    "category": "employment_proof",
+    "file": "AV-DEMO-001_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aarav Sharma",
+      "Customer reference": "AV-DEMO-001",
+      "Segment": "Retail Salaried",
+      "City / State": "Pune, Maharashtra",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0001",
+      "Designation": "Analyst",
+      "Employment tenure": "1 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-001",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-001_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Aarav Sharma",
+      "Customer reference": "AV-DEMO-001",
+      "Segment": "Retail Salaried",
+      "City / State": "Pune, Maharashtra",
+      "Declared assets": "INR 360,000",
+      "Liquid savings": "INR 90,000",
+      "Existing monthly debt": "INR 5,400",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-002",
+    "category": "identity_proof",
+    "file": "AV-DEMO-002_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ananya Iyer",
+      "Customer reference": "AV-DEMO-002",
+      "Segment": "Self Employed",
+      "City / State": "Bengaluru, Karnataka",
+      "Specimen ID reference": "SPECIMEN-0002",
+      "Demo PAN reference": "DEMO00002X",
+      "Aadhaar last four (demo)": "1002",
+      "Age": "27"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-002",
+    "category": "address_proof",
+    "file": "AV-DEMO-002_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ananya Iyer",
+      "Customer reference": "AV-DEMO-002",
+      "Segment": "Self Employed",
+      "City / State": "Bengaluru, Karnataka",
+      "Address": "Flat 3, Example Residency, Sample Road",
+      "City": "Bengaluru",
+      "State": "Karnataka",
+      "PIN demo": "000002"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-002",
+    "category": "income_proof",
+    "file": "AV-DEMO-002_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ananya Iyer",
+      "Customer reference": "AV-DEMO-002",
+      "Segment": "Self Employed",
+      "City / State": "Bengaluru, Karnataka",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 61,773",
+      "Deductions": "INR 9,423",
+      "Net monthly income": "INR 52,350"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-002",
+    "category": "bank_statement",
+    "file": "AV-DEMO-002_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Ananya Iyer",
+      "Customer reference": "AV-DEMO-002",
+      "Segment": "Self Employed",
+      "City / State": "Bengaluru, Karnataka",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000002",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 104,700",
+      "Total credits": "INR 52,350",
+      "Total debits": "INR 37,692",
+      "Closing balance": "INR 119,357"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-002",
+    "category": "employment_proof",
+    "file": "AV-DEMO-002_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ananya Iyer",
+      "Customer reference": "AV-DEMO-002",
+      "Segment": "Self Employed",
+      "City / State": "Bengaluru, Karnataka",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Employee reference": "EMP-DEMO-0002",
+      "Designation": "Operations Associate",
+      "Employment tenure": "2 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-002",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-002_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Ananya Iyer",
+      "Customer reference": "AV-DEMO-002",
+      "Segment": "Self Employed",
+      "City / State": "Bengaluru, Karnataka",
+      "Declared assets": "INR 471,150",
+      "Liquid savings": "INR 157,050",
+      "Existing monthly debt": "INR 8,376",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-003",
+    "category": "identity_proof",
+    "file": "AV-DEMO-003_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Vihaan Kulkarni",
+      "Customer reference": "AV-DEMO-003",
+      "Segment": "MSME",
+      "City / State": "Hyderabad, Telangana",
+      "Specimen ID reference": "SPECIMEN-0003",
+      "Demo PAN reference": "DEMO00003X",
+      "Aadhaar last four (demo)": "1003",
+      "Age": "30"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-003",
+    "category": "address_proof",
+    "file": "AV-DEMO-003_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Vihaan Kulkarni",
+      "Customer reference": "AV-DEMO-003",
+      "Segment": "MSME",
+      "City / State": "Hyderabad, Telangana",
+      "Address": "Flat 4, Example Residency, Sample Road",
+      "City": "Hyderabad",
+      "State": "Telangana",
+      "PIN demo": "000003"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-003",
+    "category": "income_proof",
+    "file": "AV-DEMO-003_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Vihaan Kulkarni",
+      "Customer reference": "AV-DEMO-003",
+      "Segment": "MSME",
+      "City / State": "Hyderabad, Telangana",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 70,446",
+      "Deductions": "INR 10,746",
+      "Net monthly income": "INR 59,700"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-003",
+    "category": "bank_statement",
+    "file": "AV-DEMO-003_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Vihaan Kulkarni",
+      "Customer reference": "AV-DEMO-003",
+      "Segment": "MSME",
+      "City / State": "Hyderabad, Telangana",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000003",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 119,400",
+      "Total credits": "INR 59,700",
+      "Total debits": "INR 42,984",
+      "Closing balance": "INR 136,116"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-003",
+    "category": "employment_proof",
+    "file": "AV-DEMO-003_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Vihaan Kulkarni",
+      "Customer reference": "AV-DEMO-003",
+      "Segment": "MSME",
+      "City / State": "Hyderabad, Telangana",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0003",
+      "Designation": "Account Manager",
+      "Employment tenure": "3 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-003",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-003_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Vihaan Kulkarni",
+      "Customer reference": "AV-DEMO-003",
+      "Segment": "MSME",
+      "City / State": "Hyderabad, Telangana",
+      "Declared assets": "INR 597,000",
+      "Liquid savings": "INR 238,800",
+      "Existing monthly debt": "INR 11,940",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-004",
+    "category": "identity_proof",
+    "file": "AV-DEMO-004_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Diya Menon",
+      "Customer reference": "AV-DEMO-004",
+      "Segment": "Retail Salaried",
+      "City / State": "Mumbai, Maharashtra",
+      "Specimen ID reference": "SPECIMEN-0004",
+      "Demo PAN reference": "DEMO00004X",
+      "Aadhaar last four (demo)": "1004",
+      "Age": "33"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-004",
+    "category": "address_proof",
+    "file": "AV-DEMO-004_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Diya Menon",
+      "Customer reference": "AV-DEMO-004",
+      "Segment": "Retail Salaried",
+      "City / State": "Mumbai, Maharashtra",
+      "Address": "Flat 5, Example Residency, Sample Road",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "PIN demo": "000004"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-004",
+    "category": "income_proof",
+    "file": "AV-DEMO-004_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Diya Menon",
+      "Customer reference": "AV-DEMO-004",
+      "Segment": "Retail Salaried",
+      "City / State": "Mumbai, Maharashtra",
+      "Employer": "Summit Design Studio Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 79,119",
+      "Deductions": "INR 12,069",
+      "Net monthly income": "INR 67,050"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-004",
+    "category": "bank_statement",
+    "file": "AV-DEMO-004_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Diya Menon",
+      "Customer reference": "AV-DEMO-004",
+      "Segment": "Retail Salaried",
+      "City / State": "Mumbai, Maharashtra",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000004",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 134,100",
+      "Total credits": "INR 67,050",
+      "Total debits": "INR 48,276",
+      "Closing balance": "INR 152,874"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-004",
+    "category": "employment_proof",
+    "file": "AV-DEMO-004_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Diya Menon",
+      "Customer reference": "AV-DEMO-004",
+      "Segment": "Retail Salaried",
+      "City / State": "Mumbai, Maharashtra",
+      "Employer": "Summit Design Studio Demo",
+      "Employee reference": "EMP-DEMO-0004",
+      "Designation": "Engineer",
+      "Employment tenure": "4 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-004",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-004_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Diya Menon",
+      "Customer reference": "AV-DEMO-004",
+      "Segment": "Retail Salaried",
+      "City / State": "Mumbai, Maharashtra",
+      "Declared assets": "INR 737,550",
+      "Liquid savings": "INR 134,100",
+      "Existing monthly debt": "INR 16,092",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-005",
+    "category": "identity_proof",
+    "file": "AV-DEMO-005_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ishaan Bose",
+      "Customer reference": "AV-DEMO-005",
+      "Segment": "Self Employed",
+      "City / State": "Chennai, Tamil Nadu",
+      "Specimen ID reference": "SPECIMEN-0005",
+      "Demo PAN reference": "DEMO00005X",
+      "Aadhaar last four (demo)": "1005",
+      "Age": "36"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-005",
+    "category": "address_proof",
+    "file": "AV-DEMO-005_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ishaan Bose",
+      "Customer reference": "AV-DEMO-005",
+      "Segment": "Self Employed",
+      "City / State": "Chennai, Tamil Nadu",
+      "Address": "Flat 6, Example Residency, Sample Road",
+      "City": "Chennai",
+      "State": "Tamil Nadu",
+      "PIN demo": "000005"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-005",
+    "category": "income_proof",
+    "file": "AV-DEMO-005_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ishaan Bose",
+      "Customer reference": "AV-DEMO-005",
+      "Segment": "Self Employed",
+      "City / State": "Chennai, Tamil Nadu",
+      "Employer": "Orchid Health Services Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 87,792",
+      "Deductions": "INR 13,392",
+      "Net monthly income": "INR 74,400"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-005",
+    "category": "bank_statement",
+    "file": "AV-DEMO-005_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Ishaan Bose",
+      "Customer reference": "AV-DEMO-005",
+      "Segment": "Self Employed",
+      "City / State": "Chennai, Tamil Nadu",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000005",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 148,800",
+      "Total credits": "INR 74,400",
+      "Total debits": "INR 53,568",
+      "Closing balance": "INR 169,632"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-005",
+    "category": "employment_proof",
+    "file": "AV-DEMO-005_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ishaan Bose",
+      "Customer reference": "AV-DEMO-005",
+      "Segment": "Self Employed",
+      "City / State": "Chennai, Tamil Nadu",
+      "Employer": "Orchid Health Services Demo",
+      "Employee reference": "EMP-DEMO-0005",
+      "Designation": "Analyst",
+      "Employment tenure": "5 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-005",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-005_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Ishaan Bose",
+      "Customer reference": "AV-DEMO-005",
+      "Segment": "Self Employed",
+      "City / State": "Chennai, Tamil Nadu",
+      "Declared assets": "INR 892,800",
+      "Liquid savings": "INR 223,200",
+      "Existing monthly debt": "INR 8,928",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-006",
+    "category": "identity_proof",
+    "file": "AV-DEMO-006_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Meera Pillai",
+      "Customer reference": "AV-DEMO-006",
+      "Segment": "MSME",
+      "City / State": "Ahmedabad, Gujarat",
+      "Specimen ID reference": "SPECIMEN-0006",
+      "Demo PAN reference": "DEMO00006X",
+      "Aadhaar last four (demo)": "1006",
+      "Age": "39"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-006",
+    "category": "address_proof",
+    "file": "AV-DEMO-006_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Meera Pillai",
+      "Customer reference": "AV-DEMO-006",
+      "Segment": "MSME",
+      "City / State": "Ahmedabad, Gujarat",
+      "Address": "Flat 7, Example Residency, Sample Road",
+      "City": "Ahmedabad",
+      "State": "Gujarat",
+      "PIN demo": "000006"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-006",
+    "category": "income_proof",
+    "file": "AV-DEMO-006_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Meera Pillai",
+      "Customer reference": "AV-DEMO-006",
+      "Segment": "MSME",
+      "City / State": "Ahmedabad, Gujarat",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 96,465",
+      "Deductions": "INR 14,715",
+      "Net monthly income": "INR 81,750"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-006",
+    "category": "bank_statement",
+    "file": "AV-DEMO-006_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Meera Pillai",
+      "Customer reference": "AV-DEMO-006",
+      "Segment": "MSME",
+      "City / State": "Ahmedabad, Gujarat",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000006",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 163,500",
+      "Total credits": "INR 81,750",
+      "Total debits": "INR 58,860",
+      "Closing balance": "INR 186,389"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-006",
+    "category": "employment_proof",
+    "file": "AV-DEMO-006_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Meera Pillai",
+      "Customer reference": "AV-DEMO-006",
+      "Segment": "MSME",
+      "City / State": "Ahmedabad, Gujarat",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0006",
+      "Designation": "Operations Associate",
+      "Employment tenure": "6 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-006",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-006_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Meera Pillai",
+      "Customer reference": "AV-DEMO-006",
+      "Segment": "MSME",
+      "City / State": "Ahmedabad, Gujarat",
+      "Declared assets": "INR 654,000",
+      "Liquid savings": "INR 327,000",
+      "Existing monthly debt": "INR 13,080",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-007",
+    "category": "identity_proof",
+    "file": "AV-DEMO-007_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kabir Saxena",
+      "Customer reference": "AV-DEMO-007",
+      "Segment": "Retail Salaried",
+      "City / State": "Kochi, Kerala",
+      "Specimen ID reference": "SPECIMEN-0007",
+      "Demo PAN reference": "DEMO00007X",
+      "Aadhaar last four (demo)": "1007",
+      "Age": "42"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-007",
+    "category": "address_proof",
+    "file": "AV-DEMO-007_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kabir Saxena",
+      "Customer reference": "AV-DEMO-007",
+      "Segment": "Retail Salaried",
+      "City / State": "Kochi, Kerala",
+      "Address": "Flat 8, Example Residency, Sample Road",
+      "City": "Kochi",
+      "State": "Kerala",
+      "PIN demo": "000007"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-007",
+    "category": "income_proof",
+    "file": "AV-DEMO-007_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kabir Saxena",
+      "Customer reference": "AV-DEMO-007",
+      "Segment": "Retail Salaried",
+      "City / State": "Kochi, Kerala",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 105,138",
+      "Deductions": "INR 16,038",
+      "Net monthly income": "INR 89,100"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-007",
+    "category": "bank_statement",
+    "file": "AV-DEMO-007_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Kabir Saxena",
+      "Customer reference": "AV-DEMO-007",
+      "Segment": "Retail Salaried",
+      "City / State": "Kochi, Kerala",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000007",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 178,200",
+      "Total credits": "INR 89,100",
+      "Total debits": "INR 64,152",
+      "Closing balance": "INR 203,147"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-007",
+    "category": "employment_proof",
+    "file": "AV-DEMO-007_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kabir Saxena",
+      "Customer reference": "AV-DEMO-007",
+      "Segment": "Retail Salaried",
+      "City / State": "Kochi, Kerala",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Employee reference": "EMP-DEMO-0007",
+      "Designation": "Account Manager",
+      "Employment tenure": "7 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-007",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-007_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Kabir Saxena",
+      "Customer reference": "AV-DEMO-007",
+      "Segment": "Retail Salaried",
+      "City / State": "Kochi, Kerala",
+      "Declared assets": "INR 801,900",
+      "Liquid savings": "INR 178,200",
+      "Existing monthly debt": "INR 17,820",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-008",
+    "category": "identity_proof",
+    "file": "AV-DEMO-008_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aditi Patel",
+      "Customer reference": "AV-DEMO-008",
+      "Segment": "Self Employed",
+      "City / State": "Jaipur, Rajasthan",
+      "Specimen ID reference": "SPECIMEN-0008",
+      "Demo PAN reference": "DEMO00008X",
+      "Aadhaar last four (demo)": "1008",
+      "Age": "45"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-008",
+    "category": "address_proof",
+    "file": "AV-DEMO-008_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aditi Patel",
+      "Customer reference": "AV-DEMO-008",
+      "Segment": "Self Employed",
+      "City / State": "Jaipur, Rajasthan",
+      "Address": "Flat 9, Example Residency, Sample Road",
+      "City": "Jaipur",
+      "State": "Rajasthan",
+      "PIN demo": "000008"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-008",
+    "category": "income_proof",
+    "file": "AV-DEMO-008_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aditi Patel",
+      "Customer reference": "AV-DEMO-008",
+      "Segment": "Self Employed",
+      "City / State": "Jaipur, Rajasthan",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 113,811",
+      "Deductions": "INR 17,361",
+      "Net monthly income": "INR 96,450"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-008",
+    "category": "bank_statement",
+    "file": "AV-DEMO-008_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Aditi Patel",
+      "Customer reference": "AV-DEMO-008",
+      "Segment": "Self Employed",
+      "City / State": "Jaipur, Rajasthan",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000008",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 192,900",
+      "Total credits": "INR 96,450",
+      "Total debits": "INR 69,444",
+      "Closing balance": "INR 219,905"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-008",
+    "category": "employment_proof",
+    "file": "AV-DEMO-008_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Aditi Patel",
+      "Customer reference": "AV-DEMO-008",
+      "Segment": "Self Employed",
+      "City / State": "Jaipur, Rajasthan",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0008",
+      "Designation": "Engineer",
+      "Employment tenure": "8 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-008",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-008_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Aditi Patel",
+      "Customer reference": "AV-DEMO-008",
+      "Segment": "Self Employed",
+      "City / State": "Jaipur, Rajasthan",
+      "Declared assets": "INR 964,500",
+      "Liquid savings": "INR 289,350",
+      "Existing monthly debt": "INR 23,148",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-009",
+    "category": "identity_proof",
+    "file": "AV-DEMO-009_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Rohan Mehta",
+      "Customer reference": "AV-DEMO-009",
+      "Segment": "MSME",
+      "City / State": "Indore, Madhya Pradesh",
+      "Specimen ID reference": "SPECIMEN-0009",
+      "Demo PAN reference": "DEMO00009X",
+      "Aadhaar last four (demo)": "1009",
+      "Age": "48"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-009",
+    "category": "address_proof",
+    "file": "AV-DEMO-009_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Rohan Mehta",
+      "Customer reference": "AV-DEMO-009",
+      "Segment": "MSME",
+      "City / State": "Indore, Madhya Pradesh",
+      "Address": "Flat 10, Example Residency, Sample Road",
+      "City": "Indore",
+      "State": "Madhya Pradesh",
+      "PIN demo": "000009"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-009",
+    "category": "income_proof",
+    "file": "AV-DEMO-009_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Rohan Mehta",
+      "Customer reference": "AV-DEMO-009",
+      "Segment": "MSME",
+      "City / State": "Indore, Madhya Pradesh",
+      "Employer": "Summit Design Studio Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 122,484",
+      "Deductions": "INR 18,684",
+      "Net monthly income": "INR 103,800"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-009",
+    "category": "bank_statement",
+    "file": "AV-DEMO-009_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Rohan Mehta",
+      "Customer reference": "AV-DEMO-009",
+      "Segment": "MSME",
+      "City / State": "Indore, Madhya Pradesh",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000009",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 207,600",
+      "Total credits": "INR 103,800",
+      "Total debits": "INR 74,736",
+      "Closing balance": "INR 236,663"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-009",
+    "category": "employment_proof",
+    "file": "AV-DEMO-009_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Rohan Mehta",
+      "Customer reference": "AV-DEMO-009",
+      "Segment": "MSME",
+      "City / State": "Indore, Madhya Pradesh",
+      "Employer": "Summit Design Studio Demo",
+      "Employee reference": "EMP-DEMO-0009",
+      "Designation": "Analyst",
+      "Employment tenure": "9 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-009",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-009_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Rohan Mehta",
+      "Customer reference": "AV-DEMO-009",
+      "Segment": "MSME",
+      "City / State": "Indore, Madhya Pradesh",
+      "Declared assets": "INR 1,141,800",
+      "Liquid savings": "INR 415,200",
+      "Existing monthly debt": "INR 12,456",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-010",
+    "category": "identity_proof",
+    "file": "AV-DEMO-010_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Saanvi Desai",
+      "Customer reference": "AV-DEMO-010",
+      "Segment": "Retail Salaried",
+      "City / State": "Nagpur, Maharashtra",
+      "Specimen ID reference": "SPECIMEN-0010",
+      "Demo PAN reference": "DEMO00010X",
+      "Aadhaar last four (demo)": "1010",
+      "Age": "51"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-010",
+    "category": "address_proof",
+    "file": "AV-DEMO-010_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Saanvi Desai",
+      "Customer reference": "AV-DEMO-010",
+      "Segment": "Retail Salaried",
+      "City / State": "Nagpur, Maharashtra",
+      "Address": "Flat 11, Example Residency, Sample Road",
+      "City": "Nagpur",
+      "State": "Maharashtra",
+      "PIN demo": "000010"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-010",
+    "category": "income_proof",
+    "file": "AV-DEMO-010_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Saanvi Desai",
+      "Customer reference": "AV-DEMO-010",
+      "Segment": "Retail Salaried",
+      "City / State": "Nagpur, Maharashtra",
+      "Employer": "Orchid Health Services Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 131,157",
+      "Deductions": "INR 20,007",
+      "Net monthly income": "INR 111,150"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-010",
+    "category": "bank_statement",
+    "file": "AV-DEMO-010_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Saanvi Desai",
+      "Customer reference": "AV-DEMO-010",
+      "Segment": "Retail Salaried",
+      "City / State": "Nagpur, Maharashtra",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000010",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 222,300",
+      "Total credits": "INR 111,150",
+      "Total debits": "INR 80,028",
+      "Closing balance": "INR 253,421"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-010",
+    "category": "employment_proof",
+    "file": "AV-DEMO-010_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Saanvi Desai",
+      "Customer reference": "AV-DEMO-010",
+      "Segment": "Retail Salaried",
+      "City / State": "Nagpur, Maharashtra",
+      "Employer": "Orchid Health Services Demo",
+      "Employee reference": "EMP-DEMO-0010",
+      "Designation": "Operations Associate",
+      "Employment tenure": "10 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-010",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-010_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Saanvi Desai",
+      "Customer reference": "AV-DEMO-010",
+      "Segment": "Retail Salaried",
+      "City / State": "Nagpur, Maharashtra",
+      "Declared assets": "INR 1,333,800",
+      "Liquid savings": "INR 222,300",
+      "Existing monthly debt": "INR 17,784",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-011",
+    "category": "identity_proof",
+    "file": "AV-DEMO-011_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Arjun Joshi",
+      "Customer reference": "AV-DEMO-011",
+      "Segment": "Self Employed",
+      "City / State": "Pune, Maharashtra",
+      "Specimen ID reference": "SPECIMEN-0011",
+      "Demo PAN reference": "DEMO00011X",
+      "Aadhaar last four (demo)": "1011",
+      "Age": "24"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-011",
+    "category": "address_proof",
+    "file": "AV-DEMO-011_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Arjun Joshi",
+      "Customer reference": "AV-DEMO-011",
+      "Segment": "Self Employed",
+      "City / State": "Pune, Maharashtra",
+      "Address": "Flat 12, Example Residency, Sample Road",
+      "City": "Pune",
+      "State": "Maharashtra",
+      "PIN demo": "000011"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-011",
+    "category": "income_proof",
+    "file": "AV-DEMO-011_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Arjun Joshi",
+      "Customer reference": "AV-DEMO-011",
+      "Segment": "Self Employed",
+      "City / State": "Pune, Maharashtra",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 139,830",
+      "Deductions": "INR 21,330",
+      "Net monthly income": "INR 118,500"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-011",
+    "category": "bank_statement",
+    "file": "AV-DEMO-011_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Arjun Joshi",
+      "Customer reference": "AV-DEMO-011",
+      "Segment": "Self Employed",
+      "City / State": "Pune, Maharashtra",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000011",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 237,000",
+      "Total credits": "INR 118,500",
+      "Total debits": "INR 85,320",
+      "Closing balance": "INR 270,180"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-011",
+    "category": "employment_proof",
+    "file": "AV-DEMO-011_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Arjun Joshi",
+      "Customer reference": "AV-DEMO-011",
+      "Segment": "Self Employed",
+      "City / State": "Pune, Maharashtra",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0011",
+      "Designation": "Account Manager",
+      "Employment tenure": "11 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-011",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-011_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Arjun Joshi",
+      "Customer reference": "AV-DEMO-011",
+      "Segment": "Self Employed",
+      "City / State": "Pune, Maharashtra",
+      "Declared assets": "INR 948,000",
+      "Liquid savings": "INR 355,500",
+      "Existing monthly debt": "INR 23,700",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-012",
+    "category": "identity_proof",
+    "file": "AV-DEMO-012_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ira Malhotra",
+      "Customer reference": "AV-DEMO-012",
+      "Segment": "MSME",
+      "City / State": "Bengaluru, Karnataka",
+      "Specimen ID reference": "SPECIMEN-0012",
+      "Demo PAN reference": "DEMO00012X",
+      "Aadhaar last four (demo)": "1012",
+      "Age": "27"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-012",
+    "category": "address_proof",
+    "file": "AV-DEMO-012_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ira Malhotra",
+      "Customer reference": "AV-DEMO-012",
+      "Segment": "MSME",
+      "City / State": "Bengaluru, Karnataka",
+      "Address": "Flat 13, Example Residency, Sample Road",
+      "City": "Bengaluru",
+      "State": "Karnataka",
+      "PIN demo": "000012"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-012",
+    "category": "income_proof",
+    "file": "AV-DEMO-012_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ira Malhotra",
+      "Customer reference": "AV-DEMO-012",
+      "Segment": "MSME",
+      "City / State": "Bengaluru, Karnataka",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 148,503",
+      "Deductions": "INR 22,653",
+      "Net monthly income": "INR 125,850"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-012",
+    "category": "bank_statement",
+    "file": "AV-DEMO-012_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Ira Malhotra",
+      "Customer reference": "AV-DEMO-012",
+      "Segment": "MSME",
+      "City / State": "Bengaluru, Karnataka",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000012",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 251,700",
+      "Total credits": "INR 125,850",
+      "Total debits": "INR 90,612",
+      "Closing balance": "INR 286,938"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-012",
+    "category": "employment_proof",
+    "file": "AV-DEMO-012_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Ira Malhotra",
+      "Customer reference": "AV-DEMO-012",
+      "Segment": "MSME",
+      "City / State": "Bengaluru, Karnataka",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Employee reference": "EMP-DEMO-0012",
+      "Designation": "Engineer",
+      "Employment tenure": "12 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-012",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-012_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Ira Malhotra",
+      "Customer reference": "AV-DEMO-012",
+      "Segment": "MSME",
+      "City / State": "Bengaluru, Karnataka",
+      "Declared assets": "INR 1,132,650",
+      "Liquid savings": "INR 503,400",
+      "Existing monthly debt": "INR 30,204",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-013",
+    "category": "identity_proof",
+    "file": "AV-DEMO-013_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Reyansh Shah",
+      "Customer reference": "AV-DEMO-013",
+      "Segment": "Retail Salaried",
+      "City / State": "Hyderabad, Telangana",
+      "Specimen ID reference": "SPECIMEN-0013",
+      "Demo PAN reference": "DEMO00013X",
+      "Aadhaar last four (demo)": "1013",
+      "Age": "30"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-013",
+    "category": "address_proof",
+    "file": "AV-DEMO-013_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Reyansh Shah",
+      "Customer reference": "AV-DEMO-013",
+      "Segment": "Retail Salaried",
+      "City / State": "Hyderabad, Telangana",
+      "Address": "Flat 14, Example Residency, Sample Road",
+      "City": "Hyderabad",
+      "State": "Telangana",
+      "PIN demo": "000013"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-013",
+    "category": "income_proof",
+    "file": "AV-DEMO-013_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Reyansh Shah",
+      "Customer reference": "AV-DEMO-013",
+      "Segment": "Retail Salaried",
+      "City / State": "Hyderabad, Telangana",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 157,176",
+      "Deductions": "INR 23,976",
+      "Net monthly income": "INR 133,200"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-013",
+    "category": "bank_statement",
+    "file": "AV-DEMO-013_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Reyansh Shah",
+      "Customer reference": "AV-DEMO-013",
+      "Segment": "Retail Salaried",
+      "City / State": "Hyderabad, Telangana",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000013",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 266,400",
+      "Total credits": "INR 133,200",
+      "Total debits": "INR 95,904",
+      "Closing balance": "INR 303,696"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-013",
+    "category": "employment_proof",
+    "file": "AV-DEMO-013_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Reyansh Shah",
+      "Customer reference": "AV-DEMO-013",
+      "Segment": "Retail Salaried",
+      "City / State": "Hyderabad, Telangana",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0013",
+      "Designation": "Analyst",
+      "Employment tenure": "1 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-013",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-013_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Reyansh Shah",
+      "Customer reference": "AV-DEMO-013",
+      "Segment": "Retail Salaried",
+      "City / State": "Hyderabad, Telangana",
+      "Declared assets": "INR 1,332,000",
+      "Liquid savings": "INR 266,400",
+      "Existing monthly debt": "INR 15,984",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-014",
+    "category": "identity_proof",
+    "file": "AV-DEMO-014_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kavya Das",
+      "Customer reference": "AV-DEMO-014",
+      "Segment": "Self Employed",
+      "City / State": "Mumbai, Maharashtra",
+      "Specimen ID reference": "SPECIMEN-0014",
+      "Demo PAN reference": "DEMO00014X",
+      "Aadhaar last four (demo)": "1014",
+      "Age": "33"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-014",
+    "category": "address_proof",
+    "file": "AV-DEMO-014_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kavya Das",
+      "Customer reference": "AV-DEMO-014",
+      "Segment": "Self Employed",
+      "City / State": "Mumbai, Maharashtra",
+      "Address": "Flat 15, Example Residency, Sample Road",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "PIN demo": "000014"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-014",
+    "category": "income_proof",
+    "file": "AV-DEMO-014_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kavya Das",
+      "Customer reference": "AV-DEMO-014",
+      "Segment": "Self Employed",
+      "City / State": "Mumbai, Maharashtra",
+      "Employer": "Summit Design Studio Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 165,849",
+      "Deductions": "INR 25,299",
+      "Net monthly income": "INR 140,550"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-014",
+    "category": "bank_statement",
+    "file": "AV-DEMO-014_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Kavya Das",
+      "Customer reference": "AV-DEMO-014",
+      "Segment": "Self Employed",
+      "City / State": "Mumbai, Maharashtra",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000014",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 281,100",
+      "Total credits": "INR 140,550",
+      "Total debits": "INR 101,196",
+      "Closing balance": "INR 320,454"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-014",
+    "category": "employment_proof",
+    "file": "AV-DEMO-014_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Kavya Das",
+      "Customer reference": "AV-DEMO-014",
+      "Segment": "Self Employed",
+      "City / State": "Mumbai, Maharashtra",
+      "Employer": "Summit Design Studio Demo",
+      "Employee reference": "EMP-DEMO-0014",
+      "Designation": "Operations Associate",
+      "Employment tenure": "2 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-014",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-014_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Kavya Das",
+      "Customer reference": "AV-DEMO-014",
+      "Segment": "Self Employed",
+      "City / State": "Mumbai, Maharashtra",
+      "Declared assets": "INR 1,546,050",
+      "Liquid savings": "INR 421,650",
+      "Existing monthly debt": "INR 22,488",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-015",
+    "category": "identity_proof",
+    "file": "AV-DEMO-015_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Dev Rao",
+      "Customer reference": "AV-DEMO-015",
+      "Segment": "MSME",
+      "City / State": "Chennai, Tamil Nadu",
+      "Specimen ID reference": "SPECIMEN-0015",
+      "Demo PAN reference": "DEMO00015X",
+      "Aadhaar last four (demo)": "1015",
+      "Age": "36"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-015",
+    "category": "address_proof",
+    "file": "AV-DEMO-015_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Dev Rao",
+      "Customer reference": "AV-DEMO-015",
+      "Segment": "MSME",
+      "City / State": "Chennai, Tamil Nadu",
+      "Address": "Flat 16, Example Residency, Sample Road",
+      "City": "Chennai",
+      "State": "Tamil Nadu",
+      "PIN demo": "000015"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-015",
+    "category": "income_proof",
+    "file": "AV-DEMO-015_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Dev Rao",
+      "Customer reference": "AV-DEMO-015",
+      "Segment": "MSME",
+      "City / State": "Chennai, Tamil Nadu",
+      "Employer": "Orchid Health Services Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 174,522",
+      "Deductions": "INR 26,622",
+      "Net monthly income": "INR 147,900"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-015",
+    "category": "bank_statement",
+    "file": "AV-DEMO-015_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Dev Rao",
+      "Customer reference": "AV-DEMO-015",
+      "Segment": "MSME",
+      "City / State": "Chennai, Tamil Nadu",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000015",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 295,800",
+      "Total credits": "INR 147,900",
+      "Total debits": "INR 106,488",
+      "Closing balance": "INR 337,212"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-015",
+    "category": "employment_proof",
+    "file": "AV-DEMO-015_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Dev Rao",
+      "Customer reference": "AV-DEMO-015",
+      "Segment": "MSME",
+      "City / State": "Chennai, Tamil Nadu",
+      "Employer": "Orchid Health Services Demo",
+      "Employee reference": "EMP-DEMO-0015",
+      "Designation": "Account Manager",
+      "Employment tenure": "3 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-015",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-015_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Dev Rao",
+      "Customer reference": "AV-DEMO-015",
+      "Segment": "MSME",
+      "City / State": "Chennai, Tamil Nadu",
+      "Declared assets": "INR 1,774,800",
+      "Liquid savings": "INR 591,600",
+      "Existing monthly debt": "INR 29,580",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-016",
+    "category": "identity_proof",
+    "file": "AV-DEMO-016_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Myra Nair",
+      "Customer reference": "AV-DEMO-016",
+      "Segment": "Retail Salaried",
+      "City / State": "Ahmedabad, Gujarat",
+      "Specimen ID reference": "SPECIMEN-0016",
+      "Demo PAN reference": "DEMO00016X",
+      "Aadhaar last four (demo)": "1016",
+      "Age": "39"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-016",
+    "category": "address_proof",
+    "file": "AV-DEMO-016_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Myra Nair",
+      "Customer reference": "AV-DEMO-016",
+      "Segment": "Retail Salaried",
+      "City / State": "Ahmedabad, Gujarat",
+      "Address": "Flat 17, Example Residency, Sample Road",
+      "City": "Ahmedabad",
+      "State": "Gujarat",
+      "PIN demo": "000016"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-016",
+    "category": "income_proof",
+    "file": "AV-DEMO-016_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Myra Nair",
+      "Customer reference": "AV-DEMO-016",
+      "Segment": "Retail Salaried",
+      "City / State": "Ahmedabad, Gujarat",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 183,195",
+      "Deductions": "INR 27,945",
+      "Net monthly income": "INR 155,250"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-016",
+    "category": "bank_statement",
+    "file": "AV-DEMO-016_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Myra Nair",
+      "Customer reference": "AV-DEMO-016",
+      "Segment": "Retail Salaried",
+      "City / State": "Ahmedabad, Gujarat",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000016",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 310,500",
+      "Total credits": "INR 155,250",
+      "Total debits": "INR 111,780",
+      "Closing balance": "INR 353,969"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-016",
+    "category": "employment_proof",
+    "file": "AV-DEMO-016_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Myra Nair",
+      "Customer reference": "AV-DEMO-016",
+      "Segment": "Retail Salaried",
+      "City / State": "Ahmedabad, Gujarat",
+      "Employer": "Northstar Analytics Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0016",
+      "Designation": "Engineer",
+      "Employment tenure": "4 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-016",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-016_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Myra Nair",
+      "Customer reference": "AV-DEMO-016",
+      "Segment": "Retail Salaried",
+      "City / State": "Ahmedabad, Gujarat",
+      "Declared assets": "INR 1,242,000",
+      "Liquid savings": "INR 310,500",
+      "Existing monthly debt": "INR 37,260",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-017",
+    "category": "identity_proof",
+    "file": "AV-DEMO-017_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Advik Kapoor",
+      "Customer reference": "AV-DEMO-017",
+      "Segment": "Self Employed",
+      "City / State": "Kochi, Kerala",
+      "Specimen ID reference": "SPECIMEN-0017",
+      "Demo PAN reference": "DEMO00017X",
+      "Aadhaar last four (demo)": "1017",
+      "Age": "42"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-017",
+    "category": "address_proof",
+    "file": "AV-DEMO-017_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Advik Kapoor",
+      "Customer reference": "AV-DEMO-017",
+      "Segment": "Self Employed",
+      "City / State": "Kochi, Kerala",
+      "Address": "Flat 18, Example Residency, Sample Road",
+      "City": "Kochi",
+      "State": "Kerala",
+      "PIN demo": "000017"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-017",
+    "category": "income_proof",
+    "file": "AV-DEMO-017_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Advik Kapoor",
+      "Customer reference": "AV-DEMO-017",
+      "Segment": "Self Employed",
+      "City / State": "Kochi, Kerala",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 191,868",
+      "Deductions": "INR 29,268",
+      "Net monthly income": "INR 162,600"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-017",
+    "category": "bank_statement",
+    "file": "AV-DEMO-017_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Advik Kapoor",
+      "Customer reference": "AV-DEMO-017",
+      "Segment": "Self Employed",
+      "City / State": "Kochi, Kerala",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000017",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 325,200",
+      "Total credits": "INR 162,600",
+      "Total debits": "INR 117,072",
+      "Closing balance": "INR 370,727"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-017",
+    "category": "employment_proof",
+    "file": "AV-DEMO-017_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Advik Kapoor",
+      "Customer reference": "AV-DEMO-017",
+      "Segment": "Self Employed",
+      "City / State": "Kochi, Kerala",
+      "Employer": "Blue Cedar Systems Demo LLP",
+      "Employee reference": "EMP-DEMO-0017",
+      "Designation": "Analyst",
+      "Employment tenure": "5 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-017",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-017_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Advik Kapoor",
+      "Customer reference": "AV-DEMO-017",
+      "Segment": "Self Employed",
+      "City / State": "Kochi, Kerala",
+      "Declared assets": "INR 1,463,400",
+      "Liquid savings": "INR 487,800",
+      "Existing monthly debt": "INR 19,512",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-018",
+    "category": "identity_proof",
+    "file": "AV-DEMO-018_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Tara Reddy",
+      "Customer reference": "AV-DEMO-018",
+      "Segment": "MSME",
+      "City / State": "Jaipur, Rajasthan",
+      "Specimen ID reference": "SPECIMEN-0018",
+      "Demo PAN reference": "DEMO00018X",
+      "Aadhaar last four (demo)": "1018",
+      "Age": "45"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-018",
+    "category": "address_proof",
+    "file": "AV-DEMO-018_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Tara Reddy",
+      "Customer reference": "AV-DEMO-018",
+      "Segment": "MSME",
+      "City / State": "Jaipur, Rajasthan",
+      "Address": "Flat 19, Example Residency, Sample Road",
+      "City": "Jaipur",
+      "State": "Rajasthan",
+      "PIN demo": "000018"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-018",
+    "category": "income_proof",
+    "file": "AV-DEMO-018_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Tara Reddy",
+      "Customer reference": "AV-DEMO-018",
+      "Segment": "MSME",
+      "City / State": "Jaipur, Rajasthan",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 200,541",
+      "Deductions": "INR 30,591",
+      "Net monthly income": "INR 169,950"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-018",
+    "category": "bank_statement",
+    "file": "AV-DEMO-018_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Tara Reddy",
+      "Customer reference": "AV-DEMO-018",
+      "Segment": "MSME",
+      "City / State": "Jaipur, Rajasthan",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000018",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 339,900",
+      "Total credits": "INR 169,950",
+      "Total debits": "INR 122,364",
+      "Closing balance": "INR 387,485"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-018",
+    "category": "employment_proof",
+    "file": "AV-DEMO-018_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Tara Reddy",
+      "Customer reference": "AV-DEMO-018",
+      "Segment": "MSME",
+      "City / State": "Jaipur, Rajasthan",
+      "Employer": "Riverbend Foods Demo Pvt Ltd",
+      "Employee reference": "EMP-DEMO-0018",
+      "Designation": "Operations Associate",
+      "Employment tenure": "6 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-018",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-018_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Tara Reddy",
+      "Customer reference": "AV-DEMO-018",
+      "Segment": "MSME",
+      "City / State": "Jaipur, Rajasthan",
+      "Declared assets": "INR 1,699,500",
+      "Liquid savings": "INR 679,800",
+      "Existing monthly debt": "INR 27,192",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-019",
+    "category": "identity_proof",
+    "file": "AV-DEMO-019_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Neil Gupta",
+      "Customer reference": "AV-DEMO-019",
+      "Segment": "Retail Salaried",
+      "City / State": "Indore, Madhya Pradesh",
+      "Specimen ID reference": "SPECIMEN-0019",
+      "Demo PAN reference": "DEMO00019X",
+      "Aadhaar last four (demo)": "1019",
+      "Age": "48"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-019",
+    "category": "address_proof",
+    "file": "AV-DEMO-019_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Neil Gupta",
+      "Customer reference": "AV-DEMO-019",
+      "Segment": "Retail Salaried",
+      "City / State": "Indore, Madhya Pradesh",
+      "Address": "Flat 20, Example Residency, Sample Road",
+      "City": "Indore",
+      "State": "Madhya Pradesh",
+      "PIN demo": "000019"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-019",
+    "category": "income_proof",
+    "file": "AV-DEMO-019_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Neil Gupta",
+      "Customer reference": "AV-DEMO-019",
+      "Segment": "Retail Salaried",
+      "City / State": "Indore, Madhya Pradesh",
+      "Employer": "Summit Design Studio Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 55,814",
+      "Deductions": "INR 8,514",
+      "Net monthly income": "INR 47,300"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-019",
+    "category": "bank_statement",
+    "file": "AV-DEMO-019_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Neil Gupta",
+      "Customer reference": "AV-DEMO-019",
+      "Segment": "Retail Salaried",
+      "City / State": "Indore, Madhya Pradesh",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000019",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 94,600",
+      "Total credits": "INR 47,300",
+      "Total debits": "INR 34,056",
+      "Closing balance": "INR 107,843"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-019",
+    "category": "employment_proof",
+    "file": "AV-DEMO-019_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Neil Gupta",
+      "Customer reference": "AV-DEMO-019",
+      "Segment": "Retail Salaried",
+      "City / State": "Indore, Madhya Pradesh",
+      "Employer": "Summit Design Studio Demo",
+      "Employee reference": "EMP-DEMO-0019",
+      "Designation": "Account Manager",
+      "Employment tenure": "7 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-019",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-019_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Neil Gupta",
+      "Customer reference": "AV-DEMO-019",
+      "Segment": "Retail Salaried",
+      "City / State": "Indore, Madhya Pradesh",
+      "Declared assets": "INR 520,300",
+      "Liquid savings": "INR 94,600",
+      "Existing monthly debt": "INR 9,460",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-020",
+    "category": "identity_proof",
+    "file": "AV-DEMO-020_identity_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Sara Mishra",
+      "Customer reference": "AV-DEMO-020",
+      "Segment": "Self Employed",
+      "City / State": "Nagpur, Maharashtra",
+      "Specimen ID reference": "SPECIMEN-0020",
+      "Demo PAN reference": "DEMO00020X",
+      "Aadhaar last four (demo)": "1020",
+      "Age": "51"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-020",
+    "category": "address_proof",
+    "file": "AV-DEMO-020_address_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Sara Mishra",
+      "Customer reference": "AV-DEMO-020",
+      "Segment": "Self Employed",
+      "City / State": "Nagpur, Maharashtra",
+      "Address": "Flat 21, Example Residency, Sample Road",
+      "City": "Nagpur",
+      "State": "Maharashtra",
+      "PIN demo": "000020"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-020",
+    "category": "income_proof",
+    "file": "AV-DEMO-020_income_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Sara Mishra",
+      "Customer reference": "AV-DEMO-020",
+      "Segment": "Self Employed",
+      "City / State": "Nagpur, Maharashtra",
+      "Employer": "Orchid Health Services Demo",
+      "Pay period": "November 2026",
+      "Gross monthly earnings": "INR 64,487",
+      "Deductions": "INR 9,837",
+      "Net monthly income": "INR 54,650"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-020",
+    "category": "bank_statement",
+    "file": "AV-DEMO-020_bank_statement.pdf",
+    "expected_fields": {
+      "Customer name": "Sara Mishra",
+      "Customer reference": "AV-DEMO-020",
+      "Segment": "Self Employed",
+      "City / State": "Nagpur, Maharashtra",
+      "Fictional bank": "Avenor Sample Cooperative Bank",
+      "Demo account reference": "00000000000020",
+      "Statement period": "01 Nov 2026 - 30 Nov 2026",
+      "Opening balance": "INR 109,300",
+      "Total credits": "INR 54,650",
+      "Total debits": "INR 39,348",
+      "Closing balance": "INR 124,601"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-020",
+    "category": "employment_proof",
+    "file": "AV-DEMO-020_employment_proof.pdf",
+    "expected_fields": {
+      "Customer name": "Sara Mishra",
+      "Customer reference": "AV-DEMO-020",
+      "Segment": "Self Employed",
+      "City / State": "Nagpur, Maharashtra",
+      "Employer": "Orchid Health Services Demo",
+      "Employee reference": "EMP-DEMO-0020",
+      "Designation": "Engineer",
+      "Employment tenure": "8 years"
+    }
+  },
+  {
+    "customer_id": "AV-DEMO-020",
+    "category": "other_supporting_documents",
+    "file": "AV-DEMO-020_other_supporting_documents.pdf",
+    "expected_fields": {
+      "Customer name": "Sara Mishra",
+      "Customer reference": "AV-DEMO-020",
+      "Segment": "Self Employed",
+      "City / State": "Nagpur, Maharashtra",
+      "Declared assets": "INR 655,800",
+      "Liquid savings": "INR 163,950",
+      "Existing monthly debt": "INR 13,116",
+      "Purpose": "AVENOR demo workflow testing"
+    }
+  }
+]

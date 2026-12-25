@@ -1,0 +1,151 @@
+{
+  "elapsed_seconds": 282.53,
+  "peak_process_ram_mib": 1413.86,
+  "shared_audit": {
+    "application_train": {
+      "rows": 307511,
+      "sentinel_365243_replaced": {
+        "DAYS_EMPLOYED": 55374
+      },
+      "code_gender_xna_mapped": 4
+    },
+    "application_test": {
+      "rows": 48744,
+      "sentinel_365243_replaced": {
+        "DAYS_EMPLOYED": 9274
+      },
+      "code_gender_xna_mapped": 0
+    },
+    "bureau": {
+      "bureau_balance_rows_read": 27299925,
+      "bureau_balance_unique_sk_id_bureau": 817395,
+      "bureau_rows_read": 1716428,
+      "bureau_positive_credit_update_rows_preserved": 17,
+      "bureau_balance_matched_unique_sk_id_bureau": 774354,
+      "bureau_balance_orphan_unique_sk_id_bureau_excluded": 43041,
+      "bureau_balance_orphan_rows_excluded": 3120184,
+      "bureau_unique_customers": 305811
+    },
+    "previous_application": {
+      "previous_application_rows_read": 1670214,
+      "previous_application_unique_customers": 338857,
+      "sentinel_365243_replaced": {
+        "DAYS_FIRST_DRAWING": 934444,
+        "DAYS_FIRST_DUE": 40645,
+        "DAYS_LAST_DUE_1ST_VERSION": 93864,
+        "DAYS_LAST_DUE": 211221,
+        "DAYS_TERMINATION": 225913
+      }
+    },
+    "pos_cash": {
+      "pos_cash_rows_read": 10001358,
+      "pos_cash_unique_contracts": 936325,
+      "pos_cash_unique_customers": 337252
+    },
+    "credit_card": {
+      "credit_card_rows_read": 3840312,
+      "credit_card_unique_customers": 103558
+    },
+    "installments": {
+      "installments_rows_read": 13605401,
+      "installments_unique_customers": 339587
+    }
+  },
+  "verification": {
+    "train_rows": 307511,
+    "target_counts": {
+      "0": 282686,
+      "1": 24825
+    },
+    "versions": {
+      "v1": {
+        "feature_count": 81,
+        "train_shape": [
+          307511,
+          82
+        ],
+        "test_shape": [
+          48744,
+          82
+        ],
+        "unmatched_bureau_train_rows": 44020,
+        "closed_only_bureau_train_rows": 46341,
+        "bb_cx_only_train_rows": 2375,
+        "train_id_365243_present": true
+      },
+      "v2": {
+        "feature_count": 140,
+        "train_shape": [
+          307511,
+          141
+        ],
+        "test_shape": [
+          48744,
+          141
+        ],
+        "unmatched_bureau_train_rows": 44020,
+        "closed_only_bureau_train_rows": 46341,
+        "bb_cx_only_train_rows": 2375,
+        "train_id_365243_present": true
+      }
+    }
+  },
+  "output_files": {
+    "build_audit_metrics.json": {
+      "bytes": 3562,
+      "mib": 0.003
+    },
+    "build_audit_metrics_v1.json": {
+      "bytes": 1516,
+      "mib": 0.001
+    },
+    "build_audit_metrics_v2.json": {
+      "bytes": 1521,
+      "mib": 0.001
+    },
+    "ebm_preprocessor_template_v1.joblib": {
+      "bytes": 2343,
+      "mib": 0.002
+    },
+    "ebm_preprocessor_template_v2.joblib": {
+      "bytes": 3778,
+      "mib": 0.004
+    },
+    "fairness_metadata_test.csv.gz": {
+      "bytes": 362521,
+      "mib": 0.346
+    },
+    "fairness_metadata_train.csv.gz": {
+      "bytes": 2203927,
+      "mib": 2.102
+    },
+    "feature_schema_v1.json": {
+      "bytes": 4652,
+      "mib": 0.004
+    },
+    "feature_schema_v2.json": {
+      "bytes": 8235,
+      "mib": 0.008
+    },
+    "features_test_v1.csv.gz": {
+      "bytes": 9909235,
+      "mib": 9.45
+    },
+    "features_test_v2.csv.gz": {
+      "bytes": 15837200,
+      "mib": 15.104
+    },
+    "features_train_v1.csv.gz": {
+      "bytes": 59880370,
+      "mib": 57.106
+    },
+    "features_train_v2.csv.gz": {
+      "bytes": 91631623,
+      "mib": 87.387
+    },
+    "y_train.csv.gz": {
+      "bytes": 734748,
+      "mib": 0.701
+    }
+  }
+}

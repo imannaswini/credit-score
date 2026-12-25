@@ -1,0 +1,190 @@
+{
+  "catboost": {
+    "brier_score": 0.06600107624622076,
+    "log_loss": 0.23794910285089135,
+    "mean_predicted_pd": 0.07912538112330521,
+    "empirical_default_rate": 0.08072776937710356,
+    "calibration_in_the_large_diff": -0.0016023882537983536,
+    "ece_quantile_10bin": 0.003143,
+    "mce_quantile_10bin": 0.00932,
+    "quantile_10bin": {
+      "strategy": "quantile",
+      "requested_bins": 10,
+      "actual_bins": 10,
+      "mean_predicted_probability": [
+        0.010161,
+        0.017595,
+        0.024521,
+        0.0324,
+        0.042134,
+        0.054869,
+        0.071981,
+        0.098365,
+        0.144826,
+        0.294384
+      ],
+      "empirical_default_rate": [
+        0.009917,
+        0.014959,
+        0.022114,
+        0.03252,
+        0.041294,
+        0.058862,
+        0.070407,
+        0.101626,
+        0.154146,
+        0.301414
+      ],
+      "bin_counts": [
+        6151,
+        6150,
+        6150,
+        6150,
+        6150,
+        6151,
+        6150,
+        6150,
+        6150,
+        6151
+      ]
+    },
+    "uniform_10bin": {
+      "strategy": "uniform",
+      "requested_bins": 10,
+      "actual_bins": 10,
+      "mean_predicted_probability": [
+        0.040352,
+        0.13925,
+        0.241624,
+        0.3425,
+        0.44425,
+        0.543835,
+        0.644323,
+        0.737562,
+        0.842475,
+        0.912211
+      ],
+      "empirical_default_rate": [
+        0.039708,
+        0.148448,
+        0.248542,
+        0.381788,
+        0.413462,
+        0.525581,
+        0.642276,
+        0.625,
+        0.583333,
+        0.0
+      ],
+      "bin_counts": [
+        46540,
+        9761,
+        3086,
+        1197,
+        520,
+        215,
+        123,
+        48,
+        12,
+        1
+      ]
+    }
+  },
+  "ebm": {
+    "brier_score": 0.06624831259402679,
+    "log_loss": 0.23921469193273845,
+    "mean_predicted_pd": 0.08039848091414184,
+    "empirical_default_rate": 0.08072776937710356,
+    "calibration_in_the_large_diff": -0.00032928846296172154,
+    "ece_quantile_10bin": 0.003069,
+    "mce_quantile_10bin": 0.008133,
+    "quantile_10bin": {
+      "strategy": "quantile",
+      "requested_bins": 10,
+      "actual_bins": 10,
+      "mean_predicted_probability": [
+        0.010143,
+        0.018276,
+        0.025655,
+        0.033987,
+        0.044017,
+        0.056973,
+        0.074261,
+        0.100395,
+        0.146595,
+        0.293667
+      ],
+      "empirical_default_rate": [
+        0.009755,
+        0.018211,
+        0.028618,
+        0.025854,
+        0.040644,
+        0.057886,
+        0.07252,
+        0.102602,
+        0.153496,
+        0.297675
+      ],
+      "bin_counts": [
+        6151,
+        6150,
+        6150,
+        6150,
+        6150,
+        6151,
+        6150,
+        6150,
+        6150,
+        6151
+      ]
+    },
+    "uniform_10bin": {
+      "strategy": "uniform",
+      "requested_bins": 10,
+      "actual_bins": 9,
+      "mean_predicted_probability": [
+        0.041301,
+        0.13912,
+        0.242082,
+        0.342387,
+        0.442559,
+        0.544044,
+        0.642552,
+        0.738807,
+        0.836032
+      ],
+      "empirical_default_rate": [
+        0.039672,
+        0.145078,
+        0.256813,
+        0.344799,
+        0.451017,
+        0.509009,
+        0.543689,
+        0.742857,
+        0.8
+      ],
+      "bin_counts": [
+        48143,
+        9068,
+        2704,
+        980,
+        382,
+        159,
+        54,
+        12,
+        1
+      ]
+    }
+  },
+  "model_agreement": {
+    "pearson_correlation": 0.942043,
+    "spearman_rank_correlation": 0.954409,
+    "mean_abs_pd_difference": 0.016666,
+    "p95_abs_pd_difference": 0.061246,
+    "max_abs_pd_difference": 0.521235,
+    "top_decile_jaccard_overlap": 0.68752,
+    "top_decile_intersection_count": 5012
+  }
+}

@@ -1,0 +1,23 @@
+{
+    "project": "AVENOR",
+    "notebook": "06_explainability",
+    "models": [
+        "CatBoost",
+        "EBM"
+    ],
+    "shap_method": "TreeExplainer",
+    "shap_sample_size": 500,
+    "individual_test_index": 0,
+    "individual_default_probability": 0.1676652232384994,
+    "individual_predicted_class": 0,
+    "classification_threshold": 0.5,
+    "explanation_scope": [
+        "Global feature importance",
+        "SHAP summary",
+        "SHAP dependence",
+        "SHAP individual waterfall",
+        "EBM global explanation",
+        "EBM local explanation"
+    ],
+    "interpretation_note": "Feature contributions describe model behaviour, not causal relationships."
+}

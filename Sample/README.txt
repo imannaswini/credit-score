@@ -1,0 +1,4 @@
+AVENOR SYNTHETIC DEMO PACK
+20 fictional customer profiles; 6 related PDF documents each (120 PDFs); customer_profile.json per customer; customers_master.csv; ocr_ground_truth.json.
+Every PDF is watermarked SYNTHETIC DEMO - NOT VALID. All identifiers are deliberately fictional. Use only in a test/demo environment, never for real KYC, identity verification, banking or lending.
+Suggested demo: register a profile in a demo bank workspace, upload its six PDFs under the matching categories, run OCR, compare extracted fields with ocr_ground_truth.json, then review fields manually. OCR must not automatically verify documents.

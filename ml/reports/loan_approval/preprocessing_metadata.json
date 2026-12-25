@@ -1,0 +1,41 @@
+{
+    "dataset_source": "archit_loan.csv",
+    "target_name": "loan_approved",
+    "target_mapping": {
+        "Approved": 1,
+        "Rejected": 0
+    },
+    "task_type": "historical_loan_approval_classification",
+    "random_state": 42,
+    "train_rows": 3415,
+    "test_rows": 854,
+    "final_features": [
+        "no_of_dependents",
+        "education",
+        "self_employed",
+        "income_annum",
+        "loan_amount",
+        "loan_term",
+        "cibil_score",
+        "residential_assets_value",
+        "commercial_assets_value",
+        "luxury_assets_value",
+        "bank_asset_value"
+    ],
+    "numerical_features": [
+        "no_of_dependents",
+        "income_annum",
+        "loan_amount",
+        "loan_term",
+        "cibil_score",
+        "residential_assets_value",
+        "commercial_assets_value",
+        "luxury_assets_value",
+        "bank_asset_value"
+    ],
+    "categorical_features": [
+        "education",
+        "self_employed"
+    ],
+    "negative_residential_assets_treatment": "Clipped 28 rows (-100000) to 0"
+}
